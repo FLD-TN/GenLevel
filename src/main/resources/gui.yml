@@ -139,50 +139,108 @@ level:
 pass:
   standard-tier: 'Standard Tier'
   premium-tier: 'Premium Tier'
-  # %count%
-  premium-on:
-    material: NETHER_STAR
-    name: '&#FFD24CPremium Pass &a(Owned)'
-    lore:
-      - '&fRow 3: Standard Tier rewards'
-      - '&fRow 4: Premium Tier rewards'
-      - ''
-      - '&7Ready to claim: &a%count%'
-  premium-off:
-    material: GRAY_DYE
-    name: '&#FFD24CPremium Pass &c(Locked)'
-    lore:
-      - '&fRow 3: Standard Tier rewards'
-      - '&fRow 4: Premium Tier rewards'
-      - ''
-      - '&7Unlock the Premium Pass in the Goldshop'
-      - '&7Ready to claim: &a%count%'
-  # %level% %exp%
-  level-reached:
-    material: LIME_STAINED_GLASS_PANE
-    name: '&aLevel %level%'
-    lore:
-      - '&aUnlocked'
-  level-locked:
-    material: RED_STAINED_GLASS_PANE
-    name: '&cLevel %level%'
-    lore:
-      - '&7Progress: &f%exp%'
-      - '&cLocked'
-  # %level% %tier% %reward%
-  reward-name: '&eLevel %level% &7- %tier%'
+  # màu tên level (Level 13 tím ... Level 28 đỏ, như Pika); level không ghi dùng level-color
+  level-color: '&e'
+  level-colors:
+    1: '&#BFBFBF'
+    2: '&#BFBFBF'
+    3: '&#CFCFCF'
+    4: '&#DFDFDF'
+    5: '&#F0F0F0'
+    6: '&#FFF04A'
+    7: '&#FFD23A'
+    8: '&#FFAE32'
+    9: '&#FF8A32'
+    10: '&#FF6A3A'
+    11: '&#FF4A4A'
+    12: '&#FF4060'
+    13: '&#C94AF5'
+    14: '&#A955FF'
+    15: '&#7F66FF'
+    16: '&#5A82FF'
+    17: '&#4AA0FF'
+    18: '&#3FBEFF'
+    19: '&#3FDCF0'
+    20: '&#3FF0B8'
+    21: '&#4AF57A'
+    22: '&#6BF54A'
+    23: '&#B5F03F'
+    24: '&#E8E83A'
+    25: '&#FFC83A'
+    26: '&#FFA03A'
+    27: '&#FF7840'
+    28: '&#FF5050'
+  # %color% %level% %tier% %have% %need%
+  reward-name: '%color%&lLevel %level%'
   reward-top:
-    - '&#FF6EC7Rewards:'
-  reward-line: '&#FFD24C⬩ &f%line%'
-  state-ready:
-    - '&eClick to claim!'
-  state-claimed:
-    - '&aYou already claimed this!'
+    - '&7%tier%'
+    - ''
+    - '&6⬩ &fProgress: %have%&f/%color%%need%'
+    - ''
+  # chỉ Standard Tier có dòng này (Pika)
+  rewards-header: '&e&lRewards'
+  reward-line: ' &6⬩ %line%'
+  none: '&fNone'
   state-locked:
-    - '&cLocked'
+    - ''
+    - '&c▸ Locked'
+  state-ready:
+    - ''
+    - '&a▸ Click to claim!'
+  state-claimed:
+    - ''
+    - '&a▸ Claimed!'
   state-no-premium:
-    - '&cYou need the Premium Pass to'
-    - '&cclaim this reward!'
+    - ''
+    - '&cYou need the &ePremium Pass'
+    - '&cto claim this reward!'
+    - ''
+    - '&e▸ Click to view the premium pass!'
+  # icon: standard = kính đỏ (khoá) / chest minecart (nhận được) / kính xanh lá (đã nhận);
+  # premium = furnace minecart (khoá) / chest minecart (nhận được) / minecart (đã nhận)
+  material-standard-locked: RED_STAINED_GLASS_PANE
+  material-standard-ready: CHEST_MINECART
+  material-standard-claimed: LIME_STAINED_GLASS_PANE
+  material-premium-locked: FURNACE_MINECART
+  material-premium-ready: CHEST_MINECART
+  material-premium-claimed: MINECART
+  prev:
+    material: ARROW
+    name: '&aPrevious Page'
+    lore: []
+  next:
+    material: ARROW
+    name: '&aNext Page'
+    lore: []
+  # ô 49. %gap%
+  info:
+    material: BOOK
+    name: '&a&lLevels Information'
+    lore:
+      - ''
+      - '&fEarn rank &aEXP &fby &ckilling'
+      - '&fother players.'
+      - ''
+      - '&fYou won''t earn exp from opponents'
+      - '&fwho are &e%gap% levels &fbelow you.'
+      - ''
+      - '&fEach level grants special &arewards'
+      - '&fthat can be claimed &conly once&f.'
+  # ô 50
+  premium-pass:
+    material: PAPER
+    name: '&6&lPremium Pass'
+    lore:
+      - ''
+      - '&fUnlock exclusive &6rewards &fby'
+      - '&fpurchasing the &6Premium Pass&f.'
+      - ''
+      - '&fAll previous rewards will also'
+      - '&abe instantly unlocked &ffor you!'
+      - ''
+      - '&e▸ Click to purchase the pass.'
+  # bấm Premium Pass / phần thưởng premium khi chưa có pass: lệnh console (%player%); trống = gửi tin pass-info
+  click-commands: []
 
 killstreak:
   tier-name: '&#FF5555%name%'

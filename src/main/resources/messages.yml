@@ -62,3 +62,4 @@ bounty-no-money: '&#FF6B6B✘ Không đủ tiền (%amount%)'
 bounty-placed: '&#FF5555(!) &f%player% &#FF5555treo &a%amount% &#FF5555lên đầu &f%target% &7(tổng %total%)'
 # %player% %target% %amount%
 bounty-claimed: '&#FF5555(!) &f%player% &#FF5555đã hạ &f%target% &#FF5555và nhận &a%amount% &#FF5555tiền thưởng'
+pass-info: '&#FFD166Premium Pass: liên hệ admin hoặc xem cửa hàng của server để mua &7(quyền genlevel.premium)'

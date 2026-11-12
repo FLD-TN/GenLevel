@@ -5,19 +5,14 @@ menu:
   group: progression
 
 levels:
-  max-level: 50
-  # EXP lên level tiếp = base-exp x level ^ exponent (level 1 > 2: 100, level 10 > 11: ~2.500)
-  base-exp: 100
-  exponent: 1.4
+  # Pika: 28 level, mỗi level cần thêm 125 EXP (level 13 = 1.500 EXP tổng)
+  max-level: 28
+  # EXP lên level tiếp = base-exp x level ^ exponent (exponent 0 = mọi level như nhau)
+  base-exp: 125
+  exponent: 0
   # Chạy mỗi lần lên level (%player% %level% %rebirths%): cộng điểm Weekly Top cho clan qua GenEvents
   every-level-commands:
     - 'ge points %player% 5 level'
-  # Thưởng theo mốc level (Pika: trim Coast ở level 14, Dune ở level 28)
-  rewards:
-    14:
-      - 'give %player% minecraft:coast_armor_trim_smithing_template 1'
-    28:
-      - 'give %player% minecraft:dune_armor_trim_smithing_template 1'
 
 exp:
   # EXP 1 kill khi 2 người cùng level
