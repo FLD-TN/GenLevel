@@ -1,0 +1,53 @@
+# GenLevel - killstreak.yml: Killstreak Rewards (Progression > Killstreak).
+# Giết liên tục không chết đạt mốc thì nhận thưởng (bật auto-claim trong menu để nhận ngay, không thì nhận tay).
+# Mỗi mốc: name, material, rewards (dòng hiện trong lore), commands (%player% %streak%), broadcast.
+# Chết thì streak về 0; thưởng đang chờ vẫn giữ.
+
+# Thông báo khi streak từ mức này bị chặn
+announce-end-from: 5
+
+tiers:
+  3:
+    name: '3 Kill Streak'
+    material: IRON_SWORD
+    rewards:
+      - '&7- &f$250.000'
+    commands:
+      - 'eco give %player% 250000'
+    broadcast: false
+  5:
+    name: '5 Kill Streak'
+    material: GOLDEN_SWORD
+    rewards:
+      - '&7- &f$750.000'
+      - '&7- &fx2 Golden Apple'
+    commands:
+      - 'eco give %player% 750000'
+      - 'give %player% golden_apple 2'
+  10:
+    name: '10 Kill Streak'
+    material: DIAMOND_SWORD
+    rewards:
+      - '&7- &f$2.500.000'
+      - '&7- &e10 Xu'
+    commands:
+      - 'eco give %player% 2500000'
+      - 'points give %player% 10'
+  15:
+    name: '15 Kill Streak'
+    material: DIAMOND_SWORD
+    rewards:
+      - '&7- &f$5.000.000'
+      - '&7- &fx1 Totem of Undying'
+    commands:
+      - 'eco give %player% 5000000'
+      - 'give %player% totem_of_undying 1'
+  25:
+    name: '25 Kill Streak'
+    material: NETHERITE_SWORD
+    rewards:
+      - '&7- &f$15.000.000'
+      - '&7- &e50 Xu'
+    commands:
+      - 'eco give %player% 15000000'
+      - 'points give %player% 50'

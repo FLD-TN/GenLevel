@@ -1,91 +1,427 @@
-# GenLevel - gui.yml
+# GenLevel - gui.yml: các tab nhóm Progression (bố cục Pika, chữ tạm tiếng Anh, sửa tự do).
 bar-max: '&a■■■■■■■■■■'
 
 tabs:
   level:
-    title: 'Level'
+    title: 'GenPvP Levels'
     material: EXPERIENCE_BOTTLE
-    name: '&#FFD166Level &f%level%'
+    name: '&#55FF55Levels'
+    # %level% %exp% %count%
     lore:
-      - '&7• EXP: &f%exp%'
+      - '&fProgress through levels to unlock'
+      - '&fperks, boosters, and cosmetics.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  battlepass:
-    title: 'BattlePass'
-    material: CHEST_MINECART
-    name: '&#C3A6FFBattlePass'
-    # %count%
+      - '&#55FF55Current Level: &f%level%'
+      - '&#55FF55Progress: &f%exp%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fView level requirements'
+      - '&#FFD24C• &fClaim rewards &7(%count% ready)'
+      - ''
+      - '&eClick to open levels'
+  killstreak:
+    title: 'Killstreak Rewards'
+    material: DIAMOND_SWORD
+    name: '&#FF5555Killstreak Rewards'
+    # %current% %next% %pending%
     lore:
-      - '&7• Phần thưởng chờ nhận: &f%count%'
+      - '&fChain kills without dying to build'
+      - '&fstreak tiers and unlock rewards.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FF5555Current: &f%current% Kill Streak'
+      - '&#FF5555Next Reward: &f%next% Kill Streak'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fView all streak tiers'
+      - '&#FFD24C• &fClaim pending tier rewards &7(%pending%)'
+      - '&#FFD24C• &fEnable auto-claim'
+      - ''
+      - '&eClick to open killstreak rewards'
+  flips:
+    title: 'All Coin Flips'
+    material: SUNFLOWER
+    name: '&#FFD24CFlips'
+    # %active%
+    lore:
+      - '&fWager your money against others'
+      - '&fin fast-paced coin tosses.'
+      - ''
+      - '&#FFD24CTotal Active Flips: &f%active%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fMoney Flips &7(/cf)'
+      - ''
+      - '&eClick to open flips'
+  daily-kill:
+    title: 'Kill Challenge Rewards'
+    material: EMERALD
+    name: '&#55FF55Daily Kill Challenge'
+    # %streak% %highest%
+    lore:
+      - '&fComplete a daily kill target to earn'
+      - '&fmoney, Xu and totems.'
+      - ''
+      - '&#55FF55Day Streak: &f%streak%'
+      - '&#55FF55Highest Day Streak: &f%highest%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fScales with level'
+      - '&#FFD24C• &fStreak completion bonus'
+      - ''
+      - '&eClick to open the kill challenge'
+  bounty:
+    title: 'Bounties'
+    material: SKELETON_SKULL
+    name: '&#FF5555Bounty'
+    # %on_you% %top%
+    lore:
+      - '&fPlace bounties or hunt targets for'
+      - '&fbig payouts.'
+      - ''
+      - '&#FF5555Active On You: &a%on_you%'
+      - '&#FF5555Top Bounty: &f%top%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fCreate & increase bounties &7(/bounty)'
+      - '&#FFD24C• &fTrack and claim rewards'
+      - ''
+      - '&eClick to open bounties'
+  profile:
+    title: 'Profile of %player%'
+    material: PLAYER_HEAD
+    name: '&#55FFFFProfile'
+    # %level% %exp%
+    lore:
+      - '&fView your stats, achievements, and'
+      - '&foverall progress at a glance.'
+      - ''
+      - '&#55FFFFLevel: &f%level%'
+      - '&#55FFFFLevel Progress: &f%exp%'
+      - ''
+      - '&eClick to open your profile'
 
 level:
   # %level% %max% %exp% %bar% %rebirths%
   info:
     material: EXPERIENCE_BOTTLE
-    name: '&#FFD166Level %level%&7/%max%'
+    name: '&#55FF55Level %level% &7/ %max%'
     lore:
       - '%bar%'
-      - '&7• EXP: &f%exp%'
-      - '&7• Rebirth: &f%rebirths%'
+      - '&7Progress: &f%exp%'
+      - '&7Rebirths: &f%rebirths%'
   # %gap%
   how:
     material: IRON_SWORD
-    name: '&#BFC7D5Cách lên level'
+    name: '&#55FF55How to level up'
     lore:
-      - '&#BFC7D5Hạ gục người chơi để nhận EXP'
+      - '&fKill players to earn EXP.'
       - ''
-      - '&7• Đối thủ level cao hơn: nhiều EXP hơn'
-      - '&7• Cao hơn đối thủ %gap% level: không có EXP'
-      - '&7• Mỗi level góp điểm cho clan'
-  # %count%
-  pass:
-    material: CHEST_MINECART
-    name: '&#C3A6FFBattlePass'
-    lore:
-      - '&7• Chờ nhận: &f%count%'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C• &fStronger targets give more EXP'
+      - '&#FFD24C• &f%gap%+ levels above them: no EXP'
+      - '&#FFD24C• &fEvery level gives your team points'
   # %max% %rebirths%
   rebirth:
     material: NETHER_STAR
-    name: '&#E056FDRebirth'
+    name: '&#FF6EC7Rebirth'
     lore:
-      - '&#BFC7D5Về level 1 để chơi lại vòng level'
+      - '&fGo back to level 1 and climb'
+      - '&fthe levels again.'
       - ''
-      - '&7• Đã rebirth: &f%rebirths%'
+      - '&7Rebirths: &f%rebirths%'
       - ''
-      - '&8[&#FF8A8AShift + chuột trái để rebirth&8]'
+      - '&cShift + Left Click to rebirth'
   rebirth-locked:
     material: GRAY_DYE
-    name: '&#FF8A8ARebirth'
+    name: '&#FF6EC7Rebirth'
     lore:
-      - '&#BFC7D5Đạt level %max% để rebirth'
+      - '&cReach level %max% to rebirth'
 
 pass:
+  standard-tier: 'Standard Tier'
+  premium-tier: 'Premium Tier'
+  # %count%
   premium-on:
     material: NETHER_STAR
-    name: '&#FFD166Premium: &a✔ Đã mở'
+    name: '&#FFD24CPremium Pass &a(Owned)'
     lore:
-      - '&7• Hàng 2: thưởng thường'
-      - '&7• Hàng 3: thưởng premium'
+      - '&fRow 3: Standard Tier rewards'
+      - '&fRow 4: Premium Tier rewards'
+      - ''
+      - '&7Ready to claim: &a%count%'
   premium-off:
     material: GRAY_DYE
-    name: '&#FFD166Premium: &c✘ Chưa mở'
+    name: '&#FFD24CPremium Pass &c(Locked)'
     lore:
-      - '&7• Hàng 2: thưởng thường'
-      - '&7• Hàng 3: thưởng premium'
-  # %level%
+      - '&fRow 3: Standard Tier rewards'
+      - '&fRow 4: Premium Tier rewards'
+      - ''
+      - '&7Unlock the Premium Pass in the Goldshop'
+      - '&7Ready to claim: &a%count%'
+  # %level% %exp%
   level-reached:
     material: LIME_STAINED_GLASS_PANE
-    name: '&#7CFC9ALevel %level%'
-    lore: []
+    name: '&aLevel %level%'
+    lore:
+      - '&aUnlocked'
   level-locked:
-    material: GRAY_STAINED_GLASS_PANE
-    name: '&7Level %level%'
-    lore: []
-  state-ready: '&8[&#7CFC9AChuột trái để nhận&8]'
-  state-claimed: '&#7CFC9A✔ Đã nhận'
-  state-locked: '&#FF6B6B✘ Cần level %level%'
-  state-no-premium: '&#FF6B6B✘ Cần BattlePass premium'
+    material: RED_STAINED_GLASS_PANE
+    name: '&cLevel %level%'
+    lore:
+      - '&7Progress: &f%exp%'
+      - '&cLocked'
+  # %level% %tier% %reward%
+  reward-name: '&eLevel %level% &7- %tier%'
+  reward-top:
+    - '&#FF6EC7Rewards:'
+  reward-line: '&#FFD24C• &f%line%'
+  state-ready:
+    - '&eClick to claim!'
+  state-claimed:
+    - '&aYou already claimed this!'
+  state-locked:
+    - '&cLocked'
+  state-no-premium:
+    - '&cYou need the Premium Pass to'
+    - '&cclaim this reward!'
+
+killstreak:
+  tier-name: '&#FF5555%name%'
+  # %streak% %name% %current%
+  tier-top:
+    - '&7Kills without dying: &f%streak%'
+    - ''
+    - '&#FF6EC7Rewards:'
+  state-pending:
+    - '&eClick to claim!'
+  state-reached:
+    - '&aReached!'
+  state-locked:
+    - '&cLocked &7(%current%/%streak%)'
+  # %current% %highest%
+  info:
+    material: BOOK
+    name: '&#FF5555Kill Streak'
+    lore:
+      - '&7Current: &f%current%'
+      - '&7Highest: &f%highest%'
+      - ''
+      - '&fDying resets your streak. Pending'
+      - '&frewards are kept.'
+  auto-on:
+    material: LIME_DYE
+    name: '&#FF5555Auto-claim: &aON'
+    lore:
+      - '&fRewards are given right away.'
+      - ''
+      - '&eClick to disable'
+  auto-off:
+    material: GRAY_DYE
+    name: '&#FF5555Auto-claim: &cOFF'
+    lore:
+      - '&fRewards wait here until claimed.'
+      - ''
+      - '&eClick to enable'
+  # %count%
+  claim-all:
+    material: CHEST_MINECART
+    name: '&#FF5555Claim All'
+    lore:
+      - '&7Pending: &f%count%'
+      - ''
+      - '&eClick to claim all'
+
+flips:
+  side-heads: 'Heads'
+  side-tails: 'Tails'
+  entry-name: '&e%player%''s Game'
+  # %player% %amount% %side% %won% %lost% %money_won% %money_lost%
+  entry-lore:
+    - '&7Bet: &a%amount%'
+    - '&7Coin Side: &f%side%'
+    - ''
+    - '&7Win/Loss Ratio: &a%won%&7/&c%lost%'
+    - '&7Win/Loss Amount: &a%money_won%&7/&c%money_lost%'
+    - ''
+  entry-click:
+    - '&eClick to play against %player%'
+  entry-own:
+    - '&cClick to cancel your flip'
+  empty:
+    material: BARRIER
+    name: '&cNo active flips'
+    lore:
+      - '&7Create one with /cf <amount>'
+  # %min% %tax%
+  create:
+    material: GOLD_NUGGET
+    name: '&#FFD24CCreate a Flip'
+    lore:
+      - '&f/cf <amount> [heads|tails]'
+      - '&f/cf cancel'
+      - ''
+      - '&7Minimum bet: &a%min%'
+      - '&7Tax: &f%tax%%'
+  # %played% %won% %rate% %money_won% %money_lost%
+  stats:
+    material: PAPER
+    name: '&#FFD24CYour Flips'
+    lore:
+      - '&7Played: &f%played%'
+      - '&7Won: &f%won% &7(%rate%%)'
+      - '&7Money Won: &a%money_won%'
+      - '&7Money Lost: &c%money_lost%'
+
+daily:
+  name: '&#55FF55Kill Challenge: %day%'
+  # %day% %kills% %target%
+  lore-done:
+    - '&aCompleted!'
+    - ''
+  lore-today:
+    - '&#FF6EC7Requirements:'
+    - '&#FFD24C• &f%kills%/%target% kills'
+    - ''
+  lore-locked:
+    - '&cYou do not meet the requirements'
+    - '&cto unlock this challenge yet.'
+    - ''
+    - '&#FF6EC7Requirements:'
+    - '&#FFD24C• &f%target% kills'
+    - ''
+  rewards-top:
+    - '&#FF6EC7Rewards:'
+  reward-line: '&7(%chance%%) &f%name%'
+  # %streak% %highest%
+  info:
+    material: BOOK
+    name: '&#55FF55What is the Daily Kill Challenge?'
+    lore:
+      - '&fEach day you unlock a new kill'
+      - '&fchallenge, up to 7. Missing a day'
+      - '&fstarts again from challenge 1.'
+      - ''
+      - '&7Day Streak: &f%streak%'
+      - '&7Highest: &f%highest%'
+
+bounty:
+  entry-name: '&c%player%'
+  # %amount%
+  entry-lore:
+    - '&7Bounty Target'
+    - ''
+    - '&fThis player currently has &a%amount%'
+    - '&fon their head. Kill them to claim it!'
+    - ''
+    - '&#FF6EC7Top Contributors:'
+  contributor: '&#FFD24C• &f%player% &7(%amount%)'
+  empty:
+    material: BARRIER
+    name: '&cNo bounties'
+    lore:
+      - '&7Place one with /bounty <player> <amount>'
+  hunters:
+    name: '&#FFD24CBounty Hunters'
+    lore-top:
+      - '&fThe top players who hunt bounties.'
+      - ''
+      - '&#FF6EC7Bounty Kills:'
+    line: '&e#%rank% &f%player% &7- %amount% collected'
+    none: '&7Nobody yet'
+  # %on_you% %kills% %collected% %min%
+  mine:
+    material: PLAYER_HEAD
+    name: '&#FF5555Your Bounty'
+    lore:
+      - '&7Active on you: &a%on_you%'
+      - '&7Bounties collected: &f%kills% &7(%collected%)'
+      - ''
+      - '&f/bounty <player> <amount>'
+      - '&7Minimum: &a%min%'
+
+profile:
+  head:
+    name: '&e%player%'
+    # %level% %exp% %bar% %rebirths% %rank%
+    lore:
+      - '&7Level: &f%level% &7(%exp%)'
+      - '%bar%'
+      - '&7Rebirths: &f%rebirths%'
+      - '&7Kills Rank: &f%rank%'
+  combat:
+    material: DIAMOND_SWORD
+    name: '&#FF5555Combat &7(Lifetime)'
+    lore:
+      - '&#FF6EC7General:'
+      - '&#FFD24C• &fKills: %kills%'
+      - '&#FFD24C• &fDeaths: %deaths%'
+      - '&#FFD24C• &fK/D Ratio: %kdr%'
+      - '&#FFD24C• &fHighest Killstreak: %highest_streak%'
+      - '&#FFD24C• &fBounties Collected: %bounty_kills%'
+      - '&#FF6EC7Koth:'
+      - '&#FFD24C• &fParticipated: %koth_joined%'
+      - '&#FFD24C• &fWon: %koth_won%'
+      - '&#FF6EC7Outpost:'
+      - '&#FFD24C• &fCapture Time: %outpost_time%'
+      - '&#FF6EC7Strongholds:'
+      - '&#FFD24C• &fParticipated: %stronghold_joined%'
+      - '&#FFD24C• &fWon: %stronghold_won%'
+      - '&#FF6EC7Duels:'
+      - '&#FFD24C• &fWon: %duels_won%'
+      - '&#FFD24C• &fFought: %duels%'
+      - '&#FFD24C• &fWin Rate: %duels_rate%%'
+      - ''
+      - '&eClick to view leaderboards'
+  wealth:
+    material: GOLD_INGOT
+    name: '&#FFD24CWealth &7(Lifetime)'
+    lore:
+      - '&#FF6EC7Currencies:'
+      - '&#FFD24C• &fBalance: &a%balance%'
+      - '&#FFD24C• &fTotal Earned: &a%earned%'
+      - '&#FFD24C• &fSouls: &#B57BFF%souls%'
+      - '&#FF6EC7Trading:'
+      - '&#FFD24C• &fGenerator Drops Sold: %drops%'
+      - '&#FFD24C• &fFlips Won: %flips_won%'
+      - '&#FFD24C• &fFlips Win Rate: %flips_rate%%'
+      - '&#FF6EC7Activity:'
+      - '&#FFD24C• &fPlaytime: %playtime%'
+      - ''
+      - '&eClick to view leaderboards'
+  leaderboards:
+    material: OAK_SIGN
+    name: '&#55FFFFLeaderboards'
+    lore:
+      - '&fSee the best players of every stat.'
+      - ''
+      - '&eClick to view leaderboards'
+  back:
+    material: ARROW
+    name: '&#55FFFFBack'
+    lore:
+      - '&eClick to go back'
+  # %rank% %value%
+  board-lore:
+    - ''
+    - '&7Your Position: &f%rank%'
+    - '&7Your Value: &f%value%'
+    - ''
+    - '&eClick to view the top 10'
+  top-name: '&e#%rank% &f%player%'
+  # %value% %stat%
+  top-lore:
+    - '&7%stat%: &f%value%'
+  top-empty: '&7Nobody yet'
+  # Bảng xếp hạng: stat = key thống kê GenCore, format = number | money | time
+  boards:
+    kills: { name: '&#FF5555Kills', material: DIAMOND_SWORD, stat: kills }
+    deaths: { name: '&#FF5555Deaths', material: SKELETON_SKULL, stat: deaths }
+    streak: { name: '&#FF5555Highest Killstreak', material: IRON_SWORD, stat: highest-killstreak }
+    koth: { name: '&#55FFFFKoth Wins', material: BEACON, stat: koth-won }
+    stronghold: { name: '&#55FFFFStronghold Wins', material: LODESTONE, stat: stronghold-won }
+    outpost: { name: '&#55FFFFOutpost Capture Time', material: END_CRYSTAL, stat: outpost-seconds, format: time }
+    duels: { name: '&#55FFFFDuels Won', material: SHIELD, stat: duels-won }
+    earned: { name: '&#FFD24CTotal Earned', material: GOLD_INGOT, stat: money-earned, format: money }
+    drops: { name: '&#FFD24CDrops Sold', material: HOPPER, stat: drops-sold }
+    flips: { name: '&#FFD24CFlips Won', material: SUNFLOWER, stat: flips-won }
+    bounty: { name: '&#FFD24CBounty Collected', material: GOLDEN_SWORD, stat: bounty-collected, format: money }
+    playtime: { name: '&#55FF55Playtime', material: CLOCK, stat: playtime, format: time }

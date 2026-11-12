@@ -1,0 +1,55 @@
+# GenLevel - daily.yml: Daily Kill Challenge (Progression > Daily Kill Challenge).
+# Mỗi ngày 1 mục tiêu kill. Hoàn thành liên tiếp các ngày thì đi qua thử thách 1 > 7 rồi lặp lại; bỏ 1 ngày thì về 1.
+# Mục tiêu = base + per-level x (level - 1) + per-day x (thử thách - 1), tối đa max.
+# Thưởng mỗi thử thách: chance (%) và commands (%player%), name hiện trong menu.
+
+timezone: 'Asia/Ho_Chi_Minh'
+actionbar: true
+
+target:
+  base: 5
+  per-level: 1
+  per-day: 2
+  max: 75
+
+# Thêm khi xong thử thách 7
+streak-bonus:
+  commands:
+    - 'points give %player% 25'
+
+days:
+  1:
+    material: WOODEN_SWORD
+    rewards:
+      money: { name: '$500.000', chance: 100, commands: ['eco give %player% 500000'] }
+      concrete: { name: 'x8 Red Concrete', chance: 30, commands: ['give %player% red_concrete 8'] }
+  2:
+    material: STONE_SWORD
+    rewards:
+      money: { name: '$750.000', chance: 100, commands: ['eco give %player% 750000'] }
+      gapple: { name: 'x2 Golden Apple', chance: 50, commands: ['give %player% golden_apple 2'] }
+  3:
+    material: IRON_SWORD
+    rewards:
+      money: { name: '$1.000.000', chance: 100, commands: ['eco give %player% 1000000'] }
+      xu: { name: '5 Xu', chance: 50, commands: ['points give %player% 5'] }
+  4:
+    material: IRON_SWORD
+    rewards:
+      money: { name: '$1.500.000', chance: 100, commands: ['eco give %player% 1500000'] }
+      totem: { name: 'x1 Totem of Undying', chance: 25, commands: ['give %player% totem_of_undying 1'] }
+  5:
+    material: GOLDEN_SWORD
+    rewards:
+      money: { name: '$2.000.000', chance: 100, commands: ['eco give %player% 2000000'] }
+      xu: { name: '10 Xu', chance: 50, commands: ['points give %player% 10'] }
+  6:
+    material: DIAMOND_SWORD
+    rewards:
+      money: { name: '$3.000.000', chance: 100, commands: ['eco give %player% 3000000'] }
+      totem: { name: 'x1 Totem of Undying', chance: 50, commands: ['give %player% totem_of_undying 1'] }
+  7:
+    material: NETHERITE_SWORD
+    rewards:
+      money: { name: '$5.000.000', chance: 100, commands: ['eco give %player% 5000000'] }
+      xu: { name: '25 Xu', chance: 100, commands: ['points give %player% 25'] }
