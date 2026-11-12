@@ -6,10 +6,18 @@ import com.dex.gencore.gui.Icons;
 import com.dex.gencore.menu.MenuTab;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -17,18 +25,27 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * {@code profile} (Pika "Profile of <name>"): the player's head, Combat (lifetime) and Wealth (lifetime) stats from
- * GenCore's stats; a click shows the leaderboards ({@code gui.yml profile.boards}: one item per stat, a click shows
- * its top 10).
+ * {@code profile} (Pika "Profile of &lt;name&gt;"): 4 = the head, 6 = view other profiles ({@code /profile <player>}),
+ * 21 Personal, 22 Wealth, 23 Usable Items, 24 Combat, 25 Progression, 32 Team, 50 Time Range. Stats are read in the
+ * chosen time range ({@code profile.time-ranges}: lifetime / daily / weekly / monthly, GenCore keeps all of them).
+ * A click on a stat item shows the leaderboards ({@code profile.boards}).
  */
-public final class ProfileTab implements MenuTab {
+public final class ProfileTab implements MenuTab, TabExecutor {
 
     private final GenLevelPlugin plugin;
     /** viewer -> board shown ("" = the list of boards). Absent = the profile. */
     private final Map<UUID, String> board = new HashMap<>();
+    /** viewer -> player whose profile is shown (absent = own). */
+    private final Map<UUID, UUID> target = new HashMap<>();
+    /** viewer -> index in profile.time-ranges. */
+    private final Map<UUID, Integer> range = new HashMap<>();
 
     public ProfileTab(GenLevelPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    private Cfg gui() {
+        return plugin.gui();
     }
 
     @Override
@@ -37,74 +54,243 @@ public final class ProfileTab implements MenuTab {
     }
 
     @Override
+    public void left(Player viewer) {
+        board.remove(viewer.getUniqueId());
+        target.remove(viewer.getUniqueId());
+    }
+
+    private UUID who(Player viewer) {
+        return target.getOrDefault(viewer.getUniqueId(), viewer.getUniqueId());
+    }
+
+    @Override
     public ItemStack icon(Player viewer) {
         Store.Data d = plugin.store().get(viewer.getUniqueId());
-        return Icons.of(plugin.gui(), "tabs.profile", Material.PLAYER_HEAD, "level", d.level, "exp", plugin.expText(viewer));
+        return Ui.head(viewer.getUniqueId(), gui().str("tabs.profile.name", "&b&lProfile"),
+                Ui.fill(gui().list("tabs.profile.lore"), "level", d.level, "exp", Numbers.grouped(d.exp)));
     }
 
     @Override
     public String title(Player viewer) {
-        return Text.fill(plugin.gui().str("tabs.profile.title", "Profile of %player%"), "player", viewer.getName());
+        return Text.fill(gui().str("tabs.profile.title", "Profile of %player%"), "player", Ui.name(who(viewer)));
+    }
+
+    // ------------------------------------------------------------------ /profile [player]
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!(sender instanceof Player p)) {
+            sender.sendMessage("Players only");
+            return true;
+        }
+        UUID t = p.getUniqueId();
+        if (args.length > 0) {
+            OfflinePlayer o = Bukkit.getPlayerExact(args[0]);
+            if (o == null) o = Bukkit.getOfflinePlayerIfCached(args[0]);
+            if (o == null || (!o.hasPlayedBefore() && !o.isOnline())) {
+                plugin.messages().send(p, "profile-no-player", "player", args[0]);
+                return true;
+            }
+            t = o.getUniqueId();
+        }
+        // close first: closing the old menu calls left(), which forgets the shown player
+        p.closeInventory();
+        board.remove(p.getUniqueId());
+        if (!t.equals(p.getUniqueId())) target.put(p.getUniqueId(), t);
+        GenMenuApi.openTab(p, "profile");
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        List<String> out = new ArrayList<>();
+        if (args.length == 1) {
+            for (Player o : Bukkit.getOnlinePlayers()) {
+                if (o.getName().toLowerCase().startsWith(args[0].toLowerCase())) out.add(o.getName());
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ stats
+
+    private List<String> ranges() {
+        List<String> r = gui().list("profile.time-ranges");
+        return r.isEmpty() ? List.of("lifetime") : r;
+    }
+
+    private String rangeKey(Player viewer) {
+        List<String> r = ranges();
+        return r.get(Math.floorMod(range.getOrDefault(viewer.getUniqueId(), 0), r.size()));
+    }
+
+    /** lifetime / daily / weekly / monthly -> GenCore period. */
+    private static String period(String range) {
+        return switch (range) {
+            case "daily" -> "day";
+            case "weekly" -> "week";
+            case "monthly" -> "month";
+            default -> "lifetime";
+        };
     }
 
     private static String rate(double won, double total) {
         return total <= 0 ? "0" : Numbers.format(Math.round(won / total * 1000) / 10.0);
     }
 
-    private static long l(UUID u, String k) {
-        return (long) GenMenuApi.stat(u, k);
+    private long totalExp(Store.Data d) {
+        long t = 0;
+        for (int l = 1; l < d.level; l++) t += plugin.math().expToNext(l);
+        return t + d.exp;
+    }
+
+    private static String hm(long seconds) {
+        long h = seconds / 3600;
+        long m = seconds % 3600 / 60;
+        return h > 0 ? h + "h " + m + "m" : m + "m";
     }
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
-        UUID u = viewer.getUniqueId();
-        String b = board.get(u);
+        UUID me = viewer.getUniqueId();
+        String b = board.get(me);
         if (b != null) {
             renderBoards(viewer, b, pane);
             return;
         }
+        UUID u = who(viewer);
+        OfflinePlayer op = Bukkit.getOfflinePlayer(u);
+        String rk = rangeKey(viewer);
+        String per = period(rk);
+        String rangeName = gui().str("profile.range-names." + rk, rk);
+        java.util.function.Function<String, Double> st = k -> GenMenuApi.stat(u, k, per);
+        java.util.function.Function<String, String> n = k -> Numbers.grouped((long) (double) st.apply(k));
         Store.Data d = plugin.store().get(u);
-        double kills = GenMenuApi.stat(u, "kills");
-        double deaths = GenMenuApi.stat(u, "deaths");
-        pane.content(10, Ui.head(u, Text.fill(plugin.gui().str("profile.head.name", "&e%player%"), "player",
-                viewer.getName()), Ui.fill(plugin.gui().list("profile.head.lore"), "level", d.level,
-                "exp", plugin.expText(viewer), "bar", plugin.progressBar(viewer), "rebirths", d.rebirths,
-                "rank", GenMenuApi.statRank(u, "kills") == 0 ? "-" : "#" + GenMenuApi.statRank(u, "kills"))), null);
-        double duels = GenMenuApi.stat(u, "duels-fought");
-        double duelsWon = GenMenuApi.stat(u, "duels-won");
-        pane.content(12, Icons.of(plugin.gui(), "profile.combat", Material.DIAMOND_SWORD,
-                "kills", (long) kills, "deaths", (long) deaths,
+
+        pane.slot(4, Ui.head(u, Text.fill(gui().str("profile.head.name", "&e&lProfile of %player%"), "player", Ui.name(u)),
+                gui().list("profile.head.lore")), null);
+        pane.slot(6, Icons.of(gui(), "profile.others", Material.RECOVERY_COMPASS), null);
+
+        String first = op.getFirstPlayed() <= 0 ? "-" : DateTimeFormatter.ofPattern(gui().str("profile.date-format", "dd.MM.yyyy"))
+                .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(op.getFirstPlayed()));
+        Object[] personal = {"range", rangeName, "rank", rank(op), "first_join", first, "votes", n.apply("votes"),
+                "playtime", hm((long) (double) st.apply("playtime")),
+                "keys_voting", n.apply("keys-voting"), "keys_divine", n.apply("keys-divine")};
+        pane.slot(21, item("profile.personal", Material.NAME_TAG, op, personal), null);
+
+        double flips = st.apply(Coinflips.PLAYED);
+        double flipsWon = st.apply(Coinflips.WON);
+        Object[] wealth = {"range", rangeName, "balance", Numbers.money(GenMenuApi.money().balance(op)),
+                "earned", Numbers.money(st.apply("money-earned")), "drops", n.apply("drops-sold"),
+                "flips_won", Numbers.grouped((long) flipsWon), "flips_rate", rate(flipsWon, flips)};
+        pane.slot(22, item("profile.wealth", Material.EMERALD, op, wealth), click -> boards(me, pane));
+
+        Object[] usable = {"range", rangeName, "bombs", n.apply("bombs-thrown"), "tnt", n.apply("bombs-thrown.tnt"),
+                "rpg", n.apply("bombs-thrown.rpg"), "c4", n.apply("bombs-thrown.c4"),
+                "grenade", n.apply("bombs-thrown.grenade"), "nuke", n.apply("bombs-thrown.nuke"),
+                "consumables", n.apply("tactical-used"), "bunker", n.apply("tactical-used.corner-bunker"),
+                "wall", n.apply("tactical-used.defence-wall"), "tower", n.apply("tactical-used.escape-tower"),
+                "recall", n.apply("tactical-used.recall-beacon"), "smoke", n.apply("tactical-used.smoke-bomb")};
+        pane.slot(23, item("profile.usable", Material.TNT, op, usable), click -> boards(me, pane));
+
+        double kills = st.apply("kills");
+        double deaths = st.apply("deaths");
+        double duels = st.apply("duels-fought");
+        double duelsWon = st.apply("duels-won");
+        Object[] combat = {"range", rangeName, "kills", Numbers.grouped((long) kills), "deaths", Numbers.grouped((long) deaths),
                 "kdr", Numbers.format(deaths <= 0 ? kills : Math.round(kills / deaths * 100) / 100.0),
-                "highest_streak", l(u, Killstreaks.HIGHEST),
-                "koth_joined", l(u, "koth-joined"), "koth_won", l(u, "koth-won"),
-                "outpost_time", com.dex.gencore.season.WeekClock.duration(l(u, "outpost-seconds") * 1000),
-                "stronghold_joined", l(u, "stronghold-joined"), "stronghold_won", l(u, "stronghold-won"),
-                "duels_won", (long) duelsWon, "duels", (long) duels, "duels_rate", rate(duelsWon, duels),
-                "bounty_kills", l(u, Bounties.KILLS)), click -> {
-            board.put(u, "");
-            pane.redraw();
-        });
-        double flips = GenMenuApi.stat(u, Coinflips.PLAYED);
-        double flipsWon = GenMenuApi.stat(u, Coinflips.WON);
-        pane.content(14, Icons.of(plugin.gui(), "profile.wealth", Material.GOLD_INGOT,
-                "balance", Numbers.money(GenMenuApi.money().balance(viewer)),
-                "earned", Numbers.money(GenMenuApi.stat(u, "money-earned")),
-                "drops", Numbers.grouped(l(u, "drops-sold")), "souls", Numbers.grouped(GenMenuApi.souls(u)),
-                "flips_won", (long) flipsWon, "flips_rate", rate(flipsWon, flips),
-                "playtime", com.dex.gencore.season.WeekClock.duration(l(u, "playtime") * 1000)), click -> {
-            board.put(u, "");
-            pane.redraw();
-        });
-        pane.content(16, Icons.of(plugin.gui(), "profile.leaderboards", Material.OAK_SIGN), click -> {
-            board.put(u, "");
+                "koth_joined", n.apply("koth-joined"), "koth_won", n.apply("koth-won"),
+                "outpost_time", outpost((long) (double) st.apply("outpost-seconds")),
+                "stronghold_joined", n.apply("stronghold-joined"), "stronghold_won", n.apply("stronghold-won"),
+                "duels_won", Numbers.grouped((long) duelsWon), "duels", Numbers.grouped((long) duels),
+                "duels_rate", rate(duelsWon, duels)};
+        pane.slot(24, item("profile.combat", Material.IRON_SWORD, op, combat), click -> boards(me, pane));
+
+        Object[] progression = {"range", rangeName, "level", d.level, "exp", Numbers.grouped(totalExp(d)),
+                "ks", plugin.killstreaks().current(u), "ks_highest", n.apply(Killstreaks.HIGHEST)};
+        pane.slot(25, item("profile.progression", Material.EXPERIENCE_BOTTLE, op, progression), click -> boards(me, pane));
+
+        UUID clan = GenMenuApi.clanOf(u);
+        long tk = 0;
+        long td = 0;
+        for (UUID m : GenMenuApi.clanMembers(clan)) {
+            tk += (long) GenMenuApi.stat(m, "kills", per);
+            td += (long) GenMenuApi.stat(m, "deaths", per);
+        }
+        long[] standing = clan == null ? null : GenMenuApi.teamStanding(clan);
+        long shield = clan == null ? 0 : GenMenuApi.shieldLeft(clan);
+        String none = gui().str("profile.none", "None");
+        Object[] team = {"range", rangeName, "team", clan == null ? none : Text.plain(GenMenuApi.clanName(clan)),
+                "points", standing == null ? "0" : Numbers.grouped(standing[0]),
+                "place", standing == null || standing[1] <= 0 ? "-" : "#" + Numbers.grouped(standing[1]),
+                "kills", Numbers.grouped(tk), "deaths", Numbers.grouped(td),
+                "event_wins", clan == null ? "0" : orZero(GenMenuApi.profile(clan, "event-wins")),
+                "shield", shield > 0 ? GenMenuApi.duration(shield) : none};
+        pane.slot(32, item(clan == null ? "profile.team-none" : "profile.team", Material.WHITE_BANNER, op, team), null);
+
+        List<String> rlore = new ArrayList<>(Ui.fill(gui().list("profile.range.lore"), "range", rangeName));
+        List<String> rs = ranges();
+        if (rs.size() > 1) {
+            String next = rs.get(Math.floorMod(range.getOrDefault(me, 0) + 1, rs.size()));
+            rlore.addAll(Ui.fill(gui().list("profile.range.switch"), "next", gui().str("profile.range-names." + next, next)));
+        }
+        pane.slot(50, Icons.of(Icons.material(gui().str("profile.range.material", "CLOCK"), Material.CLOCK),
+                gui().str("profile.range.name", "&b&lTime Range"), rlore), click -> {
+            if (rs.size() <= 1) return;
+            range.put(me, Math.floorMod(range.getOrDefault(me, 0) + 1, rs.size()));
             pane.redraw();
         });
     }
 
+    private static String orZero(String v) {
+        return v == null ? "0" : v;
+    }
+
+    private String outpost(long seconds) {
+        return seconds <= 0 ? "0" : com.dex.gencore.season.WeekClock.duration(seconds * 1000);
+    }
+
+    /** Rank shown in Personal: {@code profile.rank-placeholder} (PlaceholderAPI) for the player. */
+    private String rank(OfflinePlayer p) {
+        String ph = gui().str("profile.rank-placeholder", "%luckperms_prefix%");
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return gui().str("profile.rank-none", "Member");
+        try {
+            String v = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, ph);
+            return v == null || v.isBlank() || v.equals(ph) ? gui().str("profile.rank-none", "Member") : v;
+        } catch (Throwable ex) {
+            return gui().str("profile.rank-none", "Member");
+        }
+    }
+
+    /** gui.yml item with placeholders, then PlaceholderAPI for the shown player (votes, keys from other plugins). */
+    private ItemStack item(String path, Material fallback, OfflinePlayer p, Object[] ph) {
+        ItemStack it = Icons.of(gui(), path, fallback, ph);
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return it;
+        try {
+            var meta = it.getItemMeta();
+            List<String> lore = new ArrayList<>();
+            for (String l : Text.fill(gui().list(path + ".lore"), ph)) {
+                lore.add(me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, l));
+            }
+            meta.lore(Text.color(lore));
+            it.setItemMeta(meta);
+        } catch (Throwable ignored) {
+            // keep without PAPI
+        }
+        return it;
+    }
+
+    private void boards(UUID viewer, Pane pane) {
+        board.put(viewer, "");
+        pane.redraw();
+    }
+
+    // ------------------------------------------------------------------ leaderboards
+
     private void renderBoards(Player viewer, String b, Pane pane) {
         UUID u = viewer.getUniqueId();
-        Cfg boards = plugin.gui().section("profile.boards");
-        pane.footer(1, Icons.of(plugin.gui(), "profile.back", Material.ARROW), click -> {
+        Cfg boards = gui().section("profile.boards");
+        pane.slot(48, Icons.of(gui(), "profile.back", Material.ARROW), click -> {
             if (b.isEmpty()) board.remove(u);
             else board.put(u, "");
             pane.redraw();
@@ -117,7 +303,7 @@ public final class ProfileTab implements MenuTab {
                 if (c == null || i >= CONTENT) continue;
                 int rank = GenMenuApi.statRank(u, c.str("stat", id));
                 List<String> lore = new ArrayList<>(c.list("lore"));
-                lore.addAll(Ui.fill(plugin.gui().list("profile.board-lore"), "rank", rank == 0 ? "-" : "#" + rank,
+                lore.addAll(Ui.fill(gui().list("profile.board-lore"), "rank", rank == 0 ? "-" : "#" + rank,
                         "value", value(c, GenMenuApi.stat(u, c.str("stat", id)))));
                 pane.content(i++, Icons.of(Icons.material(c.str("material", "PAPER"), Material.PAPER),
                         c.str("name", id), lore), click -> {
@@ -133,15 +319,14 @@ public final class ProfileTab implements MenuTab {
             return;
         }
         int rank = 0;
-        // top 10 on rows 1-2
         for (Map.Entry<UUID, Double> e : GenMenuApi.topStat(c.str("stat", b), 10).entrySet()) {
             rank++;
             int slot = rank <= 5 ? 8 + rank : 15 + rank - 5;
-            pane.content(slot, Ui.head(e.getKey(), Ui.fill(List.of(plugin.gui().str("profile.top-name", "&e#%rank% &f%player%")),
-                    "rank", rank, "player", Ui.name(e.getKey())).get(0), Ui.fill(plugin.gui().list("profile.top-lore"),
+            pane.content(slot, Ui.head(e.getKey(), Ui.fill(List.of(gui().str("profile.top-name", "&e#%rank% &f%player%")),
+                    "rank", rank, "player", Ui.name(e.getKey())).get(0), Ui.fill(gui().list("profile.top-lore"),
                     "value", value(c, e.getValue()), "stat", Text.plain(c.str("name", b)))), null);
         }
-        if (rank == 0) pane.content(17, Icons.of(Material.BARRIER, plugin.gui().str("profile.top-empty", "&7Nobody yet"),
+        if (rank == 0) pane.content(17, Icons.of(Material.BARRIER, gui().str("profile.top-empty", "&7Nobody yet"),
                 List.of()), null);
     }
 

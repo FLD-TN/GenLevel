@@ -100,6 +100,8 @@ public final class Bounties implements TabExecutor {
             sender.sendMessage("Players only");
             return true;
         }
+        // Pika: /bounty create [player] [amount]
+        if (args.length > 0 && args[0].equalsIgnoreCase("create")) args = java.util.Arrays.copyOfRange(args, 1, args.length);
         if (args.length < 2) {
             if (!GenMenuApi.openTab(p, "bounty")) plugin.messages().send(p, "bounty-usage");
             return true;
@@ -182,6 +184,9 @@ public final class Bounties implements TabExecutor {
 
     // ------------------------------------------------------------------ tab
 
+    /** Pika: 15 targets per page on 12-16, 21-25, 30-34, highest bounty first; empty slots of the last page red. */
+    private static final int[] SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34};
+
     public MenuTab tab() {
         return new MenuTab() {
             @Override
@@ -192,8 +197,8 @@ public final class Bounties implements TabExecutor {
             @Override
             public ItemStack icon(Player viewer) {
                 List<Map.Entry<UUID, Double>> all = targets();
-                return Icons.of(plugin.gui(), "tabs.bounty", Material.SKELETON_SKULL,
-                        "on_you", Numbers.money(on(viewer.getUniqueId())),
+                return Icons.of(plugin.gui(), "tabs.bounty", Material.TARGET,
+                        "on_you", Numbers.money(on(viewer.getUniqueId())), "active", all.size(),
                         "top", all.isEmpty() ? "-" : Ui.name(all.get(0).getKey()) + " (" + Numbers.money(all.get(0).getValue()) + ")");
             }
 
@@ -204,43 +209,75 @@ public final class Bounties implements TabExecutor {
 
             @Override
             public int pages(Player viewer) {
-                return Ui.pages(targets().size(), 28);
+                return Ui.pages(targets().size(), SLOTS.length);
+            }
+
+            @Override
+            public boolean framePaging(Player viewer) {
+                return false;
             }
 
             @Override
             public void render(Player viewer, int page, Pane pane) {
-                int i = 0;
-                for (Map.Entry<UUID, Double> e : Ui.page(targets(), page, 28)) {
+                List<Map.Entry<UUID, Double>> all = targets();
+                int pages = Ui.pages(all.size(), SLOTS.length);
+                List<Map.Entry<UUID, Double>> shown = Ui.page(all, page, SLOTS.length);
+                for (int i = 0; i < SLOTS.length; i++) {
+                    if (i >= shown.size()) {
+                        pane.slot(SLOTS[i], Icons.filler(Material.RED_STAINED_GLASS_PANE), null);
+                        continue;
+                    }
+                    Map.Entry<UUID, Double> e = shown.get(i);
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("bounty.entry-lore"),
                             "amount", Numbers.money(e.getValue())));
-                    int n = 0;
-                    for (Map.Entry<UUID, Double> c : contributors(e.getKey())) {
-                        if (n++ >= 3) break;
-                        lore.add(Ui.fill(List.of(plugin.gui().str("bounty.contributor", "&7- &f%player% &7(%amount%)")),
-                                "player", Ui.name(c.getKey()), "amount", Numbers.money(c.getValue())).get(0));
+                    List<Map.Entry<UUID, Double>> contrib = contributors(e.getKey());
+                    int max = plugin.gui().integer("bounty.contributors-shown", 5);
+                    for (int n = 0; n < contrib.size() && n < max; n++) {
+                        lore.add(Ui.fill(List.of(plugin.gui().str("bounty.contributor", " &7▪ &f%player%: &a%amount%")),
+                                "player", Ui.name(contrib.get(n).getKey()),
+                                "amount", Numbers.money(contrib.get(n).getValue())).get(0));
                     }
-                    pane.content(i++, Ui.head(e.getKey(), Ui.fill(List.of(plugin.gui().str("bounty.entry-name",
-                            "&c%player%")), "player", Ui.name(e.getKey())).get(0), lore), null);
+                    if (contrib.size() > max) lore.add(Ui.fill(List.of(plugin.gui().str("bounty.more", "&fand %count% more...")),
+                            "count", contrib.size() - max).get(0));
+                    pane.slot(SLOTS[i], Ui.head(e.getKey(), Ui.fill(List.of(plugin.gui().str("bounty.entry-name",
+                            "&e&l%player%")), "player", Ui.name(e.getKey())).get(0), lore), null);
                 }
-                if (i == 0) pane.content(17, Icons.of(plugin.gui(), "bounty.empty", Material.BARRIER), null);
-                List<String> hunters = new ArrayList<>(plugin.gui().list("bounty.hunters.lore-top"));
+                if (page > 0) pane.slot(48, Icons.of(plugin.gui(), "bounty.previous", Material.ARROW), click -> pane.page(page - 1));
+                if (page + 1 < pages) pane.slot(52, Icons.of(plugin.gui(), "bounty.next", Material.ARROW), click -> pane.page(page + 1));
+                UUID u = viewer.getUniqueId();
+                List<String> hunters = new ArrayList<>(Ui.fill(plugin.gui().list("bounty.hunters.lore-top"),
+                        "kills", (long) GenMenuApi.stat(u, KILLS), "collected", Numbers.money(GenMenuApi.stat(u, COLLECTED))));
                 int rank = 0;
-                for (Map.Entry<UUID, Double> h : GenMenuApi.topStat(COLLECTED, 10).entrySet()) {
+                for (Map.Entry<UUID, Double> h : GenMenuApi.topStat(COLLECTED, plugin.gui().integer("bounty.hunters.shown", 3)).entrySet()) {
                     rank++;
                     hunters.add(Ui.fill(List.of(plugin.gui().str("bounty.hunters.line",
-                                    "&e#%rank% &f%player% &7- %amount% collected")), "rank", rank,
-                            "player", Ui.name(h.getKey()), "amount", Numbers.money(h.getValue()),
-                            "kills", (long) GenMenuApi.stat(h.getKey(), KILLS)).get(0));
+                                    " &e⬩ &e#%rank% &f%player%: &a%amount% &fcollected")), "rank", rank,
+                            "player", Ui.name(h.getKey()), "amount", Numbers.money(h.getValue())).get(0));
                 }
-                if (rank == 0) hunters.add(plugin.gui().str("bounty.hunters.none", "&7Nobody yet"));
-                pane.footer(0, Icons.of(Material.GOLDEN_SWORD, plugin.gui().str("bounty.hunters.name",
-                        "&6Bounty Hunters"), hunters), null);
-                UUID u = viewer.getUniqueId();
-                pane.footer(1, Icons.of(plugin.gui(), "bounty.mine", Material.PLAYER_HEAD,
-                        "on_you", Numbers.money(on(u)), "kills", (long) GenMenuApi.stat(u, KILLS),
-                        "collected", Numbers.money(GenMenuApi.stat(u, COLLECTED)),
-                        "min", Numbers.money(cfg().num("bounty.min", 100000))), null);
+                if (rank == 0) hunters.add(plugin.gui().str("bounty.hunters.none", " &7Nobody yet"));
+                hunters.addAll(plugin.gui().list("bounty.hunters.lore-bottom"));
+                pane.slot(49, Icons.of(Icons.material(plugin.gui().str("bounty.hunters.material", "OAK_SIGN"), Material.OAK_SIGN),
+                        plugin.gui().str("bounty.hunters.name", "&e&lBounty Hunters"), hunters), click -> top10(viewer));
+                pane.slot(50, Icons.of(plugin.gui(), "bounty.info", Material.BOOK,
+                        "on_you", Numbers.money(on(u)), "active", all.size()), null);
+                pane.slot(51, Icons.of(plugin.gui(), "bounty.create", Material.PAPER), click -> {
+                    viewer.closeInventory();
+                    plugin.messages().send(viewer, "bounty-create-how", "min", Numbers.money(cfg().num("bounty.min", 100000)));
+                });
             }
         };
+    }
+
+    /** "Click view the leaderboard": the top 10 hunters in chat. */
+    private void top10(Player p) {
+        p.closeInventory();
+        plugin.messages().send(p, "bounty-top-header");
+        int rank = 0;
+        for (Map.Entry<UUID, Double> h : GenMenuApi.topStat(COLLECTED, 10).entrySet()) {
+            rank++;
+            plugin.messages().send(p, "bounty-top-line", "rank", rank, "player", Ui.name(h.getKey()),
+                    "amount", Numbers.money(h.getValue()), "kills", (long) GenMenuApi.stat(h.getKey(), KILLS));
+        }
+        if (rank == 0) plugin.messages().send(p, "bounty-top-none");
     }
 }

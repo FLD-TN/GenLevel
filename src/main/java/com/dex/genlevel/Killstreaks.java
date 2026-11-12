@@ -4,6 +4,7 @@ import com.dex.gencore.api.GenMenuApi;
 import com.dex.gencore.config.Cfg;
 import com.dex.gencore.gui.Icons;
 import com.dex.gencore.menu.MenuTab;
+import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -109,14 +110,7 @@ public final class Killstreaks {
         if (t.bool("broadcast", true)) {
             plugin.messages().broadcast("killstreak-broadcast", "player", killer.getName(), "streak", c);
         }
-        if (auto(u)) {
-            give(killer, c);
-        } else {
-            Set<Integer> p = pending(u);
-            p.add(c);
-            pending(u, p);
-            plugin.messages().send(killer, "killstreak-pending", "streak", c);
-        }
+        give(killer, c);
     }
 
     public void died(Player victim) {
@@ -140,6 +134,24 @@ public final class Killstreaks {
 
     // ------------------------------------------------------------------ tab
 
+    /** Pika path: down column 2, across, up, across... (gui.yml killstreak.slots). */
+    private List<Integer> slots() {
+        List<Integer> out = new ArrayList<>();
+        for (String x : plugin.gui().list("killstreak.slots")) {
+            try {
+                out.add(Integer.parseInt(x.trim()));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        if (out.isEmpty()) {
+            for (int x : new int[]{2, 11, 20, 29, 38, 39, 40, 31, 22, 13, 4, 5, 6, 15, 24, 33, 42, 43, 44, 35, 26, 17, 8}) {
+                out.add(x);
+            }
+        }
+        return out;
+    }
+
     public MenuTab tab() {
         return new MenuTab() {
             @Override
@@ -150,9 +162,9 @@ public final class Killstreaks {
             @Override
             public ItemStack icon(Player viewer) {
                 Integer next = next(viewer.getUniqueId());
-                return Icons.of(plugin.gui(), "tabs.killstreak", Material.DIAMOND_SWORD,
+                return Icons.of(plugin.gui(), "tabs.killstreak", Material.GOLDEN_SWORD,
                         "current", current(viewer.getUniqueId()), "next", next == null ? "-" : next,
-                        "pending", pending(viewer.getUniqueId()).size());
+                        "highest", (long) GenMenuApi.stat(viewer.getUniqueId(), HIGHEST));
             }
 
             @Override
@@ -162,28 +174,38 @@ public final class Killstreaks {
 
             @Override
             public int pages(Player viewer) {
-                return Ui.pages(tiers().size(), 28);
+                return Ui.pages(tiers().size(), slots().size());
             }
 
             @Override
             public void render(Player viewer, int page, Pane pane) {
                 UUID u = viewer.getUniqueId();
                 int current = current(u);
+                Integer next = next(u);
                 Set<Integer> pending = pending(u);
+                List<Integer> slots = slots();
                 int i = 0;
-                for (int tier : Ui.page(tiers(), page, 28)) {
+                for (int tier : Ui.page(tiers(), page, slots.size())) {
                     Cfg t = cfg().section("tiers." + tier);
-                    String state = pending.contains(tier) ? "pending" : current >= tier ? "reached" : "locked";
-                    Object[] ph = {"streak", tier, "name", t.str("name", tier + " Kill Streak"), "current", current};
+                    String state = pending.contains(tier) ? "pending" : current >= tier ? "reached"
+                            : next != null && next == tier ? "next" : "locked";
+                    Object[] ph = {"streak", tier, "current", current};
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("killstreak.tier-top"), ph));
-                    lore.addAll(t.list("rewards"));
-                    lore.add("");
+                    for (String r : t.list("rewards")) {
+                        lore.add(Text.fill(plugin.gui().str("killstreak.reward-line", " &e⬩ %reward% &f(100% chance)"),
+                                "reward", r, "chance", Numbers.format(t.num("chance", 100))));
+                    }
                     lore.addAll(Ui.fill(plugin.gui().list("killstreak.state-" + state), ph));
-                    Material m = state.equals("locked") ? Material.RED_STAINED_GLASS_PANE
-                            : Icons.material(t.str("material", "IRON_SWORD"), Material.IRON_SWORD);
-                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("killstreak.tier-name", "&c%name%"), ph), lore);
+                    Material fallback = switch (state) {
+                        case "reached" -> Material.LIME_STAINED_GLASS_PANE;
+                        case "next", "pending" -> Material.CHEST_MINECART;
+                        default -> Material.RED_STAINED_GLASS_PANE;
+                    };
+                    Material m = Icons.material(plugin.gui().str("killstreak.material-" + state, fallback.name()), fallback);
+                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("killstreak.tier-name",
+                            "&#FF5A5A&l%streak% Kill Streak"), ph), lore);
                     if (state.equals("pending")) Ui.glint(item);
-                    pane.content(i++, item, click -> {
+                    pane.slot(slots.get(i++), item, click -> {
                         if (click != ClickType.LEFT || !pending(u).contains(tier)) return;
                         Set<Integer> p = pending(u);
                         p.remove(tier);
@@ -193,27 +215,11 @@ public final class Killstreaks {
                         pane.redraw();
                     });
                 }
-                boolean auto = auto(u);
-                pane.footer(0, Icons.of(plugin.gui(), "killstreak.info", Material.BOOK, "current", current,
-                        "highest", (long) GenMenuApi.stat(u, HIGHEST)), null);
-                pane.footer(1, Icons.of(plugin.gui(), auto ? "killstreak.auto-on" : "killstreak.auto-off",
-                        auto ? Material.LIME_DYE : Material.GRAY_DYE), click -> {
-                    GenMenuApi.profile(u, AUTO, auto ? null : "1");
-                    if (!auto) {
-                        // claim everything pending at once
-                        for (int t : pending(u)) give(viewer, t);
-                        pending(u, new LinkedHashSet<>());
-                    }
-                    pane.redraw();
-                });
-                if (!pending.isEmpty()) {
-                    pane.footer(2, Icons.of(plugin.gui(), "killstreak.claim-all", Material.CHEST_MINECART,
-                            "count", pending.size()), click -> {
-                        for (int t : pending(u)) give(viewer, t);
-                        pending(u, new LinkedHashSet<>());
-                        pane.redraw();
-                    });
-                }
+                pane.slot(49, Icons.of(plugin.gui(), "killstreak.info", Material.BOOK), null);
+                pane.slot(50, Ui.head(u, plugin.gui().str("killstreak.stats.name", "&#55D8FF&lKillstreak Statistics"),
+                        Ui.fill(plugin.gui().list("killstreak.stats.lore"),
+                                "kills", Numbers.grouped((long) GenMenuApi.stat(u, "kills")), "current", current,
+                                "highest", (long) GenMenuApi.stat(u, HIGHEST))), null);
             }
         };
     }

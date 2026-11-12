@@ -88,7 +88,13 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         GenMenuApi.registerTab(group, coinflips.tab());
         GenMenuApi.registerTab(group, daily.tab());
         GenMenuApi.registerTab(group, bounties.tab());
-        GenMenuApi.registerTab(group, new ProfileTab(this));
+        ProfileTab profile = new ProfileTab(this);
+        GenMenuApi.registerTab(group, profile);
+        var pcmd = getCommand("profile");
+        if (pcmd != null) {
+            pcmd.setExecutor(profile);
+            pcmd.setTabCompleter(profile);
+        }
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             try {
                 PapiHook hook = new PapiHook(this);

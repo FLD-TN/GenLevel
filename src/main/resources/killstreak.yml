@@ -1,7 +1,9 @@
-# GenLevel - killstreak.yml: Killstreak Rewards (Progression > Killstreak).
-# Giết liên tục không chết đạt mốc thì nhận thưởng (bật auto-claim trong menu để nhận ngay, không thì nhận tay).
-# Mỗi mốc: name, material, rewards (dòng hiện trong lore), commands (%player% %streak%), broadcast.
-# Chết thì streak về 0; thưởng đang chờ vẫn giữ.
+# GenLevel - killstreak.yml: Killstreak Rewards (Progression > Killstreak), mốc + lore theo Pika.
+# Giết liên tục không chết đạt mốc thì nhận thưởng ngay (Pika: gửi vào gifts). Chết thì streak về 0.
+# Mỗi mốc: rewards (dòng hiện trong lore, sau "⬩ " và trước "(100% chance)"), commands (%player% %streak%), broadcast.
+# Mốc 3 / 5 / 10 / 15 (4 ô đầu): ảnh Pika không có tooltip, thưởng là mình đặt.
+# Món chưa có trên server (Random Pet Box, Enchantment Rune, Money / Block Strength Bomb, Armor Trim Voucher):
+# lore giữ như Pika, chưa có lệnh phát. 1-3x Recall Beacon phát 2. Chainmail Armor Voucher (Random) phát áo xích.
 
 # Thông báo khi streak từ mức này bị chặn
 announce-end-from: 5
@@ -11,7 +13,7 @@ tiers:
     name: '3 Kill Streak'
     material: IRON_SWORD
     rewards:
-      - '&7- &f$250.000'
+      - '&f$250.000'
     commands:
       - 'eco give %player% 250000'
     broadcast: false
@@ -19,8 +21,8 @@ tiers:
     name: '5 Kill Streak'
     material: GOLDEN_SWORD
     rewards:
-      - '&7- &f$750.000'
-      - '&7- &fx2 Golden Apple'
+      - '&f$750.000'
+      - '&fx2 Golden Apple'
     commands:
       - 'eco give %player% 750000'
       - 'give %player% golden_apple 2'
@@ -28,8 +30,8 @@ tiers:
     name: '10 Kill Streak'
     material: DIAMOND_SWORD
     rewards:
-      - '&7- &f$2.500.000'
-      - '&7- &e10 Xu'
+      - '&f$2.500.000'
+      - '&e10 Xu'
     commands:
       - 'eco give %player% 2500000'
       - 'points give %player% 10'
@@ -37,17 +39,288 @@ tiers:
     name: '15 Kill Streak'
     material: DIAMOND_SWORD
     rewards:
-      - '&7- &f$5.000.000'
-      - '&7- &fx1 Totem of Undying'
+      - '&f$5.000.000'
+      - '&fx1 Totem of Undying'
     commands:
       - 'eco give %player% 5000000'
       - 'give %player% totem_of_undying 1'
   25:
-    name: '25 Kill Streak'
-    material: NETHERITE_SWORD
     rewards:
-      - '&7- &f$15.000.000'
-      - '&7- &e50 Xu'
+      - 'x1 &f&lIron Generator'
+      - 'x32 &8&lCobbled Deepslate Blocks'
+      - 'x1 &6Leather Boots &f(Protection I)'
     commands:
-      - 'eco give %player% 15000000'
-      - 'points give %player% 50'
+      - 'genadmin give %player% gen iron 1'
+      - 'genadmin give %player% block deepslate 32'
+      - 'minecraft:give %player% leather_boots[enchantments={protection:1}] 1'
+  40:
+    rewards:
+      - 'x1 &6&lMining Totem'
+      - 'x4 &6TNT Bomb'
+      - 'x1 &6Leather Leggings &f(Protection I)'
+      - 'x1 &7Stone Sword &f(Sharpness III)'
+    commands:
+      - 'genadmin give %player% totem mining 1'
+      - 'genadmin give %player% bomb tnt 4'
+      - 'minecraft:give %player% leather_leggings[enchantments={protection:1}] 1'
+      - 'minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1'
+  50:
+    rewards:
+      - 'x1 &e&lGold Generator'
+      - 'x1 &fIron Pickaxe'
+      - 'x16 &cRed Concrete Blocks'
+      - 'x1 &6Leather Chestplate &f(Protection I)'
+    commands:
+      - 'genadmin give %player% gen gold 1'
+      - 'genadmin give %player% pickaxe iron'
+      - 'genadmin give %player% block red_concrete 16'
+      - 'minecraft:give %player% leather_chestplate[enchantments={protection:1}] 1'
+  75:
+    rewards:
+      - 'x1 &c&lRedstone Generator'
+      - 'x1 &fChainmail Armor Voucher (Random)'
+      - 'x1 &7Stone Sword &f(Sharpness III)'
+    commands:
+      - 'genadmin give %player% gen redstone 1'
+      - 'minecraft:give %player% chainmail_chestplate 1'
+      - 'minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1'
+  100:
+    rewards:
+      - 'x1 &cStrength Totem'
+      - 'x8 &eYellow Concrete Blocks'
+      - 'x1 &fChainmail Helmet &f(Protection II)'
+      - 'x1 &fChainmail Chestplate &f(Protection II)'
+    commands:
+      - 'genadmin give %player% totem strength 1'
+      - 'genadmin give %player% block yellow_concrete 8'
+      - 'minecraft:give %player% chainmail_helmet[enchantments={protection:2}] 1'
+      - 'minecraft:give %player% chainmail_chestplate[enchantments={protection:2}] 1'
+  150:
+    rewards:
+      - 'x1 &9&lLapis Generator'
+      - 'x1 &9RPG Bomb'
+      - 'x1 &7Stone Sword'
+      - 'x1 &fChainmail Leggings &f(Protection II)'
+      - 'x1 &fChainmail Boots &f(Protection II)'
+      - '1x &aCorner Bunker'
+      - '1x &7Smoke Bomb'
+    commands:
+      - 'genadmin give %player% gen lapis 1'
+      - 'genadmin give %player% bomb rpg 1'
+      - 'minecraft:give %player% stone_sword 1'
+      - 'minecraft:give %player% chainmail_leggings[enchantments={protection:2}] 1'
+      - 'minecraft:give %player% chainmail_boots[enchantments={protection:2}] 1'
+      - 'genadmin give %player% tactical corner-bunker 1'
+      - 'genadmin give %player% tactical smoke-bomb 1'
+  200:
+    rewards:
+      - 'x1 &b&lDiamond Generator'
+      - 'x1 &#FF8A8ARandom Pet Box'
+    commands:
+      - 'genadmin give %player% gen diamond 1'
+  250:
+    rewards:
+      - 'x1 &a&lEmerald Generator'
+      - 'x1 &6&lWooden Turret'
+      - 'x16 &7Stone Bricks'
+    commands:
+      - 'genadmin give %player% gen emerald 1'
+      - 'genadmin give %player% turret wooden 1'
+      - 'genadmin give %player% block stone_bricks 16'
+  375:
+    rewards:
+      - 'x1 &f&lQuartz Generator'
+      - 'x1 &d&lRegeneration Totem'
+      - 'x1 &fIron Helmet &f(Protection III)'
+      - 'x1 &fIron Boots &f(Protection III)'
+      - 'x1 &dNormal Crossbow &f(Quick Charge II)'
+    commands:
+      - 'genadmin give %player% gen quartz 1'
+      - 'genadmin give %player% totem regen 1'
+      - 'minecraft:give %player% iron_helmet[enchantments={protection:3}] 1'
+      - 'minecraft:give %player% iron_boots[enchantments={protection:3}] 1'
+      - 'minecraft:give %player% crossbow[enchantments={quick_charge:2}] 1'
+  500:
+    rewards:
+      - 'x1 &a&lMoney Totem'
+      - 'x1 &bDiamond Pickaxe'
+      - 'x32 &cC4 Bomb'
+      - 'x1 &dNormal Bow &f(Power IV)'
+      - 'x1 &dNormal Crossbow &f(Quick Charge II)'
+      - 'x1 &fIron Helmet &f(Protection III)'
+      - 'x1 &fIron Boots &f(Protection III)'
+      - '1x &aCorner Bunker'
+      - '1x &7Defense Wall'
+      - '1x &d&lWayfinder Armor Trim Voucher &f(Seasonal)'
+    commands:
+      - 'genadmin give %player% totem money 1'
+      - 'genadmin give %player% pickaxe diamond'
+      - 'genadmin give %player% bomb c4 32'
+      - 'minecraft:give %player% bow[enchantments={power:4}] 1'
+      - 'minecraft:give %player% crossbow[enchantments={quick_charge:2}] 1'
+      - 'minecraft:give %player% iron_helmet[enchantments={protection:3}] 1'
+      - 'minecraft:give %player% iron_boots[enchantments={protection:3}] 1'
+      - 'genadmin give %player% tactical corner-bunker 1'
+      - 'genadmin give %player% tactical defence-wall 1'
+  625:
+    rewards:
+      - 'x1 &f&lQuartz Generator'
+      - 'x32 &aLime Concrete'
+    commands:
+      - 'genadmin give %player% gen quartz 1'
+      - 'genadmin give %player% block lime_concrete 32'
+  750:
+    rewards:
+      - 'x1 &f&lQuartz Block Generator'
+      - 'x1 &7&lStone Turret'
+      - 'x1 &#FF8A8ARandom Pet Box'
+      - 'x1 &fIron Chestplate &f(Protection III)'
+      - 'x1 &fIron Leggings &f(Protection III)'
+      - 'x1 &fIron Sword &f(Sharpness IV)'
+    commands:
+      - 'genadmin give %player% gen quartz_block 1'
+      - 'genadmin give %player% turret stone 1'
+      - 'minecraft:give %player% iron_chestplate[enchantments={protection:3}] 1'
+      - 'minecraft:give %player% iron_leggings[enchantments={protection:3}] 1'
+      - 'minecraft:give %player% iron_sword[enchantments={sharpness:4}] 1'
+  1000:
+    rewards:
+      - '&b&lHeart of the Sea Generator'
+      - 'x1 &fInstant &d&lEnchantment Rune'
+      - 'x1 &fIron Helmet &f(Protection IV)'
+      - 'x1 &fIron Chestplate &f(Protection IV)'
+      - 'x1 &fIron Leggings &f(Protection IV)'
+      - 'x1 &fIron Boots &f(Protection IV)'
+      - 'x1 &fIron Sword &f(Sharpness V)'
+      - 'x1 &fIron Axe &f(Sharpness V)'
+      - 'x1 &fIron Pickaxe &f(Efficiency IV)'
+      - '1-3x &b&lRecall Beacon'
+    commands:
+      - 'genadmin give %player% gen heart_of_the_sea 1'
+      - 'minecraft:give %player% iron_helmet[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% iron_chestplate[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% iron_leggings[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% iron_boots[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% iron_sword[enchantments={sharpness:5}] 1'
+      - 'minecraft:give %player% iron_axe[enchantments={sharpness:5}] 1'
+      - 'genadmin give %player% pickaxe iron'
+      - 'genadmin give %player% tactical recall-beacon 2'
+  1250:
+    rewards:
+      - 'x1 &b&lHeart of the Sea Generator'
+      - 'x1 &f&lIron Turret'
+      - 'x8 &dPurple Concrete'
+      - 'x1 &dNormal Bow &f(Power V)'
+      - 'x1 &dNormal Crossbow &f(Quick Charge III)'
+      - '1x &7Smoke Bomb'
+      - '1x &7Defense Wall'
+      - '1x &#8C7CFFEscape Tower'
+      - '1x &aCorner Bunker'
+    commands:
+      - 'genadmin give %player% gen heart_of_the_sea 1'
+      - 'genadmin give %player% turret iron 1'
+      - 'genadmin give %player% block purple_concrete 8'
+      - 'minecraft:give %player% bow[enchantments={power:5}] 1'
+      - 'minecraft:give %player% crossbow[enchantments={quick_charge:3}] 1'
+      - 'genadmin give %player% tactical smoke-bomb 1'
+      - 'genadmin give %player% tactical defence-wall 1'
+      - 'genadmin give %player% tactical escape-tower 1'
+      - 'genadmin give %player% tactical corner-bunker 1'
+  1500:
+    rewards:
+      - 'x1 &f&lNether Star Generator'
+      - 'x1 &cNetherite Sword &f(Sharpness V)'
+      - 'x1 &cNetherite Axe &f(Sharpness V)'
+      - 'x1 &cNetherite Pickaxe &f(Efficiency V)'
+      - '2x &7Smoke Bomb'
+      - '1x &7Defense Wall'
+      - '1x &#8C7CFFEscape Tower'
+    commands:
+      - 'genadmin give %player% gen nether_star 1'
+      - 'minecraft:give %player% netherite_sword[enchantments={sharpness:5}] 1'
+      - 'minecraft:give %player% netherite_axe[enchantments={sharpness:5}] 1'
+      - 'genadmin give %player% pickaxe netherite'
+      - 'genadmin give %player% tactical smoke-bomb 2'
+      - 'genadmin give %player% tactical defence-wall 1'
+      - 'genadmin give %player% tactical escape-tower 1'
+  1750:
+    rewards:
+      - 'x1 &9&lBeacon Generator'
+      - 'x1 &e&lGolden Turret'
+      - 'x16 &8Black Concrete'
+      - '1x &aCorner Bunker'
+      - '2x &7Defense Wall'
+      - '1x &7Smoke Bomb'
+    commands:
+      - 'genadmin give %player% gen beacon 1'
+      - 'genadmin give %player% turret golden 1'
+      - 'minecraft:give %player% black_concrete 16'
+      - 'genadmin give %player% tactical corner-bunker 1'
+      - 'genadmin give %player% tactical defence-wall 2'
+      - 'genadmin give %player% tactical smoke-bomb 1'
+  2000:
+    rewards:
+      - 'x1 &a&lMoney &fBomb'
+      - 'x1 &bDiamond Helmet &f(Protection IV)'
+      - 'x1 &bDiamond Chestplate &f(Protection IV)'
+      - 'x1 &bDiamond Leggings &f(Protection IV)'
+      - 'x1 &bDiamond Boots &f(Protection IV)'
+      - 'x1 &c&lNuke Bomb'
+      - '3x &7Defense Wall'
+      - '2x &#8C7CFFEscape Tower'
+      - '2x &aCorner Bunker'
+    commands:
+      - 'minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% diamond_chestplate[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% diamond_leggings[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% diamond_boots[enchantments={protection:4}] 1'
+      - 'genadmin give %player% bomb nuke 1'
+      - 'genadmin give %player% tactical defence-wall 3'
+      - 'genadmin give %player% tactical escape-tower 2'
+      - 'genadmin give %player% tactical corner-bunker 2'
+  2250:
+    rewards:
+      - 'x1 &d&lDragon Egg Generator'
+      - 'x1 &b&lDiamond Turret'
+      - 'x1 &9&lBlock Strength Bomb &f(x1)'
+      - 'x1 &bDiamond Sword &f(Sharpness V)'
+      - 'x1 &bDiamond Axe &f(Sharpness V)'
+      - 'x1 &bDiamond Pickaxe &f(Efficiency V)'
+      - '3x &7Defense Wall'
+      - '2x &#8C7CFFEscape Tower'
+      - '2x &aCorner Bunker'
+    commands:
+      - 'genadmin give %player% gen dragon_egg 1'
+      - 'genadmin give %player% turret diamond 1'
+      - 'minecraft:give %player% diamond_sword[enchantments={sharpness:5}] 1'
+      - 'minecraft:give %player% diamond_axe[enchantments={sharpness:5}] 1'
+      - 'genadmin give %player% pickaxe diamond'
+      - 'genadmin give %player% tactical defence-wall 3'
+      - 'genadmin give %player% tactical escape-tower 2'
+      - 'genadmin give %player% tactical corner-bunker 2'
+  2500:
+    rewards:
+      - 'x2 &fInstant &d&lEnchantment Rune'
+      - 'x32 &7Nether Tuff Blocks'
+      - 'x3 &#FF8A8ARandom Pet Box'
+      - 'x1 &cNetherite Helmet &f(Protection IV)'
+      - 'x1 &cNetherite Chestplate &f(Protection IV)'
+      - 'x1 &cNetherite Leggings &f(Protection IV)'
+      - 'x1 &cNetherite Boots &f(Protection IV)'
+      - '3x &7Smoke Bomb'
+      - '3x &7Defense Wall'
+      - '2x &#8C7CFFEscape Tower'
+      - '2x &aCorner Bunker'
+      - '3x &b&lRecall Beacon'
+      - '1x &d&lRaiser Armor Trim Voucher &f(Seasonal)'
+    commands:
+      - 'genadmin give %player% block tuff 32'
+      - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% netherite_chestplate[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% netherite_leggings[enchantments={protection:4}] 1'
+      - 'minecraft:give %player% netherite_boots[enchantments={protection:4}] 1'
+      - 'genadmin give %player% tactical smoke-bomb 3'
+      - 'genadmin give %player% tactical defence-wall 3'
+      - 'genadmin give %player% tactical escape-tower 2'
+      - 'genadmin give %player% tactical corner-bunker 2'
+      - 'genadmin give %player% tactical recall-beacon 3'

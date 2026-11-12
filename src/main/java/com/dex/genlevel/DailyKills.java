@@ -108,13 +108,11 @@ public final class DailyKills {
         GenMenuApi.maxStat(u, HIGHEST, streak);
         GenMenuApi.addStat(u, "daily-completed", 1);
         plugin.messages().send(killer, "daily-complete", "challenge", challenge, "streak", streak);
-        for (String id : cfg().keys("days." + challenge + ".rewards")) {
-            Cfg r = cfg().section("days." + challenge + ".rewards." + id);
-            if (r == null || ThreadLocalRandom.current().nextDouble(100) >= r.num("chance", 100)) continue;
+        for (Cfg r : roll(challenge)) {
             for (String c : r.list("commands")) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", killer.getName()));
             }
-            plugin.messages().send(killer, "daily-reward", "reward", r.str("name", id));
+            plugin.messages().send(killer, "daily-reward", "reward", r.str("name", "?"));
         }
         if (challenge == 7) {
             for (String c : cfg().list("streak-bonus.commands")) {
@@ -122,6 +120,34 @@ public final class DailyKills {
             }
             plugin.messages().send(killer, "daily-bonus");
         }
+    }
+
+    /**
+     * Rewards won: {@code pick: one} (Pika: the chances are weights, one reward is drawn), otherwise every reward
+     * rolls its own chance.
+     */
+    private List<Cfg> roll(int challenge) {
+        List<Cfg> all = new ArrayList<>();
+        for (String id : cfg().keys("days." + challenge + ".rewards")) {
+            Cfg r = cfg().section("days." + challenge + ".rewards." + id);
+            if (r != null) all.add(r);
+        }
+        List<Cfg> out = new ArrayList<>();
+        if (cfg().str("pick", "one").equalsIgnoreCase("one")) {
+            double total = 0;
+            for (Cfg r : all) total += Math.max(0, r.num("chance", 0));
+            double x = ThreadLocalRandom.current().nextDouble(Math.max(total, 1e-9));
+            for (Cfg r : all) {
+                x -= Math.max(0, r.num("chance", 0));
+                if (x < 0) {
+                    out.add(r);
+                    break;
+                }
+            }
+            return out;
+        }
+        for (Cfg r : all) if (ThreadLocalRandom.current().nextDouble(100) < r.num("chance", 100)) out.add(r);
+        return out;
     }
 
     // ------------------------------------------------------------------ tab
@@ -136,8 +162,9 @@ public final class DailyKills {
             @Override
             public ItemStack icon(Player viewer) {
                 UUID u = viewer.getUniqueId();
-                return Icons.of(plugin.gui(), "tabs.daily-kill", Material.EMERALD, "streak", streak(u),
-                        "highest", (long) GenMenuApi.stat(u, HIGHEST));
+                return Icons.of(plugin.gui(), "tabs.daily-kill", Material.CROSSBOW, "streak", streak(u),
+                        "highest", (long) GenMenuApi.stat(u, HIGHEST),
+                        "ks", plugin.killstreaks().current(u), "ks_highest", (long) GenMenuApi.stat(u, Killstreaks.HIGHEST));
             }
 
             @Override
@@ -153,26 +180,28 @@ public final class DailyKills {
                 for (int day = 1; day <= 7; day++) {
                     int target = target(u, day);
                     String state = day < today || (day == today && done) ? "done" : day == today ? "today" : "locked";
-                    Object[] ph = {"day", day, "kills", day == today ? killsToday(u) : day < today || done ? target : 0,
-                            "target", target};
+                    Object[] ph = {"day", day, "kills", day == today ? killsToday(u) : target, "target", target};
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("daily.lore-" + state), ph));
-                    lore.addAll(Ui.fill(plugin.gui().list("daily.rewards-top"), ph));
-                    for (String id : cfg().keys("days." + day + ".rewards")) {
-                        Cfg r = cfg().section("days." + day + ".rewards." + id);
-                        lore.add(Text.fill(plugin.gui().str("daily.reward-line", "&7(%chance%%) &f%name%"),
-                                "chance", com.dex.gencore.util.Numbers.format(r.num("chance", 100)),
-                                "name", r.str("name", id)));
+                    if (!state.equals("locked")) {
+                        for (String id : cfg().keys("days." + day + ".rewards")) {
+                            Cfg r = cfg().section("days." + day + ".rewards." + id);
+                            lore.add(Text.fill(plugin.gui().str("daily.reward-line", " &7⬩ &6(%chance%%) %name%"),
+                                    "chance", com.dex.gencore.util.Numbers.format(r.num("chance", 100)),
+                                    "name", r.str("name", id)));
+                        }
                     }
-                    Material m = switch (state) {
+                    Material fallback = switch (state) {
                         case "done" -> Material.LIME_STAINED_GLASS_PANE;
-                        case "today" -> Icons.material(cfg().str("days." + day + ".material", "IRON_SWORD"), Material.IRON_SWORD);
+                        case "today" -> Material.MINECART;
                         default -> Material.RED_STAINED_GLASS_PANE;
                     };
-                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("daily.name", "&aKill Challenge: %day%"), ph), lore);
-                    if (state.equals("today")) Ui.glint(item);
-                    pane.content(13 + day, item, null);
+                    Material m = Icons.material(plugin.gui().str("daily.material-" + state, fallback.name()), fallback);
+                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("daily.name-" + state,
+                            "&e&lKill Challenge: %day%"), ph), lore);
+                    pane.slot(19 + day, item, null);
                 }
-                pane.footer(0, Icons.of(plugin.gui(), "daily.info", Material.BOOK, "streak", streak(u),
+                pane.slot(13, Icons.of(plugin.gui(), "daily.info", Material.BOOK), null);
+                pane.slot(15, Icons.of(plugin.gui(), "daily.stats", Material.ENCHANTED_BOOK, "streak", streak(u),
                         "highest", (long) GenMenuApi.stat(u, HIGHEST)), null);
             }
         };

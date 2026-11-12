@@ -20,6 +20,9 @@ commands:
     description: Place a bounty on a player
     usage: /bounty <player> <amount>
     aliases: [bounties]
+  profile:
+    description: Xem hồ sơ người chơi
+    usage: /profile [người]
   genlevel:
     description: Quản trị level
     usage: /genlevel help

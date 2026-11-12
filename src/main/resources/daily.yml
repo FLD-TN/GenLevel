@@ -2,15 +2,20 @@
 # Mỗi ngày 1 mục tiêu kill. Hoàn thành liên tiếp các ngày thì đi qua thử thách 1 > 7 rồi lặp lại; bỏ 1 ngày thì về 1.
 # Mục tiêu = base + per-level x (level - 1) + per-day x (thử thách - 1), tối đa max.
 # Thưởng mỗi thử thách: chance (%) và commands (%player%), name hiện trong menu.
+# Thử thách 1 và 3 theo Pika; 2, 4, 5, 6, 7 chưa có ảnh nên là mình đặt.
 
 timezone: 'Asia/Ho_Chi_Minh'
 actionbar: true
 
+# Pika: thử thách 1 = 25 kill, 3 = 75 kill (mỗi thử thách +25)
 target:
-  base: 5
-  per-level: 1
-  per-day: 2
-  max: 75
+  base: 25
+  per-level: 0
+  per-day: 25
+  max: 175
+
+# one = chance là trọng số, quay ra 1 phần thưởng (Pika); all = mỗi phần thưởng tự quay chance của nó
+pick: one
 
 # Thêm khi xong thử thách 7
 streak-bonus:
@@ -19,37 +24,41 @@ streak-bonus:
 
 days:
   1:
-    material: WOODEN_SWORD
     rewards:
-      money: { name: '$500.000', chance: 100, commands: ['eco give %player% 500000'] }
-      concrete: { name: 'x8 Red Concrete', chance: 30, commands: ['give %player% red_concrete 8'] }
+      cobble: { name: 'x8 &7Cobblestone Blocks', chance: 40, commands: ['genadmin give %player% block cobblestone 8'] }
+      stone: { name: 'x4 &7Stone Blocks', chance: 30, commands: ['genadmin give %player% block stone 4'] }
+      tnt: { name: 'x2 &6TNT Bomb', chance: 15, commands: ['genadmin give %player% bomb tnt 2'] }
+      coal: { name: 'x1 &7&lCoal Generator', chance: 10, commands: ['genadmin give %player% gen coal 1'] }
+      lightblue: { name: 'x16 &bLight Blue Concrete', chance: 5, commands: ['genadmin give %player% block light_blue_concrete 16'] }
+      wall: { name: '1x &7Defense Wall', chance: 2, commands: ['genadmin give %player% tactical defence-wall 1'] }
   2:
-    material: STONE_SWORD
     rewards:
       money: { name: '$750.000', chance: 100, commands: ['eco give %player% 750000'] }
       gapple: { name: 'x2 Golden Apple', chance: 50, commands: ['give %player% golden_apple 2'] }
   3:
-    material: IRON_SWORD
     rewards:
-      money: { name: '$1.000.000', chance: 100, commands: ['eco give %player% 1000000'] }
-      xu: { name: '5 Xu', chance: 50, commands: ['points give %player% 5'] }
+      red: { name: 'x8 &cRed Concrete Blocks', chance: 30, commands: ['genadmin give %player% block red_concrete 8'] }
+      gold: { name: '&6Gold Generator', chance: 25, commands: ['genadmin give %player% gen gold 1'] }
+      rpg: { name: '1x &9RPG Bomb', chance: 20, commands: ['genadmin give %player% bomb rpg 1'] }
+      yellow: { name: 'x16 &eYellow Concrete Blocks', chance: 15, commands: ['genadmin give %player% block yellow_concrete 16'] }
+      wall: { name: '2x &7Defense Wall', chance: 6, commands: ['genadmin give %player% tactical defence-wall 2'] }
+      tower: { name: '2x &#8C7CFFEscape Tower', chance: 3, commands: ['genadmin give %player% tactical escape-tower 2'] }
+      smoke: { name: '2x &7Smoke Bomb', chance: 3, commands: ['genadmin give %player% tactical smoke-bomb 2'] }
+      redstone: { name: 'x1 &cRedstone Generator', chance: 7, commands: ['genadmin give %player% gen redstone 1'] }
+      mining: { name: '1x &6Mining &fTotem (5m | Personal)', chance: 3, commands: ['genadmin give %player% totem mining 1'] }
   4:
-    material: IRON_SWORD
     rewards:
       money: { name: '$1.500.000', chance: 100, commands: ['eco give %player% 1500000'] }
       totem: { name: 'x1 Totem of Undying', chance: 25, commands: ['give %player% totem_of_undying 1'] }
   5:
-    material: GOLDEN_SWORD
     rewards:
       money: { name: '$2.000.000', chance: 100, commands: ['eco give %player% 2000000'] }
       xu: { name: '10 Xu', chance: 50, commands: ['points give %player% 10'] }
   6:
-    material: DIAMOND_SWORD
     rewards:
       money: { name: '$3.000.000', chance: 100, commands: ['eco give %player% 3000000'] }
       totem: { name: 'x1 Totem of Undying', chance: 50, commands: ['give %player% totem_of_undying 1'] }
   7:
-    material: NETHERITE_SWORD
     rewards:
       money: { name: '$5.000.000', chance: 100, commands: ['eco give %player% 5000000'] }
       xu: { name: '25 Xu', chance: 100, commands: ['points give %player% 25'] }
