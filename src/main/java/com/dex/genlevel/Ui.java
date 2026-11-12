@@ -22,7 +22,7 @@ final class Ui {
         ItemStack head = Icons.of(Material.PLAYER_HEAD, name, lore);
         if (head.getItemMeta() instanceof SkullMeta sm) {
             OfflinePlayer op = Bukkit.getOfflinePlayer(player);
-            sm.setOwningPlayer(op);
+            com.dex.gencore.util.Heads.owner(sm, player, op.getName());
             head.setItemMeta(sm);
         }
         return head;
