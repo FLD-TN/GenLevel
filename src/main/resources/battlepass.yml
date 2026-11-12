@@ -1,0 +1,58 @@
+# GenLevel - battlepass.yml: thưởng theo level. free = ai cũng nhận, premium = cần quyền genlevel.premium.
+# Mỗi phần thưởng: name, material (icon), lore, commands (%player% %level%).
+# BattlePass không cho thêm EXP. Ví dụ dưới đây là mẫu, sửa theo kinh tế server.
+levels:
+  1:
+    free:
+      name: '&#7CFC9A16 bít tết'
+      material: COOKED_BEEF
+      commands: ['give %player% cooked_beef 16']
+    premium:
+      name: '&#FFD16610.000$'
+      material: GOLD_NUGGET
+      commands: ['eco give %player% 10000']
+  5:
+    free:
+      name: '&#7CFC9A5.000$'
+      material: GOLD_NUGGET
+      commands: ['eco give %player% 5000']
+    premium:
+      name: '&#FFD166Totem Money'
+      material: EMERALD
+      commands: ['genadmin give %player% totem money 1']
+  10:
+    free:
+      name: '&#7CFC9AGrenade x2'
+      material: FIRE_CHARGE
+      commands: ['genadmin give %player% bomb grenade 2']
+    premium:
+      name: '&#FFD166TNT x8'
+      material: TNT
+      commands: ['genadmin give %player% bomb tnt 8']
+  20:
+    free:
+      name: '&#7CFC9AEscape Tower'
+      material: LADDER
+      commands: ['genadmin give %player% tactical escape-tower 1']
+    premium:
+      name: '&#FFD166C4 x4'
+      material: TNT_MINECART
+      commands: ['genadmin give %player% bomb c4 4']
+  30:
+    free:
+      name: '&#7CFC9A100.000$'
+      material: GOLD_INGOT
+      commands: ['eco give %player% 100000']
+    premium:
+      name: '&#FFD166Nâng cấp offline'
+      material: CLOCK
+      commands: ['genadmin give %player% offlinetoken 1']
+  50:
+    free:
+      name: '&#7CFC9AShield 2 giờ (ước lượng)'
+      material: SHIELD
+      commands: ['eco give %player% 7500']
+    premium:
+      name: '&#FFD166Nuke'
+      material: RESPAWN_ANCHOR
+      commands: ['genadmin give %player% bomb nuke 1']

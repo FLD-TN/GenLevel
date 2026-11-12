@@ -1,0 +1,286 @@
+package com.dex.genlevel;
+
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.config.Messages;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.net.InetSocketAddress;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.logging.Level;
+
+/**
+ * GenPvP levels: ELO-style EXP from kills, level rewards (armor trims...), Weekly Top points for level-ups, a free
+ * and a premium BattlePass track (the pass gives no EXP), rebirth at the top level. Everything ends with the season.
+ */
+public final class GenLevelPlugin extends JavaPlugin implements Listener {
+
+    /** A reward of the pass: shown item and console commands. */
+    public record Reward(String name, Material material, List<String> lore, List<String> commands) {
+    }
+
+    private volatile Cfg cfg;
+    private volatile Cfg gui;
+    private volatile Messages messages;
+    private volatile LevelMath math;
+    private final Map<Integer, Reward> free = new HashMap<>();
+    private final Map<Integer, Reward> premium = new HashMap<>();
+    private Store store;
+    /** killer|victim -> kill times (anti farm) */
+    private final Map<String, Deque<Long>> recentKills = new HashMap<>();
+    private Object papi;
+
+    @Override
+    public void onEnable() {
+        store = new Store(getLogger());
+        try {
+            store.open(new File(getDataFolder(), "genlevel.db"));
+        } catch (Exception ex) {
+            getLogger().log(Level.SEVERE, "Could not open genlevel.db, GenLevel is disabled", ex);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        reload();
+        getServer().getPluginManager().registerEvents(this, this);
+        LevelCommand cmd = new LevelCommand(this);
+        for (String c : List.of("level", "genlevel")) {
+            var pc = getCommand(c);
+            if (pc != null) {
+                pc.setExecutor(cmd);
+                pc.setTabCompleter(cmd);
+            }
+        }
+        String group = cfg.str("menu.group", "progress");
+        GenMenuApi.registerTab(group, new LevelTab(this));
+        GenMenuApi.registerTab(group, new PassTab(this));
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            try {
+                PapiHook hook = new PapiHook(this);
+                if (hook.register()) papi = hook;
+            } catch (Throwable t) {
+                getLogger().log(Level.WARNING, "Could not register PlaceholderAPI expansion", t);
+            }
+        }
+        getLogger().info("GenLevel " + getPluginMeta().getVersion() + " enabled: max level " + math.maxLevel());
+    }
+
+    @Override
+    public void onDisable() {
+        try {
+            GenMenuApi.unregisterTab("level");
+            GenMenuApi.unregisterTab("battlepass");
+        } catch (Throwable ignored) {
+            // GenCore already gone
+        }
+        if (papi != null) {
+            try {
+                ((PapiHook) papi).unregister();
+            } catch (Throwable ignored) {
+                // gone
+            }
+        }
+        if (store != null) store.close();
+    }
+
+    public void reload() {
+        cfg = Cfg.load(this, "config.yml");
+        gui = Cfg.load(this, "gui.yml");
+        messages = new Messages(Cfg.load(this, "messages.yml"));
+        math = new LevelMath(cfg.num("levels.base-exp", 100), cfg.num("levels.exponent", 1.4),
+                Math.max(2, cfg.integer("levels.max-level", 50)), cfg.num("exp.kill", 25),
+                Math.max(1, cfg.integer("exp.no-exp-level-gap", 7)), cfg.num("exp.step-per-level", 0.1),
+                cfg.num("exp.min-factor", 0.3), cfg.num("exp.max-factor", 2));
+        Cfg pass = Cfg.load(this, "battlepass.yml");
+        free.clear();
+        premium.clear();
+        for (String k : pass.keys("levels")) {
+            try {
+                int level = Integer.parseInt(k.trim());
+                Reward f = reward(pass.section("levels." + k + ".free"));
+                Reward p = reward(pass.section("levels." + k + ".premium"));
+                if (f != null) free.put(level, f);
+                if (p != null) premium.put(level, p);
+            } catch (NumberFormatException ex) {
+                getLogger().warning("[battlepass.yml] level '" + k + "' is not a number");
+            }
+        }
+    }
+
+    private static Reward reward(Cfg c) {
+        if (c == null) return null;
+        Material m = Material.matchMaterial(c.str("material", "CHEST"));
+        return new Reward(c.str("name", "Reward"), m == null ? Material.CHEST : m, c.list("lore"), c.list("commands"));
+    }
+
+    // ------------------------------------------------------------------ EXP
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onDeath(PlayerDeathEvent event) {
+        Player victim = event.getEntity();
+        Player killer = victim.getKiller();
+        if (killer == null || killer.equals(victim)) return;
+        if (sameIp(killer, victim) && cfg.bool("exp.block-same-ip", true)) return;
+        if (farming(killer.getUniqueId(), victim.getUniqueId())) {
+            messages.actionbar(killer, "exp-farm");
+            return;
+        }
+        long exp = math.killExp(store.get(killer.getUniqueId()).level, store.get(victim.getUniqueId()).level);
+        if (exp <= 0) {
+            messages.actionbar(killer, "exp-too-weak");
+            return;
+        }
+        addExp(killer, exp);
+        messages.actionbar(killer, "exp-gained", "exp", exp);
+    }
+
+    private static boolean sameIp(Player a, Player b) {
+        InetSocketAddress x = a.getAddress();
+        InetSocketAddress y = b.getAddress();
+        return x != null && y != null && x.getAddress() != null && y.getAddress() != null
+                && x.getAddress().getHostAddress().equals(y.getAddress().getHostAddress());
+    }
+
+    /** More than {@code exp.pair-max-kills} kills of the same victim in {@code exp.pair-window-minutes}. */
+    private boolean farming(UUID killer, UUID victim) {
+        long window = cfg.integer("exp.pair-window-minutes", 10) * 60_000L;
+        int max = cfg.integer("exp.pair-max-kills", 3);
+        long now = System.currentTimeMillis();
+        Deque<Long> times = recentKills.computeIfAbsent(killer + "|" + victim, k -> new ArrayDeque<>());
+        while (!times.isEmpty() && now - times.peekFirst() > window) times.pollFirst();
+        times.addLast(now);
+        return times.size() > max;
+    }
+
+    /** Adds EXP (kills, staff); levels up and runs the level rewards. */
+    public void addExp(Player p, long amount) {
+        Store.Data d = store.get(p.getUniqueId());
+        LevelMath.Progress r = math.add(d.level, d.exp, amount);
+        int from = d.level;
+        d.level = r.level();
+        d.exp = r.exp();
+        store.save(p.getUniqueId());
+        for (int lv = from + 1; lv <= r.level(); lv++) levelUp(p, lv);
+    }
+
+    private void levelUp(Player p, int level) {
+        messages.send(p, "level-up", "level", level);
+        messages.title(p, "level-up-title", "level", level);
+        p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 1f, 1f);
+        for (String c : cfg.list("levels.every-level-commands")) run(c, p, level);
+        for (String c : cfg.list("levels.rewards." + level)) run(c, p, level);
+        if (level == math.maxLevel()) messages.send(p, "max-level");
+    }
+
+    private void run(String command, Player p, int level) {
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(command, "player", p.getName(),
+                "level", level, "rebirths", store.get(p.getUniqueId()).rebirths));
+    }
+
+    // ------------------------------------------------------------------ rebirth / pass
+
+    public enum RebirthResult { OK, NOT_MAX, MAX_REBIRTHS }
+
+    public RebirthResult rebirth(Player p) {
+        Store.Data d = store.get(p.getUniqueId());
+        if (d.level < math.maxLevel()) return RebirthResult.NOT_MAX;
+        int max = cfg.integer("rebirth.max", 10);
+        if (max > 0 && d.rebirths >= max) return RebirthResult.MAX_REBIRTHS;
+        d.rebirths++;
+        d.level = 1;
+        d.exp = 0;
+        if (cfg.bool("rebirth.reset-pass", true)) {
+            d.freeClaimed.clear();
+            d.premiumClaimed.clear();
+        }
+        store.save(p.getUniqueId());
+        for (String c : cfg.list("rebirth.commands")) run(c, p, 1);
+        messages.broadcast("rebirth-done", "player", p.getName(), "rebirths", d.rebirths);
+        return RebirthResult.OK;
+    }
+
+    public boolean premium(Player p) {
+        return p.hasPermission("genlevel.premium");
+    }
+
+    public enum ClaimResult { OK, LOCKED, CLAIMED, NO_PREMIUM, NONE }
+
+    public ClaimResult claim(Player p, int level, boolean premiumTrack) {
+        Reward r = (premiumTrack ? premium : free).get(level);
+        if (r == null) return ClaimResult.NONE;
+        Store.Data d = store.get(p.getUniqueId());
+        if (d.level < level) return ClaimResult.LOCKED;
+        if (premiumTrack && !premium(p)) return ClaimResult.NO_PREMIUM;
+        if (!(premiumTrack ? d.premiumClaimed : d.freeClaimed).add(level)) return ClaimResult.CLAIMED;
+        store.save(p.getUniqueId());
+        for (String c : r.commands()) run(c, p, level);
+        messages.send(p, "pass-claimed", "reward", r.name(), "level", level);
+        return ClaimResult.OK;
+    }
+
+    /** Rewards ready to claim (for the tab icon). */
+    public int claimable(Player p) {
+        Store.Data d = store.get(p.getUniqueId());
+        int n = 0;
+        for (int lv : free.keySet()) if (lv <= d.level && !d.freeClaimed.contains(lv)) n++;
+        if (premium(p)) for (int lv : premium.keySet()) if (lv <= d.level && !d.premiumClaimed.contains(lv)) n++;
+        return n;
+    }
+
+    public String progressBar(Player p) {
+        Store.Data d = store.get(p.getUniqueId());
+        if (d.level >= math.maxLevel()) return gui.str("bar-max", "&a■■■■■■■■■■");
+        long need = math.expToNext(d.level);
+        int filled = (int) Math.min(10, Math.floor(d.exp * 10.0 / need));
+        return "&a" + "■".repeat(filled) + "&7" + "■".repeat(10 - filled);
+    }
+
+    public String expText(Player p) {
+        Store.Data d = store.get(p.getUniqueId());
+        return d.level >= math.maxLevel() ? "MAX" : Numbers.grouped(d.exp) + "/" + Numbers.grouped(math.expToNext(d.level));
+    }
+
+    // ------------------------------------------------------------------ accessors
+
+    public Cfg cfg() {
+        return cfg;
+    }
+
+    public Cfg gui() {
+        return gui;
+    }
+
+    public Messages messages() {
+        return messages;
+    }
+
+    public LevelMath math() {
+        return math;
+    }
+
+    public Store store() {
+        return store;
+    }
+
+    public Map<Integer, Reward> freeRewards() {
+        return free;
+    }
+
+    public Map<Integer, Reward> premiumRewards() {
+        return premium;
+    }
+}

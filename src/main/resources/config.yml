@@ -1,0 +1,42 @@
+# GenLevel - config.yml. /genlevel reload để nạp lại.
+
+menu:
+  # Nhóm menu tổng chứa tab Level và BattlePass
+  group: progress
+
+levels:
+  max-level: 50
+  # EXP lên level tiếp = base-exp x level ^ exponent (level 1 > 2: 100, level 10 > 11: ~2.500)
+  base-exp: 100
+  exponent: 1.4
+  # Chạy mỗi lần lên level (%player% %level% %rebirths%): cộng điểm Weekly Top cho clan qua GenEvents
+  every-level-commands:
+    - 'ge points %player% 5 level'
+  # Thưởng theo mốc level (Pika: trim Coast ở level 14, Dune ở level 28)
+  rewards:
+    14:
+      - 'give %player% minecraft:coast_armor_trim_smithing_template 1'
+    28:
+      - 'give %player% minecraft:dune_armor_trim_smithing_template 1'
+
+exp:
+  # EXP 1 kill khi 2 người cùng level
+  kill: 25
+  # Mỗi level đối thủ cao hơn +10%, thấp hơn -10% (giới hạn min-factor .. max-factor)
+  step-per-level: 0.1
+  min-factor: 0.3
+  max-factor: 2
+  # Cao hơn đối thủ từ số level này trở lên thì không có EXP (Pika: 7)
+  no-exp-level-gap: 7
+  # Chống farm: giết cùng 1 người quá pair-max-kills lần trong pair-window-minutes phút thì không có EXP
+  pair-max-kills: 3
+  pair-window-minutes: 10
+  block-same-ip: true
+
+rebirth:
+  # Số lần rebirth tối đa (0 = không giới hạn)
+  max: 10
+  # Rebirth thì BattlePass nhận lại từ đầu
+  reset-pass: true
+  # Thưởng khi rebirth (%player% %rebirths%)
+  commands: []

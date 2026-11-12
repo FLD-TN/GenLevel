@@ -1,0 +1,26 @@
+name: GenLevel
+version: '${version}'
+main: com.dex.genlevel.GenLevelPlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP levels - ELO EXP from kills, level rewards, BattlePass, rebirth
+depend: [GenCore]
+softdepend: [PlaceholderAPI, GenEvents]
+
+commands:
+  level:
+    description: Xem level
+    usage: /level [người]
+    aliases: [lv]
+  genlevel:
+    description: Quản trị level
+    usage: /genlevel help
+    aliases: [gl]
+
+permissions:
+  genlevel.admin:
+    description: /genlevel
+    default: op
+  genlevel.premium:
+    description: BattlePass premium (mua theo mùa)
+    default: false
