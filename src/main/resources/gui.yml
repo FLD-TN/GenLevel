@@ -15,8 +15,8 @@ tabs:
       - '&#55FF55Progress: &f%exp%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C● &fView level requirements'
-      - '&#FFD24C● &fClaim rewards &7(%count% ready)'
+      - '&#FFD24C&l•&r&#FFD24C &fView level requirements'
+      - '&#FFD24C&l•&r&#FFD24C &fClaim rewards &7(%count% ready)'
       - ''
       - '&eClick to open levels'
   killstreak:
@@ -32,9 +32,9 @@ tabs:
       - '&#FF5555Next Reward: &f%next% Kill Streak'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C● &fView all streak tiers'
-      - '&#FFD24C● &fClaim pending tier rewards &7(%pending%)'
-      - '&#FFD24C● &fEnable auto-claim'
+      - '&#FFD24C&l•&r&#FFD24C &fView all streak tiers'
+      - '&#FFD24C&l•&r&#FFD24C &fClaim pending tier rewards &7(%pending%)'
+      - '&#FFD24C&l•&r&#FFD24C &fEnable auto-claim'
       - ''
       - '&eClick to open killstreak rewards'
   flips:
@@ -49,7 +49,7 @@ tabs:
       - '&#FFD24CTotal Active Flips: &f%active%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C● &fMoney Flips &7(/cf)'
+      - '&#FFD24C&l•&r&#FFD24C &fMoney Flips &7(/cf)'
       - ''
       - '&eClick to open flips'
   daily-kill:
@@ -65,8 +65,8 @@ tabs:
       - '&#55FF55Highest Day Streak: &f%highest%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C● &fScales with level'
-      - '&#FFD24C● &fStreak completion bonus'
+      - '&#FFD24C&l•&r&#FFD24C &fScales with level'
+      - '&#FFD24C&l•&r&#FFD24C &fStreak completion bonus'
       - ''
       - '&eClick to open the kill challenge'
   bounty:
@@ -82,8 +82,8 @@ tabs:
       - '&#FF5555Top Bounty: &f%top%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C● &fCreate & increase bounties &7(/bounty)'
-      - '&#FFD24C● &fTrack and claim rewards'
+      - '&#FFD24C&l•&r&#FFD24C &fCreate & increase bounties &7(/bounty)'
+      - '&#FFD24C&l•&r&#FFD24C &fTrack and claim rewards'
       - ''
       - '&eClick to open bounties'
   profile:
@@ -116,9 +116,9 @@ level:
     lore:
       - '&fKill players to earn EXP.'
       - ''
-      - '&#FFD24C● &fStronger targets give more EXP'
-      - '&#FFD24C● &f%gap%+ levels above them: no EXP'
-      - '&#FFD24C● &fEvery level gives your team points'
+      - '&#FFD24C&l•&r&#FFD24C &fStronger targets give more EXP'
+      - '&#FFD24C&l•&r&#FFD24C &f%gap%+ levels above them: no EXP'
+      - '&#FFD24C&l•&r&#FFD24C &fEvery level gives your team points'
   # %max% %rebirths%
   rebirth:
     material: NETHER_STAR
@@ -173,7 +173,7 @@ pass:
   reward-name: '&eLevel %level% &7- %tier%'
   reward-top:
     - '&#FF6EC7Rewards:'
-  reward-line: '&#FFD24C● &f%line%'
+  reward-line: '&#FFD24C&l•&r&#FFD24C &f%line%'
   state-ready:
     - '&eClick to claim!'
   state-claimed:
@@ -279,14 +279,14 @@ daily:
     - ''
   lore-today:
     - '&#FF6EC7Requirements:'
-    - '&#FFD24C● &f%kills%/%target% kills'
+    - '&#FFD24C&l•&r&#FFD24C &f%kills%/%target% kills'
     - ''
   lore-locked:
     - '&cYou do not meet the requirements'
     - '&cto unlock this challenge yet.'
     - ''
     - '&#FF6EC7Requirements:'
-    - '&#FFD24C● &f%target% kills'
+    - '&#FFD24C&l•&r&#FFD24C &f%target% kills'
     - ''
   rewards-top:
     - '&#FF6EC7Rewards:'
@@ -313,7 +313,7 @@ bounty:
     - '&fon their head. Kill them to claim it!'
     - ''
     - '&#FF6EC7Top Contributors:'
-  contributor: '&#FFD24C● &f%player% &7(%amount%)'
+  contributor: '&#FFD24C&l•&r&#FFD24C &f%player% &7(%amount%)'
   empty:
     material: BARRIER
     name: '&cNo bounties'
@@ -352,23 +352,23 @@ profile:
     name: '&#FF5555Combat &7(Lifetime)'
     lore:
       - '&#FF6EC7General:'
-      - '&#FFD24C● &fKills: %kills%'
-      - '&#FFD24C● &fDeaths: %deaths%'
-      - '&#FFD24C● &fK/D Ratio: %kdr%'
-      - '&#FFD24C● &fHighest Killstreak: %highest_streak%'
-      - '&#FFD24C● &fBounties Collected: %bounty_kills%'
+      - '&#FFD24C&l•&r&#FFD24C &fKills: %kills%'
+      - '&#FFD24C&l•&r&#FFD24C &fDeaths: %deaths%'
+      - '&#FFD24C&l•&r&#FFD24C &fK/D Ratio: %kdr%'
+      - '&#FFD24C&l•&r&#FFD24C &fHighest Killstreak: %highest_streak%'
+      - '&#FFD24C&l•&r&#FFD24C &fBounties Collected: %bounty_kills%'
       - '&#FF6EC7Koth:'
-      - '&#FFD24C● &fParticipated: %koth_joined%'
-      - '&#FFD24C● &fWon: %koth_won%'
+      - '&#FFD24C&l•&r&#FFD24C &fParticipated: %koth_joined%'
+      - '&#FFD24C&l•&r&#FFD24C &fWon: %koth_won%'
       - '&#FF6EC7Outpost:'
-      - '&#FFD24C● &fCapture Time: %outpost_time%'
+      - '&#FFD24C&l•&r&#FFD24C &fCapture Time: %outpost_time%'
       - '&#FF6EC7Strongholds:'
-      - '&#FFD24C● &fParticipated: %stronghold_joined%'
-      - '&#FFD24C● &fWon: %stronghold_won%'
+      - '&#FFD24C&l•&r&#FFD24C &fParticipated: %stronghold_joined%'
+      - '&#FFD24C&l•&r&#FFD24C &fWon: %stronghold_won%'
       - '&#FF6EC7Duels:'
-      - '&#FFD24C● &fWon: %duels_won%'
-      - '&#FFD24C● &fFought: %duels%'
-      - '&#FFD24C● &fWin Rate: %duels_rate%%'
+      - '&#FFD24C&l•&r&#FFD24C &fWon: %duels_won%'
+      - '&#FFD24C&l•&r&#FFD24C &fFought: %duels%'
+      - '&#FFD24C&l•&r&#FFD24C &fWin Rate: %duels_rate%%'
       - ''
       - '&eClick to view leaderboards'
   wealth:
@@ -376,15 +376,15 @@ profile:
     name: '&#FFD24CWealth &7(Lifetime)'
     lore:
       - '&#FF6EC7Currencies:'
-      - '&#FFD24C● &fBalance: &a%balance%'
-      - '&#FFD24C● &fTotal Earned: &a%earned%'
-      - '&#FFD24C● &fSouls: &#B57BFF%souls%'
+      - '&#FFD24C&l•&r&#FFD24C &fBalance: &a%balance%'
+      - '&#FFD24C&l•&r&#FFD24C &fTotal Earned: &a%earned%'
+      - '&#FFD24C&l•&r&#FFD24C &fSouls: &#B57BFF%souls%'
       - '&#FF6EC7Trading:'
-      - '&#FFD24C● &fGenerator Drops Sold: %drops%'
-      - '&#FFD24C● &fFlips Won: %flips_won%'
-      - '&#FFD24C● &fFlips Win Rate: %flips_rate%%'
+      - '&#FFD24C&l•&r&#FFD24C &fGenerator Drops Sold: %drops%'
+      - '&#FFD24C&l•&r&#FFD24C &fFlips Won: %flips_won%'
+      - '&#FFD24C&l•&r&#FFD24C &fFlips Win Rate: %flips_rate%%'
       - '&#FF6EC7Activity:'
-      - '&#FFD24C● &fPlaytime: %playtime%'
+      - '&#FFD24C&l•&r&#FFD24C &fPlaytime: %playtime%'
       - ''
       - '&eClick to view leaderboards'
   leaderboards:
