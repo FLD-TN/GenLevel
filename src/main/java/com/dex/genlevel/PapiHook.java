@@ -43,6 +43,7 @@ public final class PapiHook extends PlaceholderExpansion {
         return switch (params.toLowerCase()) {
             case "level" -> String.valueOf(d.level);
             case "rebirths" -> String.valueOf(d.rebirths);
+            case "killstreak" -> String.valueOf(plugin.killstreaks().current(player.getUniqueId()));
             case "exp" -> player instanceof Player p ? plugin.expText(p) : String.valueOf(d.exp);
             case "bar" -> player instanceof Player p ? com.dex.gencore.util.Text.legacy(plugin.progressBar(p)) : "";
             case "claimable" -> player instanceof Player p ? String.valueOf(plugin.claimable(p)) : "0";
