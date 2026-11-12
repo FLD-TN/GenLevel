@@ -31,6 +31,15 @@ public final class LevelCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender s, Command command, String label, String[] a) {
         if (command.getName().equalsIgnoreCase("level")) {
+            // /level rebirth: back to level 1 at the max level (the Pika menu has no rebirth button)
+            if (a.length > 0 && a[0].equalsIgnoreCase("rebirth") && s instanceof Player rp) {
+                switch (plugin.rebirth(rp)) {
+                    case NOT_MAX -> plugin.messages().send(rp, "rebirth-not-max", "max", plugin.math().maxLevel());
+                    case MAX_REBIRTHS -> plugin.messages().send(rp, "rebirth-max");
+                    default -> { }
+                }
+                return true;
+            }
             Player target = a.length > 0 ? Bukkit.getPlayerExact(a[0]) : s instanceof Player p ? p : null;
             if (target == null) {
                 say(s, "&#FF6B6B✘ /level <người>");

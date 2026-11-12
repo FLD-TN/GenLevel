@@ -63,3 +63,4 @@ bounty-placed: '&#FF5555(!) &f%player% &#FF5555treo &a%amount% &#FF5555lên đ�
 # %player% %target% %amount%
 bounty-claimed: '&#FF5555(!) &f%player% &#FF5555đã hạ &f%target% &#FF5555và nhận &a%amount% &#FF5555tiền thưởng'
 pass-info: '&#FFD166Premium Pass: liên hệ admin hoặc xem cửa hàng của server để mua &7(quyền genlevel.premium)'
+rebirth-not-max: '&#FF6B6B✘ Cần đạt level &f%max% &#FF6B6Bđể rebirth'
