@@ -60,6 +60,24 @@ public final class DailyKills {
         }
     }
 
+    // ------------------------------------------------------------------ admin (/genlevel daily)
+
+    /** Kills of today's challenge (the challenge completes on the next kill if it reaches the target). */
+    public void setKills(UUID p, int kills) {
+        GenMenuApi.profile(p, DATE, today());
+        GenMenuApi.profile(p, KILLS, Math.max(0, kills));
+    }
+
+    /** Days completed in a row; today's challenge becomes number streak + 1 (not completed today). */
+    public void setStreak(UUID p, int streak) {
+        GenMenuApi.profile(p, STREAK, Math.max(0, streak));
+        GenMenuApi.profile(p, DONE, streak > 0 ? today() - 1 : null);
+    }
+
+    public void reset(UUID p) {
+        for (String k : new String[]{DATE, KILLS, STREAK, DONE}) GenMenuApi.profile(p, k, null);
+    }
+
     /** Days completed in a row (0 after a missed day). */
     public int streak(UUID p) {
         long done = num(p, DONE, Long.MIN_VALUE);

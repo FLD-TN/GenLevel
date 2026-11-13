@@ -83,6 +83,41 @@ public final class LevelCommand implements TabExecutor {
                 }
                 say(s, "&#7CFC9A✔ " + t.getName() + ": level " + d.level + " (" + plugin.expText(t) + ")");
             }
+            case "killstreak", "ks" -> {
+                Player t = a.length > 1 ? Bukkit.getPlayerExact(a[1]) : null;
+                if (t == null) {
+                    say(s, "&#FF6B6B✘ /genlevel killstreak <người> <số|reset> &7(người phải online)");
+                    return true;
+                }
+                if (a.length > 2) {
+                    int n = a[2].equalsIgnoreCase("reset") ? 0 : (int) Math.max(0, parse(a[2]));
+                    com.dex.gencore.api.GenMenuApi.profile(t.getUniqueId(), Killstreaks.CURRENT, n == 0 ? null : n);
+                    com.dex.gencore.api.GenMenuApi.maxStat(t.getUniqueId(), Killstreaks.HIGHEST, n);
+                }
+                say(s, "&#7CFC9AKill streak của &f" + t.getName() + "&#7CFC9A: &f"
+                        + plugin.killstreaks().current(t.getUniqueId()) + " &7(kill tiếp theo sẽ tính mốc +1)");
+            }
+            case "daily" -> {
+                Player t = a.length > 1 ? Bukkit.getPlayerExact(a[1]) : null;
+                if (t == null) {
+                    say(s, "&#FF6B6B✘ /genlevel daily <người> <kills <số>|streak <số>|reset> &7(người phải online)");
+                    return true;
+                }
+                DailyKills dk = plugin.daily();
+                String op = a.length > 2 ? a[2].toLowerCase(Locale.ROOT) : "";
+                int n = a.length > 3 ? (int) Math.max(0, parse(a[3])) : 0;
+                switch (op) {
+                    case "kills" -> dk.setKills(t.getUniqueId(), n);
+                    case "streak" -> dk.setStreak(t.getUniqueId(), n);
+                    case "reset" -> dk.reset(t.getUniqueId());
+                    default -> {
+                    }
+                }
+                int c = dk.challenge(t.getUniqueId());
+                say(s, "&#7CFC9ADaily Kill của &f" + t.getName() + "&#7CFC9A: thử thách &f" + c + " &7- &f"
+                        + dk.killsToday(t.getUniqueId()) + "/" + dk.target(t.getUniqueId(), c) + " kill &7- chuỗi &f"
+                        + dk.streak(t.getUniqueId()) + " ngày" + (dk.doneToday(t.getUniqueId()) ? " &a(xong hôm nay)" : ""));
+            }
             case "wipe" -> {
                 if (a.length < 2 || !a[1].equalsIgnoreCase("confirm")) {
                     say(s, "&#FFD166(!) Xoá level / EXP / rebirth / BattlePass của mọi người (mùa mới): /genlevel wipe confirm");
@@ -98,6 +133,8 @@ public final class LevelCommand implements TabExecutor {
             default -> {
                 say(s, "&#FFD166GenLevel");
                 say(s, "&e/genlevel exp <người> <số> &7| &esetlevel <người> <level> &7| &ereset <người>");
+                say(s, "&e/genlevel killstreak <người> <số|reset> &7- kill streak hiện tại");
+                say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill Challenge");
                 say(s, "&e/genlevel wipe confirm &7| &ereload");
             }
         }
@@ -118,8 +155,10 @@ public final class LevelCommand implements TabExecutor {
         if (command.getName().equalsIgnoreCase("level")) {
             if (a.length == 1) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
         } else if (s.hasPermission("genlevel.admin")) {
-            if (a.length == 1) out.addAll(List.of("exp", "setlevel", "reset", "wipe", "reload"));
+            if (a.length == 1) out.addAll(List.of("exp", "setlevel", "reset", "killstreak", "daily", "wipe", "reload"));
             else if (a.length == 2) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
+            else if (a.length == 3 && a[0].equalsIgnoreCase("daily")) out.addAll(List.of("kills", "streak", "reset"));
+            else if (a.length == 3 && a[0].toLowerCase(Locale.ROOT).startsWith("k")) out.add("reset");
         }
         String last = a.length == 0 ? "" : a[a.length - 1].toLowerCase(Locale.ROOT);
         out.removeIf(x -> !x.toLowerCase(Locale.ROOT).startsWith(last));
