@@ -163,20 +163,21 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         java.util.function.Function<String, String> n = k -> Numbers.grouped((long) (double) st.apply(k));
         Store.Data d = plugin.store().get(u);
 
-        pane.slot(4, Ui.head(u, Text.fill(gui().str("profile.head.name", "&e&lProfile of %player%"), "player", Ui.name(u)),
+        var lay = com.dex.gencore.gui.Layout.tab(gui(), "profile");
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('H')), Ui.head(u, Text.fill(gui().str("profile.head.name", "&e&lProfile of %player%"), "player", Ui.name(u)),
                 gui().list("profile.head.lore")), null);
-        pane.slot(6, Icons.of(gui(), "profile.others", Material.RECOVERY_COMPASS), null);
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('O')), Icons.of(gui(), "profile.others", Material.RECOVERY_COMPASS), null);
 
         String first = op.getFirstPlayed() <= 0 ? "-" : DateTimeFormatter.ofPattern(gui().str("profile.date-format", "dd.MM.yyyy"))
                 .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(op.getFirstPlayed()));
         Object[] personal = {"range", rangeName, "rank", rank(op), "first_join", first, "votes", n.apply("votes"),
                 "playtime", hm((long) (double) st.apply("playtime")),
                 "keys_voting", n.apply("keys-voting"), "keys_divine", n.apply("keys-divine")};
-        pane.slot(21, item("profile.personal", Material.NAME_TAG, op, personal), null);
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('P')), item("profile.personal", Material.NAME_TAG, op, personal), null);
 
         Object[] wealth = {"range", rangeName, "balance", Numbers.money(GenMenuApi.money().balance(op)),
                 "earned", Numbers.money(st.apply("money-earned")), "drops", n.apply("drops-sold")};
-        pane.slot(22, item("profile.wealth", Material.EMERALD, op, wealth), click -> boards(me, pane));
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('W')), item("profile.wealth", Material.EMERALD, op, wealth), click -> boards(me, pane));
 
         Object[] usable = {"range", rangeName, "bombs", n.apply("bombs-thrown"), "tnt", n.apply("bombs-thrown.tnt"),
                 "rpg", n.apply("bombs-thrown.rpg"), "c4", n.apply("bombs-thrown.c4"),
@@ -184,7 +185,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
                 "consumables", n.apply("tactical-used"), "bunker", n.apply("tactical-used.corner-bunker"),
                 "wall", n.apply("tactical-used.defence-wall"), "tower", n.apply("tactical-used.escape-tower"),
                 "recall", n.apply("tactical-used.recall-beacon"), "smoke", n.apply("tactical-used.smoke-bomb")};
-        pane.slot(23, item("profile.usable", Material.TNT, op, usable), click -> boards(me, pane));
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('U')), item("profile.usable", Material.TNT, op, usable), click -> boards(me, pane));
 
         double kills = st.apply("kills");
         double deaths = st.apply("deaths");
@@ -193,11 +194,11 @@ public final class ProfileTab implements MenuTab, TabExecutor {
                 "koth_joined", n.apply("koth-joined"), "koth_won", n.apply("koth-won"),
                 "outpost_time", outpost((long) (double) st.apply("outpost-seconds")),
                 "stronghold_joined", n.apply("stronghold-joined"), "stronghold_won", n.apply("stronghold-won")};
-        pane.slot(24, item("profile.combat", Material.IRON_SWORD, op, combat), click -> boards(me, pane));
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('C')), item("profile.combat", Material.IRON_SWORD, op, combat), click -> boards(me, pane));
 
         Object[] progression = {"range", rangeName, "level", d.level, "exp", Numbers.grouped(totalExp(d)),
                 "ks", plugin.killstreaks().current(u), "ks_highest", n.apply(Killstreaks.HIGHEST)};
-        pane.slot(25, item("profile.progression", Material.EXPERIENCE_BOTTLE, op, progression), click -> boards(me, pane));
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('G')), item("profile.progression", Material.EXPERIENCE_BOTTLE, op, progression), click -> boards(me, pane));
 
         UUID clan = GenMenuApi.clanOf(u);
         long tk = 0;
@@ -215,7 +216,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
                 "kills", Numbers.grouped(tk), "deaths", Numbers.grouped(td),
                 "event_wins", clan == null ? "0" : orZero(GenMenuApi.profile(clan, "event-wins")),
                 "shield", shield > 0 ? GenMenuApi.duration(shield) : none};
-        pane.slot(32, item(clan == null ? "profile.team-none" : "profile.team", Material.WHITE_BANNER, op, team), null);
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('T')), item(clan == null ? "profile.team-none" : "profile.team", Material.WHITE_BANNER, op, team), null);
 
         List<String> rlore = new ArrayList<>(Ui.fill(gui().list("profile.range.lore"), "range", rangeName));
         List<String> rs = ranges();
@@ -309,15 +310,16 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         });
         if (boards == null) return;
         if (b.isEmpty()) {
+            int[] cells = com.dex.gencore.gui.Layout.tab(gui(), "profile.boards-menu").all('O');
             int i = 0;
             for (String id : boards.keys()) {
                 Cfg c = boards.section(id);
-                if (c == null || i >= CONTENT || REMOVED_STATS.contains(c.str("stat", id))) continue;
+                if (c == null || i >= cells.length || REMOVED_STATS.contains(c.str("stat", id))) continue;
                 int rank = GenMenuApi.statRank(u, c.str("stat", id));
                 List<String> lore = new ArrayList<>(c.list("lore"));
                 lore.addAll(Ui.fill(gui().list("profile.board-lore"), "rank", rank == 0 ? "-" : "#" + rank,
                         "value", value(c, GenMenuApi.stat(u, c.str("stat", id)))));
-                pane.content(i++, Icons.of(Icons.material(c.str("material", "PAPER"), Material.PAPER),
+                pane.content(cells[i++], Icons.of(Icons.material(c.str("material", "PAPER"), Material.PAPER),
                         c.str("name", id), lore), click -> {
                     board.put(u, id);
                     pane.redraw();
@@ -330,15 +332,17 @@ public final class ProfileTab implements MenuTab, TabExecutor {
             board.put(u, "");
             return;
         }
+        var top = com.dex.gencore.gui.Layout.tab(gui(), "profile.top-menu");
+        int[] ranks = top.all('R');
         int rank = 0;
-        for (Map.Entry<UUID, Double> e : GenMenuApi.topStat(c.str("stat", b), 10).entrySet()) {
+        for (Map.Entry<UUID, Double> e : GenMenuApi.topStat(c.str("stat", b), Math.max(1, ranks.length)).entrySet()) {
             rank++;
-            int slot = rank <= 5 ? 8 + rank : 15 + rank - 5;
+            int slot = ranks[rank - 1];
             pane.content(slot, Ui.head(e.getKey(), Ui.fill(List.of(gui().str("profile.top-name", "&e#%rank% &f%player%")),
                     "rank", rank, "player", Ui.name(e.getKey())).get(0), Ui.fill(gui().list("profile.top-lore"),
                     "value", value(c, e.getValue()), "stat", Text.plain(c.str("name", b)))), null);
         }
-        if (rank == 0) pane.content(17, Icons.of(Material.BARRIER, gui().str("profile.top-empty", "&7Nobody yet"),
+        if (rank == 0) pane.content(top.middle('R'), Icons.of(Material.BARRIER, gui().str("profile.top-empty", "&7Nobody yet"),
                 List.of()), null);
     }
 

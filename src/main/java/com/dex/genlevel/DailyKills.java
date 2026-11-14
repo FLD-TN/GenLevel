@@ -192,6 +192,7 @@ public final class DailyKills {
 
             @Override
             public void render(Player viewer, int page, Pane pane) {
+                var lay = com.dex.gencore.gui.Layout.tab(plugin.gui(), "daily");
                 UUID u = viewer.getUniqueId();
                 int today = challenge(u);
                 boolean done = doneToday(u);
@@ -216,10 +217,10 @@ public final class DailyKills {
                     Material m = Icons.material(plugin.gui().str("daily.material-" + state, fallback.name()), fallback);
                     ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("daily.name-" + state,
                             "&e&lKill Challenge: %day%"), ph), lore);
-                    pane.slot(19 + day, item, null);
+                    pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('D', day - 1)), item, null);
                 }
-                pane.slot(13, Icons.of(plugin.gui(), "daily.info", Material.BOOK), null);
-                pane.slot(15, Icons.of(plugin.gui(), "daily.stats", Material.ENCHANTED_BOOK, "streak", streak(u),
+                pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('I')), Icons.of(plugin.gui(), "daily.info", Material.BOOK), null);
+                pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('S')), Icons.of(plugin.gui(), "daily.stats", Material.ENCHANTED_BOOK, "streak", streak(u),
                         "highest", (long) GenMenuApi.stat(u, HIGHEST)), null);
             }
         };

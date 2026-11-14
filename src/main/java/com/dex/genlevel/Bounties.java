@@ -185,7 +185,10 @@ public final class Bounties implements TabExecutor {
     // ------------------------------------------------------------------ tab
 
     /** Pika: 15 targets per page on 12-16, 21-25, 30-34, highest bounty first; empty slots of the last page red. */
-    private static final int[] SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34};
+    /** bounty.layout (content 5 x 7): O = one target per cell. */
+    private int[] slots() {
+        return com.dex.gencore.gui.Layout.tab(plugin.gui(), "bounty").virtualAll('O');
+    }
 
     public MenuTab tab() {
         return new MenuTab() {
@@ -209,7 +212,7 @@ public final class Bounties implements TabExecutor {
 
             @Override
             public int pages(Player viewer) {
-                return Ui.pages(targets().size(), SLOTS.length);
+                return Ui.pages(targets().size(), Math.max(1, slots().length));
             }
 
             @Override
@@ -220,8 +223,9 @@ public final class Bounties implements TabExecutor {
             @Override
             public void render(Player viewer, int page, Pane pane) {
                 List<Map.Entry<UUID, Double>> all = targets();
-                int pages = Ui.pages(all.size(), SLOTS.length);
-                List<Map.Entry<UUID, Double>> shown = Ui.page(all, page, SLOTS.length);
+                int[] SLOTS = slots();
+                int pages = Ui.pages(all.size(), Math.max(1, SLOTS.length));
+                List<Map.Entry<UUID, Double>> shown = Ui.page(all, page, Math.max(1, SLOTS.length));
                 for (int i = 0; i < SLOTS.length; i++) {
                     if (i >= shown.size()) {
                         pane.slot(SLOTS[i], Icons.filler(Material.RED_STAINED_GLASS_PANE), null);

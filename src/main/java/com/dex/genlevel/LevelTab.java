@@ -20,7 +20,10 @@ import java.util.List;
  */
 public final class LevelTab implements MenuTab {
 
-    private static final int PER_PAGE = 7;
+    /** pass.layout (content 5 x 7): F free rewards, P premium rewards (same count), < > pages. */
+    private com.dex.gencore.gui.Layout layout() {
+        return com.dex.gencore.gui.Layout.tab(plugin.gui(), "pass");
+    }
 
     private final GenLevelPlugin plugin;
 
@@ -47,7 +50,7 @@ public final class LevelTab implements MenuTab {
 
     @Override
     public int pages(Player viewer) {
-        return Math.max(1, (plugin.math().maxLevel() + PER_PAGE - 1) / PER_PAGE);
+        return Math.max(1, (plugin.math().maxLevel() + Math.max(1, layout().count('F')) - 1) / Math.max(1, layout().count('F')));
     }
 
     @Override
@@ -73,15 +76,17 @@ public final class LevelTab implements MenuTab {
         int pages = pages(viewer);
         boolean premium = plugin.premium(viewer);
         long have = totalFor(d.level) + d.exp;
-        for (int i = 0; i < PER_PAGE; i++) {
-            int level = page * PER_PAGE + i + 1;
+        var lay = layout();
+        int perPage = Math.max(1, lay.count('F'));
+        for (int i = 0; i < perPage; i++) {
+            int level = page * perPage + i + 1;
             if (level > max) break;
             boolean reached = d.level >= level;
-            reward(pane, 20 + i, viewer, level, false, reached, d.freeClaimed.contains(level), true, have);
-            reward(pane, 29 + i, viewer, level, true, reached, d.premiumClaimed.contains(level), premium, have);
+            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('F', i)), viewer, level, false, reached, d.freeClaimed.contains(level), true, have);
+            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('P', i)), viewer, level, true, reached, d.premiumClaimed.contains(level), premium, have);
         }
-        if (page > 0) pane.slot(13, Icons.of(plugin.gui(), "pass.prev", Material.ARROW), click -> pane.page(page - 1));
-        if (page + 1 < pages) pane.slot(15, Icons.of(plugin.gui(), "pass.next", Material.ARROW), click -> pane.page(page + 1));
+        if (page > 0) pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('<')), Icons.of(plugin.gui(), "pass.prev", Material.ARROW), click -> pane.page(page - 1));
+        if (page + 1 < pages) pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('>')), Icons.of(plugin.gui(), "pass.next", Material.ARROW), click -> pane.page(page + 1));
         pane.slot(49, Icons.of(plugin.gui(), "pass.info", Material.BOOK, "gap", plugin.math().noExpGap()), null);
         pane.slot(50, Icons.of(plugin.gui(), "pass.premium-pass", Material.PAPER), click -> viewPass(viewer));
     }

@@ -127,6 +127,13 @@ level:
       - '&cReach level %max% to rebirth'
 
 pass:
+  # Tab Levels: F quà thường, P quà premium (cùng số ô), < > trang
+  layout:
+    - '.......'
+    - '..<.>..'
+    - 'FFFFFFF'
+    - 'PPPPPPP'
+    - '.......'
   standard-tier: 'Standard Tier'
   premium-tier: 'Premium Tier'
   # màu tên level (Level 13 tím ... Level 28 đỏ, như Pika); level không ghi dùng level-color
@@ -285,6 +292,13 @@ killstreak:
       - ' &#55D8FF⬩ &fHighest Streak: &e%highest%'
 
 daily:
+  # Tab: I thông tin, S thống kê, D = ngày 1-7
+  layout:
+    - '.......'
+    - '..I.S..'
+    - 'DDDDDDD'
+    - '.......'
+    - '.......'
   # tên theo trạng thái. %day% %kills% %target%
   name-today: '&e&lKill Challenge: %day%'
   name-locked: '&c&lKill Challenge: %day%'
@@ -337,6 +351,13 @@ daily:
       - ' &7▪ &fLongest Streak: &a%highest% &fdays'
 
 bounty:
+  # Tab (7 chữ / hàng, 5 hàng): O = người bị treo thưởng
+  layout:
+    - '.......'
+    - '.OOOOO.'
+    - '.OOOOO.'
+    - '.OOOOO.'
+    - '.......'
   entry-name: '&e&l%player%'
   # %amount%
   entry-lore:
@@ -407,6 +428,29 @@ bounty:
       - '&e▸ Click to create a bounty'
 
 profile:
+  # Tab Profile: H đầu người chơi, O xem người khác, P cá nhân, W tài sản, U đồ dùng, C chiến đấu, G tiến độ, T team
+  layout:
+    - '..H.O..'
+    - '.......'
+    - '.PWUCG.'
+    - '...T...'
+    - '.......'
+  boards-menu:
+    # Danh sách bảng xếp hạng: O = mỗi bảng
+    layout:
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+  top-menu:
+    # Top 1 bảng: R = hạng 1, 2, 3... (theo thứ tự)
+    layout:
+      - '.......'
+      - '..RRRRR'
+      - '..RRRRR'
+      - '.......'
+      - '.......'
   # Khoảng thời gian (ô 50): lifetime / daily / weekly / monthly. GenCore lưu đủ cả 4; tạm chỉ hiện lifetime.
   # Thêm vào danh sách (vd [lifetime, weekly]) để bấm đồng hồ đổi qua lại.
   time-ranges: [lifetime]
