@@ -114,6 +114,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         }
         if (papi != null) {
             try {
+                ((PapiHook) papi).stopCache();
                 ((PapiHook) papi).unregister();
             } catch (Throwable ignored) {
                 // gone
@@ -166,33 +167,26 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
             boolean ip = sameIp(killer, victim) && cfg.bool("exp.block-same-ip", true);
             bounties.killed(victim, killer, ip);
             if (ip) return;
+            // the same victim again and again (alts, boosting): no streak, no daily kill, no EXP
+            if (farming(killer.getUniqueId(), victim.getUniqueId())) {
+                messages.actionbar(killer, "exp-farm");
+                return;
+            }
             killstreaks.kill(killer);
             daily.kill(killer);
+            long exp = math.killExp(store.get(killer.getUniqueId()).level, store.get(victim.getUniqueId()).level);
+            if (exp <= 0) {
+                messages.actionbar(killer, "exp-too-weak");
+                return;
+            }
+            addExp(killer, exp);
+            messages.actionbar(killer, "exp-gained", "exp", exp);
         } catch (Throwable t) {
             getLogger().log(Level.WARNING, "Kill rewards failed", t);
         }
     }
 
     // ------------------------------------------------------------------ EXP
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onDeath(PlayerDeathEvent event) {
-        Player victim = event.getEntity();
-        Player killer = victim.getKiller();
-        if (killer == null || killer.equals(victim)) return;
-        if (sameIp(killer, victim) && cfg.bool("exp.block-same-ip", true)) return;
-        if (farming(killer.getUniqueId(), victim.getUniqueId())) {
-            messages.actionbar(killer, "exp-farm");
-            return;
-        }
-        long exp = math.killExp(store.get(killer.getUniqueId()).level, store.get(victim.getUniqueId()).level);
-        if (exp <= 0) {
-            messages.actionbar(killer, "exp-too-weak");
-            return;
-        }
-        addExp(killer, exp);
-        messages.actionbar(killer, "exp-gained", "exp", exp);
-    }
 
     private static boolean sameIp(Player a, Player b) {
         InetSocketAddress x = a.getAddress();
@@ -206,6 +200,10 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         long window = cfg.integer("exp.pair-window-minutes", 10) * 60_000L;
         int max = cfg.integer("exp.pair-max-kills", 3);
         long now = System.currentTimeMillis();
+        if (recentKills.size() > 500) {
+            // pairs with no kill in the window are forgotten (the map never grows for ever)
+            recentKills.values().removeIf(d -> d.isEmpty() || now - d.peekLast() > window);
+        }
         Deque<Long> times = recentKills.computeIfAbsent(killer + "|" + victim, k -> new ArrayDeque<>());
         while (!times.isEmpty() && now - times.peekFirst() > window) times.pollFirst();
         times.addLast(now);

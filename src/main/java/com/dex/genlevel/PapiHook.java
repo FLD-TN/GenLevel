@@ -12,8 +12,15 @@ public final class PapiHook extends PlaceholderExpansion {
 
     private final GenLevelPlugin plugin;
 
+    private final com.dex.gencore.hook.MainThreadCache cache;
+
     public PapiHook(GenLevelPlugin plugin) {
         this.plugin = plugin;
+        this.cache = com.dex.gencore.api.GenMenuApi.placeholderCache(plugin, this::compute);
+    }
+
+    public void stopCache() {
+        cache.stop();
     }
 
     @Override
@@ -38,6 +45,10 @@ public final class PapiHook extends PlaceholderExpansion {
 
     @Override
     public String onRequest(OfflinePlayer player, String params) {
+        return cache.get(player, params);
+    }
+
+    private String compute(OfflinePlayer player, String params) {
         if (player == null) return "";
         Store.Data d = plugin.store().get(player.getUniqueId());
         return switch (params.toLowerCase()) {
