@@ -30,6 +30,27 @@ import java.util.logging.Level;
  */
 public final class GenLevelPlugin extends JavaPlugin implements Listener {
 
+    /** data/{@code name}: written by the plugin, not edited by hand; a file of the old flat layout is moved there. */
+    public java.io.File dataFile(String name) {
+        java.io.File data = new java.io.File(getDataFolder(), "data");
+        java.io.File now = new java.io.File(data, name);
+        if (!now.exists()) {
+            for (String s : new String[]{"", "-wal", "-shm", "-journal"}) {
+                java.io.File old = new java.io.File(getDataFolder(), name + s);
+                if (!old.isFile()) continue;
+                try {
+                    java.nio.file.Files.createDirectories(data.toPath());
+                    java.nio.file.Files.move(old.toPath(), new java.io.File(data, name + s).toPath());
+                } catch (java.io.IOException ex) {
+                    getLogger().warning("Cannot move " + name + s + " to data/: " + ex.getMessage());
+                }
+            }
+            if (!data.exists() && !data.mkdirs()) getLogger().warning("Cannot create the data folder");
+        }
+        return now;
+    }
+
+
     /** A reward of the pass: shown item and console commands. */
     public record Reward(String name, Material material, List<String> lore, List<String> commands) {
     }
@@ -54,7 +75,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     public void onEnable() {
         store = new Store(getLogger());
         try {
-            store.open(new File(getDataFolder(), "genlevel.db"));
+            store.open(dataFile("genlevel.db"));
         } catch (Exception ex) {
             getLogger().log(Level.SEVERE, "Could not open genlevel.db, GenLevel is disabled", ex);
             getServer().getPluginManager().disablePlugin(this);
