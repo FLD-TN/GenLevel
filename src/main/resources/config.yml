@@ -1,7 +1,7 @@
 # GenLevel - config.yml. /genlevel reload để nạp lại.
 
 menu:
-  # Nhóm menu tổng (GenCore menu.yml) chứa tab Levels, Killstreak, Flips, Daily Kill, Bounty, Profile
+  # Nhóm menu tổng (GenCore menu.yml) chứa tab Levels, Killstreak, Daily Kill, Bounty, Profile
   group: progression
 
 levels:
@@ -35,15 +35,6 @@ rebirth:
   reset-pass: true
   # Thưởng khi rebirth (%player% %rebirths%)
   commands: []
-
-# Coin flip (/cf <số tiền> [heads|tails]). Tiền cược bị trừ ngay; người thắng nhận 2 lần cược trừ thuế.
-flips:
-  min-bet: 10000
-  # 0 = không giới hạn
-  max-bet: 0
-  tax-percent: 5
-  # Cược từ mức này trở lên thì thông báo cả server
-  broadcast-from: 1000000
 
 # Bounty (/bounty <người> <số tiền>): ai hạ mục tiêu (không cùng clan / đồng minh, không cùng IP) nhận hết, trừ thuế
 bounty:

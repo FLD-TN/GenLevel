@@ -134,10 +134,6 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         };
     }
 
-    private static String rate(double won, double total) {
-        return total <= 0 ? "0" : Numbers.format(Math.round(won / total * 1000) / 10.0);
-    }
-
     private long totalExp(Store.Data d) {
         long t = 0;
         for (int l = 1; l < d.level; l++) t += plugin.math().expToNext(l);
@@ -178,11 +174,8 @@ public final class ProfileTab implements MenuTab, TabExecutor {
                 "keys_voting", n.apply("keys-voting"), "keys_divine", n.apply("keys-divine")};
         pane.slot(21, item("profile.personal", Material.NAME_TAG, op, personal), null);
 
-        double flips = st.apply(Coinflips.PLAYED);
-        double flipsWon = st.apply(Coinflips.WON);
         Object[] wealth = {"range", rangeName, "balance", Numbers.money(GenMenuApi.money().balance(op)),
-                "earned", Numbers.money(st.apply("money-earned")), "drops", n.apply("drops-sold"),
-                "flips_won", Numbers.grouped((long) flipsWon), "flips_rate", rate(flipsWon, flips)};
+                "earned", Numbers.money(st.apply("money-earned")), "drops", n.apply("drops-sold")};
         pane.slot(22, item("profile.wealth", Material.EMERALD, op, wealth), click -> boards(me, pane));
 
         Object[] usable = {"range", rangeName, "bombs", n.apply("bombs-thrown"), "tnt", n.apply("bombs-thrown.tnt"),
@@ -195,15 +188,11 @@ public final class ProfileTab implements MenuTab, TabExecutor {
 
         double kills = st.apply("kills");
         double deaths = st.apply("deaths");
-        double duels = st.apply("duels-fought");
-        double duelsWon = st.apply("duels-won");
         Object[] combat = {"range", rangeName, "kills", Numbers.grouped((long) kills), "deaths", Numbers.grouped((long) deaths),
                 "kdr", Numbers.format(deaths <= 0 ? kills : Math.round(kills / deaths * 100) / 100.0),
                 "koth_joined", n.apply("koth-joined"), "koth_won", n.apply("koth-won"),
                 "outpost_time", outpost((long) (double) st.apply("outpost-seconds")),
-                "stronghold_joined", n.apply("stronghold-joined"), "stronghold_won", n.apply("stronghold-won"),
-                "duels_won", Numbers.grouped((long) duelsWon), "duels", Numbers.grouped((long) duels),
-                "duels_rate", rate(duelsWon, duels)};
+                "stronghold_joined", n.apply("stronghold-joined"), "stronghold_won", n.apply("stronghold-won")};
         pane.slot(24, item("profile.combat", Material.IRON_SWORD, op, combat), click -> boards(me, pane));
 
         Object[] progression = {"range", rangeName, "level", d.level, "exp", Numbers.grouped(totalExp(d)),
@@ -265,19 +254,42 @@ public final class ProfileTab implements MenuTab, TabExecutor {
     /** gui.yml item with placeholders, then PlaceholderAPI for the shown player (votes, keys from other plugins). */
     private ItemStack item(String path, Material fallback, OfflinePlayer p, Object[] ph) {
         ItemStack it = Icons.of(gui(), path, fallback, ph);
-        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return it;
+        boolean papi = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
         try {
             var meta = it.getItemMeta();
             List<String> lore = new ArrayList<>();
-            for (String l : Text.fill(gui().list(path + ".lore"), ph)) {
-                lore.add(me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, l));
+            for (String l : Text.fill(withoutRemoved(gui().list(path + ".lore")), ph)) {
+                lore.add(papi ? me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, l) : l);
             }
             meta.lore(Text.color(lore));
             it.setItemMeta(meta);
         } catch (Throwable ignored) {
-            // keep without PAPI
+            // keep the plain item
         }
         return it;
+    }
+
+    /** Coin flips and duels were removed: their stats are no longer shown (also in old gui.yml copies). */
+    private static final java.util.Set<String> REMOVED_STATS = java.util.Set.of("flips-won", "flips-played",
+            "duels-won", "duels-fought");
+
+    /**
+     * Lore of an old gui.yml without the lines of removed features ({@code %flips_*%}, {@code %duels*%}), their now
+     * empty headers ("Duels:") and the double blank lines left behind.
+     */
+    static List<String> withoutRemoved(List<String> lines) {
+        List<String> kept = new ArrayList<>();
+        for (String l : lines) if (!l.contains("%flips_") && !l.contains("%duels")) kept.add(l);
+        if (kept.size() == lines.size()) return lines;
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < kept.size(); i++) {
+            String plain = Text.plain(kept.get(i)).trim();
+            boolean nextEmpty = i + 1 >= kept.size() || Text.plain(kept.get(i + 1)).isBlank();
+            if (plain.endsWith(":") && nextEmpty) continue;
+            if (plain.isEmpty() && !out.isEmpty() && Text.plain(out.get(out.size() - 1)).isBlank()) continue;
+            out.add(kept.get(i));
+        }
+        return out;
     }
 
     private void boards(UUID viewer, Pane pane) {
@@ -300,7 +312,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
             int i = 0;
             for (String id : boards.keys()) {
                 Cfg c = boards.section(id);
-                if (c == null || i >= CONTENT) continue;
+                if (c == null || i >= CONTENT || REMOVED_STATS.contains(c.str("stat", id))) continue;
                 int rank = GenMenuApi.statRank(u, c.str("stat", id));
                 List<String> lore = new ArrayList<>(c.list("lore"));
                 lore.addAll(Ui.fill(gui().list("profile.board-lore"), "rank", rank == 0 ? "-" : "#" + rank,
@@ -314,7 +326,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
             return;
         }
         Cfg c = boards.section(b);
-        if (c == null) {
+        if (c == null || REMOVED_STATS.contains(c.str("stat", b))) {
             board.put(u, "");
             return;
         }

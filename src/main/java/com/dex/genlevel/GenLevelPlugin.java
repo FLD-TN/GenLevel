@@ -41,7 +41,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     private volatile Cfg killstreakCfg;
     private volatile Cfg dailyCfg;
     private Killstreaks killstreaks;
-    private Coinflips coinflips;
     private DailyKills daily;
     private Bounties bounties;
     private final Map<Integer, Reward> free = new HashMap<>();
@@ -63,11 +62,10 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         }
         reload();
         killstreaks = new Killstreaks(this);
-        coinflips = new Coinflips(this);
         daily = new DailyKills(this);
         bounties = new Bounties(this);
         getServer().getPluginManager().registerEvents(this, this);
-        for (var e : java.util.Map.<String, org.bukkit.command.TabExecutor>of("coinflip", coinflips, "bounty", bounties).entrySet()) {
+        for (var e : java.util.Map.<String, org.bukkit.command.TabExecutor>of("bounty", bounties).entrySet()) {
             var pc = getCommand(e.getKey());
             if (pc != null) {
                 pc.setExecutor(e.getValue());
@@ -85,7 +83,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         String group = cfg.str("menu.group", "progression");
         GenMenuApi.registerTab(group, new LevelTab(this));
         GenMenuApi.registerTab(group, killstreaks.tab());
-        GenMenuApi.registerTab(group, coinflips.tab());
         GenMenuApi.registerTab(group, daily.tab());
         GenMenuApi.registerTab(group, bounties.tab());
         ProfileTab profile = new ProfileTab(this);
@@ -109,7 +106,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         try {
-            for (String id : List.of("level", "killstreak", "flips", "daily-kill", "bounty", "profile")) {
+            for (String id : List.of("level", "killstreak", "daily-kill", "bounty", "profile")) {
                 GenMenuApi.unregisterTab(id);
             }
         } catch (Throwable ignored) {
@@ -120,13 +117,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
                 ((PapiHook) papi).unregister();
             } catch (Throwable ignored) {
                 // gone
-            }
-        }
-        if (coinflips != null) {
-            try {
-                coinflips.refundAll();
-            } catch (Throwable t) {
-                getLogger().log(Level.SEVERE, "Could not refund the open coin flips", t);
             }
         }
         if (store != null) store.close();
@@ -169,7 +159,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeathExtras(PlayerDeathEvent event) {
         Player victim = event.getEntity();
-        if (victim.hasMetadata("genpvp-duel")) return;
         Player killer = victim.getKiller();
         try {
             killstreaks.died(victim);
@@ -189,7 +178,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(PlayerDeathEvent event) {
         Player victim = event.getEntity();
-        if (victim.hasMetadata("genpvp-duel")) return;
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim)) return;
         if (sameIp(killer, victim) && cfg.bool("exp.block-same-ip", true)) return;

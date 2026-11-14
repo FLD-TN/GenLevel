@@ -37,21 +37,6 @@ tabs:
       - '&#FF5A5A⬩ &fRewards sent automatically'
       - ''
       - '&e▸ Click to open killstreak rewards'
-  flips:
-    title: 'All Coin Flips'
-    material: SUNFLOWER
-    name: '&#FFD24CFlips'
-    # %active%
-    lore:
-      - '&fWager your money against others'
-      - '&fin fast-paced coin tosses.'
-      - ''
-      - '&#FFD24CTotal Active Flips: &f%active%'
-      - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fMoney Flips &7(/cf)'
-      - ''
-      - '&eClick to open flips'
   daily-kill:
     title: 'Kill Challenge Rewards'
     material: CROSSBOW
@@ -299,47 +284,6 @@ killstreak:
       - ' &#55D8FF⬩ &fCurrent Streak: &e%current%'
       - ' &#55D8FF⬩ &fHighest Streak: &e%highest%'
 
-flips:
-  side-heads: 'Heads'
-  side-tails: 'Tails'
-  entry-name: '&e%player%''s Game'
-  # %player% %amount% %side% %won% %lost% %money_won% %money_lost%
-  entry-lore:
-    - '&7Bet: &a%amount%'
-    - '&7Coin Side: &f%side%'
-    - ''
-    - '&7Win/Loss Ratio: &a%won%&7/&c%lost%'
-    - '&7Win/Loss Amount: &a%money_won%&7/&c%money_lost%'
-    - ''
-  entry-click:
-    - '&eClick to play against %player%'
-  entry-own:
-    - '&cClick to cancel your flip'
-  empty:
-    material: BARRIER
-    name: '&cNo active flips'
-    lore:
-      - '&7Create one with /cf <amount>'
-  # %min% %tax%
-  create:
-    material: GOLD_NUGGET
-    name: '&#FFD24CCreate a Flip'
-    lore:
-      - '&f/cf <amount> [heads|tails]'
-      - '&f/cf cancel'
-      - ''
-      - '&7Minimum bet: &a%min%'
-      - '&7Tax: &f%tax%%'
-  # %played% %won% %rate% %money_won% %money_lost%
-  stats:
-    material: PAPER
-    name: '&#FFD24CYour Flips'
-    lore:
-      - '&7Played: &f%played%'
-      - '&7Won: &f%won% &7(%rate%%)'
-      - '&7Money Won: &a%money_won%'
-      - '&7Money Lost: &c%money_lost%'
-
 daily:
   # tên theo trạng thái. %day% %kills% %target%
   name-today: '&e&lKill Challenge: %day%'
@@ -516,7 +460,7 @@ profile:
       - '&e&lKeys Opened:'
       - ' &e⬩ &bVoting&f: %keys_voting%'
       - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
-  # ô 22. %balance% %earned% %drops% %flips_won% %flips_rate%
+  # ô 22. %balance% %earned% %drops%
   wealth:
     material: EMERALD
     name: '&a&lWealth &f(%range%)'
@@ -529,8 +473,6 @@ profile:
       - ''
       - '&a&lTrading:'
       - ' &a⬩ &fGenerator Drops Sold: %drops%'
-      - ' &a⬩ &fFlips Won: %flips_won%'
-      - ' &a⬩ &fFlips Win Rate: %flips_rate%%'
       - ''
       - '&e▸ Click to view leaderboards'
   # ô 23. %bombs% %tnt% %rpg% %c4% %grenade% %nuke% %consumables% %bunker% %wall% %tower% %recall% %smoke%
@@ -560,7 +502,6 @@ profile:
       - ''
       - '&e▸ Click to view leaderboards'
   # ô 24. %kills% %deaths% %kdr% %koth_joined% %koth_won% %outpost_time% %stronghold_joined% %stronghold_won%
-  # %duels_won% %duels% %duels_rate%
   combat:
     material: IRON_SWORD
     name: '&c&lCombat &f(%range%)'
@@ -582,11 +523,6 @@ profile:
       - '&c&lStrongholds:'
       - ' &c⬩ &fParticipated: %stronghold_joined%'
       - ' &c⬩ &fWon: %stronghold_won%'
-      - ''
-      - '&c&lDuels:'
-      - ' &c⬩ &fWon: %duels_won%'
-      - ' &c⬩ &fFought: %duels%'
-      - ' &c⬩ &fWin Rate: %duels_rate%%'
       - ''
       - '&e▸ Click to view leaderboards'
   # ô 25. %level% %exp% %ks% %ks_highest%
@@ -667,10 +603,8 @@ profile:
     koth: { name: '&#55FFFFKoth Wins', material: BEACON, stat: koth-won }
     stronghold: { name: '&#55FFFFStronghold Wins', material: LODESTONE, stat: stronghold-won }
     outpost: { name: '&#55FFFFOutpost Capture Time', material: END_CRYSTAL, stat: outpost-seconds, format: time }
-    duels: { name: '&#55FFFFDuels Won', material: SHIELD, stat: duels-won }
     earned: { name: '&#FFD24CTotal Earned', material: GOLD_INGOT, stat: money-earned, format: money }
     drops: { name: '&#FFD24CDrops Sold', material: HOPPER, stat: drops-sold }
-    flips: { name: '&#FFD24CFlips Won', material: SUNFLOWER, stat: flips-won }
     bounty: { name: '&#FFD24CBounty Collected', material: GOLDEN_SWORD, stat: bounty-collected, format: money }
     playtime: { name: '&#55FF55Playtime', material: CLOCK, stat: playtime, format: time }
     bombs: { name: '&dBombs Thrown', material: TNT, stat: bombs-thrown }

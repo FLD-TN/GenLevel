@@ -12,10 +12,6 @@ commands:
     description: Xem level
     usage: /level [người]
     aliases: [lv]
-  coinflip:
-    description: Money flips
-    usage: /cf <amount> [heads|tails] | /cf cancel
-    aliases: [cf]
   bounty:
     description: Place a bounty on a player
     usage: /bounty <player> <amount>
