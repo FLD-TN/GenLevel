@@ -18,7 +18,7 @@ tabs:
       - '&#FFD24C⬩ &fXem yêu cầu mỗi cấp'
       - '&#FFD24C⬩ &fNhận quà &7(%count% quà chờ nhận)'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eChuột trái để mở'
   killstreak:
     title: 'Quà chuỗi hạ gục'
     material: GOLDEN_SWORD
@@ -36,7 +36,7 @@ tabs:
       - '&#FF5A5A⬩ &fXem mọi mốc chuỗi'
       - '&#FF5A5A⬩ &fQuà tự gửi ngay'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&e▸ Chuột trái để mở'
   daily-kill:
     title: 'Quà thử thách hạ gục'
     material: CROSSBOW
@@ -54,7 +54,7 @@ tabs:
       - '&e⬩ &fQuà tăng theo cấp'
       - '&e⬩ &fThưởng khi giữ chuỗi ngày'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&e▸ Chuột trái để mở'
   bounty:
     title: 'Truy nã'
     material: TARGET
@@ -72,7 +72,7 @@ tabs:
       - '&c⬩ &fTreo & tăng tiền truy nã'
       - '&c⬩ &fSăn mục tiêu giá cao nhất'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&e▸ Chuột trái để mở'
   profile:
     title: 'Hồ sơ của %player%'
     # icon = đầu của người chơi. %level% %exp%
@@ -89,7 +89,7 @@ tabs:
       - '&b⬩ &fXem chỉ số chi tiết'
       - '&b⬩ &fXem bảng xếp hạng'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&e▸ Chuột trái để mở'
 level:
   # %level% %max% %exp% %bar% %rebirths%
   info:
@@ -119,7 +119,7 @@ level:
       - ''
       - '&7Số lần tái sinh: &f%rebirths%'
       - ''
-      - '&8[&#FF8A8AShift + chuột trái để tái sinh&8]'
+      - '&cShift + chuột trái để tái sinh'
   rebirth-locked:
     material: GRAY_DYE
     name: '&#FF6EC7Tái sinh'
@@ -180,19 +180,19 @@ pass:
   none: '&fKhông có'
   state-locked:
     - ''
-    - '&#FF6B6B✘ Chưa mở khoá'
+    - '&c▸ Chưa mở khoá'
   state-ready:
     - ''
-    - '&8[&#7CFC9AChuột trái để nhận&8]'
+    - '&a▸ Chuột trái để nhận'
   state-claimed:
     - ''
-    - '&#7CFC9A✔ Đã nhận'
+    - '&a▸ Đã nhận'
   state-no-premium:
     - ''
     - '&cCần có &ePremium Pass'
     - '&cđể nhận quà này!'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem Premium Pass&8]'
+    - '&e▸ Chuột trái để xem Premium Pass'
   # icon: standard = kính đỏ (khoá) / chest minecart (nhận được) / kính xanh lá (đã nhận);
   # premium = furnace minecart (khoá) / chest minecart (nhận được) / minecart (đã nhận)
   material-standard-locked: RED_STAINED_GLASS_PANE
@@ -235,7 +235,7 @@ pass:
       - '&fMọi quà của các cấp trước'
       - '&fcũng &amở ngay &fcho bạn!'
       - ''
-      - '&8[&#7CFC9AChuột trái để mua pass&8]'
+      - '&e▸ Chuột trái để mua pass'
   # bấm Premium Pass / phần thưởng premium khi chưa có pass: lệnh console (%player%); trống = gửi tin pass-info
   click-commands: []
 
@@ -255,10 +255,10 @@ killstreak:
     - '&#FF5A5ACần chuỗi &e%streak% &#FF5A5Ahạ gục để mở quà này!'
   state-reached:
     - ''
-    - '&#7CFC9A✔ Đã nhận quà'
+    - '&a▸ Đã nhận quà'
   state-pending:
     - ''
-    - '&8[&#7CFC9AChuột trái để nhận&8]'
+    - '&a▸ Chuột trái để nhận'
   # icon: chưa tới = kính đỏ, mốc kế tiếp = chest minecart, đã đạt trong streak này = kính xanh lá
   material-locked: RED_STAINED_GLASS_PANE
   material-next: CHEST_MINECART
@@ -314,12 +314,12 @@ daily:
     - '&fPhần thưởng:'
   lore-done:
     - ''
-    - '&#7CFC9A✔ Đã hoàn thành'
+    - '&a▸ Đã hoàn thành'
     - ''
     - '&fPhần thưởng:'
   lore-locked:
     - ''
-    - '&#FF6B6B✘ Thử thách chưa mở khoá'
+    - '&c▸ Thử thách chưa mở khoá'
   # %chance% %name%
   reward-line: ' &7⬩ &6(%chance%%) &f%name%'
   # icon: hôm nay = minecart, xong = kính xanh lá, khoá = kính đỏ
@@ -399,7 +399,7 @@ bounty:
     none: ' &7Chưa có ai'
     lore-bottom:
       - ''
-      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+      - '&e▸ Chuột trái để xem bảng xếp hạng'
   # ô 50. %on_you% %active%
   info:
     material: BOOK
@@ -425,7 +425,7 @@ bounty:
       - ''
       - ' &7⬩ &f/bounty create [người chơi] [số tiền]'
       - ''
-      - '&8[&#7CFC9AChuột trái để treo truy nã&8]'
+      - '&e▸ Chuột trái để treo truy nã'
 
 profile:
   # Tab Profile: H đầu người chơi, O xem người khác, P cá nhân, W tài sản, U đồ dùng, C chiến đấu, G tiến độ, T team
@@ -518,7 +518,7 @@ profile:
       - '&aMua bán:'
       - ' &a⬩ &fĐồ rơi từ máy đã bán: %drops%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+      - '&e▸ Chuột trái để xem bảng xếp hạng'
   # ô 23. %bombs% %tnt% %rpg% %c4% %grenade% %nuke% %consumables% %bunker% %wall% %tower% %recall% %smoke%
   usable:
     material: TNT
@@ -544,7 +544,7 @@ profile:
       - ' &d⬩ &fRecall Beacons: %recall%'
       - ' &d⬩ &fSmoke Bomb: %smoke%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+      - '&e▸ Chuột trái để xem bảng xếp hạng'
   # ô 24. %kills% %deaths% %kdr% %koth_joined% %koth_won% %outpost_time% %stronghold_joined% %stronghold_won%
   combat:
     material: IRON_SWORD
@@ -568,7 +568,7 @@ profile:
       - ' &c⬩ &fĐã tham gia: %stronghold_joined%'
       - ' &c⬩ &fĐã thắng: %stronghold_won%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+      - '&e▸ Chuột trái để xem bảng xếp hạng'
   # ô 25. %level% %exp% %ks% %ks_highest%
   progression:
     material: EXPERIENCE_BOTTLE
@@ -584,7 +584,7 @@ profile:
       - ' &c⬩ &fHiện tại: &a%ks%'
       - ' &c⬩ &fCao nhất: &e%ks_highest%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+      - '&e▸ Chuột trái để xem bảng xếp hạng'
   # ô 32. %team% %points% %place% %kills% %deaths% %event_wins% %shield%
   team:
     material: WHITE_BANNER
@@ -621,7 +621,7 @@ profile:
       - ' &b⬩ &fHiển thị: &b%range%'
     switch:
       - ''
-      - '&8[&#7CFC9AChuột trái để đổi sang %next%&8]'
+      - '&e▸ Chuột trái để đổi sang %next%'
   back:
     material: ARROW
     name: '&#55FFFFQuay lại'
@@ -633,7 +633,7 @@ profile:
     - '&7Hạng của bạn: &f%rank%'
     - '&7Chỉ số của bạn: &f%value%'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem top 10&8]'
+    - '&e▸ Chuột trái để xem top 10'
   top-name: '&e#%rank% &f%player%'
   # %value% %stat%
   top-lore:
