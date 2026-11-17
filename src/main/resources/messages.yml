@@ -8,7 +8,7 @@ exp-farm: '&#FF6B6BHạ gục cùng 1 người quá nhiều, không có EXP'
 # %level%
 level-up: '&#7CFC9A✔ Lên level &f%level%'
 level-up-title:
-  title: '&#FFD166Cấp %level%'
+  title: '&#FFD166Level %level%'
   subtitle: '&7Lên level'
 max-level: '&#FFD166(!) Đã đạt level tối đa, có thể rebirth trong menu'
 # %player% %rebirths%
@@ -21,7 +21,7 @@ pass-error-claimed: '&#FF6B6B✘ Đã nhận rồi'
 pass-error-no-premium: '&#FF6B6B✘ Cần BattlePass premium'
 pass-error-none: ''
 # %player% %level% %exp% %rebirths%
-level-show: '&f%player% &7- cấp &e%level% &7(%exp% EXP, %rebirths% lần tái sinh)'
+level-show: '&f%player% &7- Level &e%level% &7(%exp% EXP, %rebirths% lần tái sinh)'
 
 # ---- 0.2.0: killstreak, daily kill, bounty
 # %player% %streak%

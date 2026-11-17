@@ -1,6 +1,4 @@
 # Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
-level-up-title:
-  title: '&#FFD166Level %level%'
 level-show: '&f%player% &7- level &e%level% &7(%exp% EXP, %rebirths% rebirth)'
 daily-progress: '&#7CFC9ADaily Kill Challenge: &f%kills%&7/&f%target%'
 bounty-top-line: '&e#%rank% &f%player% &7- &a%amount% &7(%kills% kill)'

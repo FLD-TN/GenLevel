@@ -81,7 +81,6 @@ tabs:
     - '&e▸ Click to open profile'
 level:
   info:
-    name: '&#55FF55Level %level% &7/ %max%'
     lore:
     - '%bar%'
     - '&7Progress: &f%exp%'

@@ -8,7 +8,7 @@
 levels:
   1:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx16 &8Cobbled Deepslate Blocks'
         - '&fx1 &7Coal Generator'
@@ -17,7 +17,7 @@ levels:
         - 'genadmin give %player% gen coal 1'
   2:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx32 &7Stone Bricks Blocks'
         - '&fx2 &eTNT Bomb'
@@ -26,7 +26,7 @@ levels:
         - 'genadmin give %player% bomb tnt 2'
   3:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fIron Sword &f(Sharpness III)'
         - '&fx1 &fIron Axe &f(Sharpness III)'
@@ -37,7 +37,7 @@ levels:
         - 'genadmin give %player% block red_concrete 16'
   4:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &6Gold Generator'
         - '&fx1 &fChainmail Armor Voucher &f(trọn bộ)'
@@ -49,7 +49,7 @@ levels:
         - 'minecraft:give %player% chainmail_boots 1'
   5:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &cRedstone Generator'
         - '&fx1 &6Mining &fTotem'
@@ -58,14 +58,14 @@ levels:
         - 'genadmin give %player% totem mining 1'
   6:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fIron Axe &f(Sharpness IV)'
       commands:
         - 'minecraft:give %player% iron_axe[enchantments={sharpness:4}] 1'
   7:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx4 &eTNT Bomb'
         - '&fx1 &9RPG Bomb'
@@ -74,7 +74,7 @@ levels:
         - 'genadmin give %player% bomb rpg 1'
   8:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Generator'
         - '&fx1 &fChainmail Armor Voucher &f(trọn bộ)'
@@ -86,7 +86,7 @@ levels:
         - 'minecraft:give %player% chainmail_boots 1'
   9:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx32 &eYellow Concrete Blocks'
         - '&fx1 &cStrength &fTotem'
@@ -95,7 +95,7 @@ levels:
         - 'genadmin give %player% totem strength 1'
   10:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &aEmerald Generator'
         - '&fx1 &#D2A060Wooden Turret'
@@ -104,7 +104,7 @@ levels:
         - 'genadmin give %player% turret wooden 1'
   11:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fQuartz Generator'
         - '&fx16 &bLight Blue Concrete Blocks'
@@ -113,7 +113,7 @@ levels:
         - 'genadmin give %player% block light_blue_concrete 16'
   12:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fIron Helmet &f(Prot IV)'
         - '&fx1 &fIron Chestplate &f(Prot IV)'
@@ -126,13 +126,13 @@ levels:
         - 'genadmin give %player% totem regen 1'
   13:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx8 &cRed Concrete Blocks'
       commands:
         - 'genadmin give %player% block red_concrete 8'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &aEmerald Block Generator'
         - '&fx2 &cC4 Bomb'
@@ -141,14 +141,14 @@ levels:
         - 'genadmin give %player% bomb c4 2'
   14:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&f1x &d&lCoast Armor Trim Voucher &7(theo mùa)'
         - '&fx1 &cRedstone Block Generator'
       commands:
         - 'genadmin give %player% gen redstone_block 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fQuartz Block Generator'
         - '&fx1 &7Stone Turret'
@@ -157,7 +157,7 @@ levels:
         - 'genadmin give %player% turret stone 1'
   15:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &#9AB8E0Weakness &fTotem'
         - '&fx1 &bDiamond Helmet &f(Prot IV)'
@@ -165,7 +165,7 @@ levels:
         - 'genadmin give %player% totem weakness 1'
         - 'minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Sword &f(Sharpness V)'
         - '&fx1 &bDiamond Axe &f(Sharpness V)'
@@ -180,26 +180,26 @@ levels:
         - 'genadmin give %player% totem money 1'
   16:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &fIron Sword'
       commands:
         - 'minecraft:give %player% iron_sword 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx32 &bLight Blue Concrete Blocks'
       commands:
         - 'genadmin give %player% block light_blue_concrete 32'
   17:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &9Lapis Block Generator'
       commands:
         - 'genadmin give %player% gen lapis_block 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &9Heart of the Sea Generator'
         - '&fx2 &6Grenade Bomb'
@@ -208,13 +208,13 @@ levels:
         - 'genadmin give %player% bomb grenade 2'
   18:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx16 &eYellow Concrete Blocks'
       commands:
         - 'genadmin give %player% block yellow_concrete 16'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &6Golden Armor Voucher &f(trọn bộ)'
         - '&fx1 &fInstant &d&lEnchantment Rune'
@@ -225,13 +225,13 @@ levels:
         - 'minecraft:give %player% golden_boots 1'
   19:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &bDiamond Generator'
       commands:
         - 'genadmin give %player% gen diamond 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &fNether Star Generator'
         - '&fx1 &fIron Turret'
@@ -240,14 +240,14 @@ levels:
         - 'genadmin give %player% turret iron 1'
   20:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &fIron Pickaxe'
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% pickaxe iron'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &dTeam Points Bomb'
         - '&fx16 &dPurple Concrete Blocks'
@@ -257,13 +257,13 @@ levels:
         - 'genadmin give %player% block purple_concrete 16'
   21:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &bDiamond Block Generator'
       commands:
         - 'genadmin give %player% gen diamond_block 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &9Beacon Generator'
         - '&fx32 &dPurple Concrete Blocks'
@@ -272,7 +272,7 @@ levels:
         - 'genadmin give %player% block purple_concrete 32'
   22:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &cNetherite Helmet &f(Prot IV)'
         - '&fx1 &cNetherite Boots &f(Prot IV)'
@@ -280,7 +280,7 @@ levels:
         - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'
         - 'minecraft:give %player% netherite_boots[enchantments={protection:4}] 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &cNetherite Sword &f(Sharpness V)'
         - '&fx1 &cNetherite Axe &f(Sharpness V)'
@@ -294,13 +294,13 @@ levels:
         - 'minecraft:give %player% netherite_leggings[enchantments={protection:4}] 1'
   23:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx8 &bLight Blue Concrete Blocks'
       commands:
         - 'genadmin give %player% block light_blue_concrete 8'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &aMoney &fBomb'
         - '&fx1 &eGolden Turret'
@@ -310,7 +310,7 @@ levels:
         - 'genadmin give %player% bomb nuke 1'
   24:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Pickaxe &f(Efficiency IV)'
         - '&fx1 &9Block Strength &fBomb'
@@ -319,7 +319,7 @@ levels:
         - 'genadmin give %player% pickaxe diamond'
   25:
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Pickaxe &f(Efficiency IV)'
         - '&fx1 &9Block Strength &fBomb'
@@ -329,13 +329,13 @@ levels:
         - 'genadmin give %player% pickaxe diamond'
   26:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &bDiamond Helmet &f(Prot IV)'
       commands:
         - 'minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Sword &f(Sharpness IV)'
         - '&fx1 &cNetherite Pickaxe &f(Efficiency V)'
@@ -344,14 +344,14 @@ levels:
         - 'genadmin give %player% pickaxe netherite'
   27:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &fQuartz Block Generator'
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen quartz_block 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Turret'
         - '&fx32 &8Blackstone Blocks'
@@ -361,7 +361,7 @@ levels:
         - 'genadmin give %player% block blackstone 32'
   28:
     free:
-      name: 'Cấp %level%'
+      name: 'Level %level%'
       lore:
         - '&fx1 &fInstant &d&lEnchantment Rune'
         - '&fx1 &cNetherite Sword &f(Sharp V)'
@@ -377,7 +377,7 @@ levels:
         - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'
         - 'minecraft:give %player% netherite_chestplate[enchantments={protection:4}] 1'
     premium:
-      name: 'Cấp %level% Premium'
+      name: 'Level %level% Premium'
       lore:
         - '&fx1 &dTeam Points Bomb'
         - '&fx1 &aMoney &fBomb'

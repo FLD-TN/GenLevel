@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@code level} (Pika "Cấp độ GenPvP"): seven levels per page, every level 1..max. Row 2 (20-26) = Standard Tier,
+ * {@code level} (Pika "Level GenPvP"): seven levels per page, every level 1..max. Row 2 (20-26) = Standard Tier,
  * row 3 (29-35) = Premium Tier ({@code genlevel.premium}); arrows on 13 / 15 turn the page; 49 = Levels Information,
  * 50 = Premium Pass. Progress = total EXP / total EXP needed for that level. Click a reward to claim it.
  */
@@ -45,7 +45,7 @@ public final class LevelTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return plugin.gui().str("tabs.level.title", "Cấp độ GenPvP");
+        return plugin.gui().str("tabs.level.title", "Level GenPvP");
     }
 
     @Override
@@ -129,7 +129,7 @@ public final class LevelTab implements MenuTab {
             default -> premiumTrack ? Material.FURNACE_MINECART : Material.RED_STAINED_GLASS_PANE;
         };
         ItemStack icon = Icons.of(Icons.material(plugin.gui().str(matKey, fallback.name()), fallback),
-                Text.fill(plugin.gui().str("pass.reward-name", "%color%Cấp %level%"), ph), lore);
+                Text.fill(plugin.gui().str("pass.reward-name", "%color%Level %level%"), ph), lore);
         if (state.equals("ready")) Ui.glint(icon);
         pane.slot(slot, icon, click -> {
             if (click != ClickType.LEFT) return;
