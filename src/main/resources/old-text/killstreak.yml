@@ -1,0 +1,42 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+tiers:
+  3:
+    name: 3 Kill Streak
+  5:
+    name: 5 Kill Streak
+  10:
+    name: 10 Kill Streak
+  15:
+    name: 15 Kill Streak
+  75:
+    rewards:
+    - x1 &c&lRedstone Generator
+    - x1 &fChainmail Armor Voucher (Random)
+    - x1 &7Stone Sword &f(Sharpness III)
+  500:
+    rewards:
+    - x1 &a&lMoney Totem
+    - x1 &bDiamond Pickaxe
+    - x32 &cC4 Bomb
+    - x1 &dNormal Bow &f(Power IV)
+    - x1 &dNormal Crossbow &f(Quick Charge II)
+    - x1 &fIron Helmet &f(Protection III)
+    - x1 &fIron Boots &f(Protection III)
+    - 1x &aCorner Bunker
+    - 1x &7Defense Wall
+    - 1x &d&lWayfinder Armor Trim Voucher &f(Seasonal)
+  2500:
+    rewards:
+    - x2 &fInstant &d&lEnchantment Rune
+    - x32 &7Nether Tuff Blocks
+    - x3 &#FF8A8ARandom Pet Box
+    - x1 &cNetherite Helmet &f(Protection IV)
+    - x1 &cNetherite Chestplate &f(Protection IV)
+    - x1 &cNetherite Leggings &f(Protection IV)
+    - x1 &cNetherite Boots &f(Protection IV)
+    - 3x &7Smoke Bomb
+    - 3x &7Defense Wall
+    - 2x &#8C7CFFEscape Tower
+    - 2x &aCorner Bunker
+    - 3x &b&lRecall Beacon
+    - 1x &d&lRaiser Armor Trim Voucher &f(Seasonal)

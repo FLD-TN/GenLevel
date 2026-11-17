@@ -8,7 +8,7 @@ exp-farm: '&#FF6B6BHạ gục cùng 1 người quá nhiều, không có EXP'
 # %level%
 level-up: '&#7CFC9A✔ Lên level &f%level%'
 level-up-title:
-  title: '&#FFD166Level %level%'
+  title: '&#FFD166Cấp %level%'
   subtitle: '&7Lên level'
 max-level: '&#FFD166(!) Đã đạt level tối đa, có thể rebirth trong menu'
 # %player% %rebirths%
@@ -21,7 +21,7 @@ pass-error-claimed: '&#FF6B6B✘ Đã nhận rồi'
 pass-error-no-premium: '&#FF6B6B✘ Cần BattlePass premium'
 pass-error-none: ''
 # %player% %level% %exp% %rebirths%
-level-show: '&f%player% &7- level &e%level% &7(%exp% EXP, %rebirths% rebirth)'
+level-show: '&f%player% &7- cấp &e%level% &7(%exp% EXP, %rebirths% lần tái sinh)'
 
 # ---- 0.2.0: killstreak, daily kill, bounty
 # %player% %streak%
@@ -32,7 +32,7 @@ killstreak-pending: '&#FFD166(!) Đạt mốc &f%streak% &#FFD166kill, nhận th
 # %streak% %name%
 killstreak-claimed: '&#7CFC9A✔ Đã nhận thưởng %name%'
 # %kills% %target%
-daily-progress: '&#7CFC9ADaily Kill Challenge: &f%kills%&7/&f%target%'
+daily-progress: '&#7CFC9AThử thách hạ gục ngày: &f%kills%&7/&f%target%'
 # %challenge% %streak%
 daily-complete: '&#7CFC9A✔ Hoàn thành Daily Kill Challenge %challenge% &7(chuỗi %streak% ngày)'
 # %reward%
@@ -54,6 +54,6 @@ pass-info: '&#FFD166Premium Pass: liên hệ admin hoặc xem cửa hàng của 
 rebirth-not-max: '&#FF6B6B✘ Cần đạt level &f%max% &#FF6B6Bđể rebirth'
 bounty-create-how: '&#FFD166Đặt bounty: &f/bounty create <người> <số tiền> &7(tối thiểu %min%)'
 bounty-top-header: '&#FFD166Top 10 thợ săn bounty:'
-bounty-top-line: '&e#%rank% &f%player% &7- &a%amount% &7(%kills% kill)'
+bounty-top-line: '&e#%rank% &f%player% &7- &a%amount% &7(%kills% lượt hạ gục)'
 bounty-top-none: '&7Chưa có ai'
 profile-no-player: '&#FF6B6B✘ Không tìm thấy người chơi &f%player%'

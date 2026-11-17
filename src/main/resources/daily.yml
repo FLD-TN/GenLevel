@@ -45,7 +45,7 @@ days:
       tower: { name: '2x &#8C7CFFEscape Tower', chance: 3, commands: ['genadmin give %player% tactical escape-tower 2'] }
       smoke: { name: '2x &7Smoke Bomb', chance: 3, commands: ['genadmin give %player% tactical smoke-bomb 2'] }
       redstone: { name: 'x1 &cRedstone Generator', chance: 7, commands: ['genadmin give %player% gen redstone 1'] }
-      mining: { name: '1x &6Mining &fTotem (5m | Personal)', chance: 3, commands: ['genadmin give %player% totem mining 1'] }
+      mining: { name: '1x &6Mining &fTotem (5 phút | cá nhân)', chance: 3, commands: ['genadmin give %player% totem mining 1'] }
   4:
     rewards:
       money: { name: '$1.500.000', chance: 100, commands: ['eco give %player% 1500000'] }

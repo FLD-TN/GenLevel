@@ -187,7 +187,7 @@ public final class DailyKills {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("tabs.daily-kill.title", "Kill Challenge Rewards");
+                return plugin.gui().str("tabs.daily-kill.title", "Quà thử thách hạ gục");
             }
 
             @Override
@@ -216,7 +216,7 @@ public final class DailyKills {
                     };
                     Material m = Icons.material(plugin.gui().str("daily.material-" + state, fallback.name()), fallback);
                     ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("daily.name-" + state,
-                            "&e&lKill Challenge: %day%"), ph), lore);
+                            "&eThử thách hạ gục: %day%"), ph), lore);
                     pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('D', day - 1)), item, null);
                 }
                 pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('I')), Icons.of(plugin.gui(), "daily.info", Material.BOOK), null);

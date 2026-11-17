@@ -1,0 +1,478 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+tabs:
+  level:
+    title: GenPvP Levels
+    name: '&#55FF55Levels'
+    lore:
+    - '&fProgress through levels to unlock'
+    - '&fperks, boosters, and cosmetics.'
+    - ''
+    - '&#55FF55Current Level: &f%level%'
+    - '&#55FF55Progress: &f%exp%'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fView level requirements'
+    - '&#FFD24C⬩ &fClaim rewards &7(%count% ready)'
+    - ''
+    - '&eClick to open levels'
+  killstreak:
+    title: Killstreak Rewards
+    name: '&#FF5A5A&lKillstreak Rewards'
+    lore:
+    - ''
+    - '&fChain kills without dying to build'
+    - '&fstreak tiers and unlock rewards.'
+    - ''
+    - ' &fKill Streak: &e%current%'
+    - ' &fHighest Kill Streak: &e%highest%'
+    - ''
+    - '&#FF5A5A&lFeatures:'
+    - '&#FF5A5A⬩ &fView all streak tiers'
+    - '&#FF5A5A⬩ &fRewards sent automatically'
+    - ''
+    - '&e▸ Click to open killstreak rewards'
+  daily-kill:
+    title: Kill Challenge Rewards
+    name: '&e&lDaily Kill Challenge'
+    lore:
+    - ''
+    - '&fComplete a daily kill target to earn'
+    - '&fkeys, protection blocks, and totems.'
+    - ''
+    - ' &fKill Streak: &e%ks%'
+    - ' &fHighest Kill Streak: &e%ks_highest%'
+    - ''
+    - '&e&lFeatures:'
+    - '&e⬩ &fScales with level'
+    - '&e⬩ &fStreak completion bonus'
+    - ''
+    - '&e▸ Click to open daily kill challenge'
+  bounty:
+    title: Bounties
+    name: '&c&lBounties'
+    lore:
+    - ''
+    - '&fPlace bounties or hunt targets for'
+    - '&fbig payouts.'
+    - ''
+    - ' &fYour Bounty: &a%on_you%'
+    - ' &fActive Bounties: &e%active%'
+    - ''
+    - '&c&lFeatures:'
+    - '&c⬩ &fCreate & increase bounties'
+    - '&c⬩ &fHunt the highest targets'
+    - ''
+    - '&e▸ Click to open bounties'
+  profile:
+    title: Profile of %player%
+    name: '&b&lProfile'
+    lore:
+    - ''
+    - '&fView your stats, achievements,'
+    - '&fand overall progress at a glance.'
+    - ''
+    - ' &fRank: &7<&f%level%&7>'
+    - ' &fLevel Progress: &b%exp%'
+    - ''
+    - '&b&lFeatures:'
+    - '&b⬩ &fView detailed statistics'
+    - '&b⬩ &fCheck leaderboards'
+    - ''
+    - '&e▸ Click to open profile'
+level:
+  info:
+    name: '&#55FF55Level %level% &7/ %max%'
+    lore:
+    - '%bar%'
+    - '&7Progress: &f%exp%'
+    - '&7Rebirths: &f%rebirths%'
+  how:
+    name: '&#55FF55How to level up'
+    lore:
+    - '&fKill players to earn EXP.'
+    - ''
+    - '&#FFD24C⬩ &fStronger targets give more EXP'
+    - '&#FFD24C⬩ &f%gap%+ levels above them: no EXP'
+    - '&#FFD24C⬩ &fEvery level gives your team points'
+  rebirth:
+    name: '&#FF6EC7Rebirth'
+    lore:
+    - '&fGo back to level 1 and climb'
+    - '&fthe levels again.'
+    - ''
+    - '&7Rebirths: &f%rebirths%'
+    - ''
+    - '&cShift + Left Click to rebirth'
+  rebirth-locked:
+    name: '&#FF6EC7Rebirth'
+    lore:
+    - '&cReach level %max% to rebirth'
+pass:
+  standard-tier: Standard Tier
+  premium-tier: Premium Tier
+  reward-name: '%color%&lLevel %level%'
+  reward-top:
+  - '&7%tier%'
+  - ''
+  - '&6⬩ &fProgress: %have%&f/%color%%need%'
+  - ''
+  rewards-header: '&e&lRewards'
+  none: '&fNone'
+  state-locked:
+  - ''
+  - '&c▸ Locked'
+  state-ready:
+  - ''
+  - '&a▸ Click to claim!'
+  state-claimed:
+  - ''
+  - '&a▸ Claimed!'
+  state-no-premium:
+  - ''
+  - '&cYou need the &ePremium Pass'
+  - '&cto claim this reward!'
+  - ''
+  - '&e▸ Click to view the premium pass!'
+  prev:
+    name: '&aPrevious Page'
+  next:
+    name: '&aNext Page'
+  info:
+    name: '&a&lLevels Information'
+    lore:
+    - ''
+    - '&fEarn rank &aEXP &fby &ckilling'
+    - '&fother players.'
+    - ''
+    - '&fYou won''t earn exp from opponents'
+    - '&fwho are &e%gap% levels &fbelow you.'
+    - ''
+    - '&fEach level grants special &arewards'
+    - '&fthat can be claimed &conly once&f.'
+  premium-pass:
+    name: '&6&lPremium Pass'
+    lore:
+    - ''
+    - '&fUnlock exclusive &6rewards &fby'
+    - '&fpurchasing the &6Premium Pass&f.'
+    - ''
+    - '&fAll previous rewards will also'
+    - '&abe instantly unlocked &ffor you!'
+    - ''
+    - '&e▸ Click to purchase the pass.'
+killstreak:
+  tier-name: '&#FF5A5A&l%streak% Kill Streak'
+  tier-top:
+  - ''
+  - '&e&lRewards'
+  reward-line: ' &e⬩ &f%reward% &f(%chance%% chance)'
+  state-locked:
+  - ''
+  - '&#FF5A5AReach a killstreak of &e%streak% &#FF5A5Ato unlock this reward!'
+  state-next:
+  - ''
+  - '&#FF5A5AReach a killstreak of &e%streak% &#FF5A5Ato unlock this reward!'
+  state-reached:
+  - ''
+  - '&a▸ Reward received!'
+  state-pending:
+  - ''
+  - '&a▸ Click to claim!'
+  info:
+    name: '&dInformation'
+    lore:
+    - ''
+    - '&fEarn &aamazing &frewards by building'
+    - '&fa high &ekillstreak&f. Rewards are'
+    - '&fclaimed and sent to you right away.'
+    - ''
+    - '&fGetting &ckilled &fby another player resets'
+    - '&fyour streak to &c0&f.'
+  stats:
+    name: '&#55D8FF&lKillstreak Statistics'
+    lore:
+    - ''
+    - '&fHere you can view all of your'
+    - '&ekillstreak &fstatistics.'
+    - ''
+    - '&#55D8FFYour Statistics'
+    - ' &#55D8FF⬩ &fTotal Kills: &a%kills%'
+    - ' &#55D8FF⬩ &fCurrent Streak: &e%current%'
+    - ' &#55D8FF⬩ &fHighest Streak: &e%highest%'
+daily:
+  name-today: '&e&lKill Challenge: %day%'
+  name-locked: '&c&lKill Challenge: %day%'
+  name-done: '&a&lKill Challenge: %day%'
+  lore-today:
+  - ''
+  - '&cYou do not meet the requirements'
+  - '&cto claim these rewards yet.'
+  - ''
+  - '&fRequirements:'
+  - ' &7⬩ &f%kills%/%target% kills'
+  - ''
+  - '&fRewards:'
+  lore-done:
+  - ''
+  - '&a▸ Challenge completed!'
+  - ''
+  - '&fRewards:'
+  lore-locked:
+  - ''
+  - '&c▸ This challenge is locked!'
+  info:
+    name: '&e&lWhat is the Daily Kill Challenge?'
+    lore:
+    - ''
+    - '&fEach day, you unlock a new kill challenge'
+    - '&fup to 7. Kill other players to complete them!'
+    - ''
+    - ' &fAll you have to do is come back every day,'
+    - ' &fand your kill challenge level will increase!'
+    - ''
+    - '&eThe higher your level gets, the better'
+    - '&eRewards you will receive.'
+  stats:
+    name: '&e&lKill Challenge Statistics'
+    lore:
+    - ''
+    - '&e&lStatistics:'
+    - ' &7▪ &fCurrent Streak: &a%streak% &fdays'
+    - ' &7▪ &fLongest Streak: &a%highest% &fdays'
+bounty:
+  entry-lore:
+  - '&7Bounty Target'
+  - ''
+  - '&fThis player currently has'
+  - '&a%amount% &fon their head.'
+  - ''
+  - '&cKill them to claim it!'
+  - ''
+  - '&e&lTop Contributors:'
+  more: '&fand %count% more...'
+  previous:
+    name: '&a&l◀ Previous Page'
+  next:
+    name: '&a&lNext Page ▶'
+  hunters:
+    name: '&e&lBounty Hunters'
+    lore-top:
+    - ''
+    - '&fThese are the top players who'
+    - '&fhunt down targets for bounties.'
+    - '&fThe &eTop 10 &fare the best hunters'
+    - '&fof the server.'
+    - ''
+    - ' &fBounty Kills: &c%kills% &f(&a%collected%&f)'
+    - ''
+    line: ' &e⬩ &e#%rank% &f%player%: &a%amount% &fcollected'
+    none: ' &7Nobody yet'
+    lore-bottom:
+    - ''
+    - '&e▸ Click view the leaderboard'
+  info:
+    name: '&a&lBounty Information'
+    lore:
+    - ''
+    - '&fPlace bounties on enemies to'
+    - '&fencourage others to hunt them.'
+    - '&fThis makes them high-priority targets.'
+    - ''
+    - '&a&lStatistics'
+    - ' &a⬩ &fYour Bounty: &c%on_you%'
+    - ' &a⬩ &fActive Bounties: &e%active%'
+  create:
+    name: '&c&lCreate a Bounty'
+    lore:
+    - ''
+    - '&fPut a &cmoney bounty &fon players'
+    - '&fto turn them into prime targets.'
+    - '&fAnyone can claim it by killing them.'
+    - ''
+    - ' &7⬩ &f/bounty create [player] [amount]'
+    - ''
+    - '&e▸ Click to create a bounty'
+profile:
+  range-names:
+    lifetime: Lifetime
+    daily: Daily
+    weekly: Weekly
+    monthly: Monthly
+  rank-none: Member
+  none: None
+  head:
+    name: '&e&lProfile of %player%'
+    lore:
+    - '&7Player Profile'
+    - ''
+    - '&fHover on items to the right to'
+    - '&fget an overview of all their'
+    - '&fstatistics this season.'
+  others:
+    name: '&e&lView Other Profiles'
+    lore:
+    - '&7Did You Know?'
+    - ''
+    - '&fYou can also view the profile'
+    - '&fof any other player on the'
+    - '&fserver, not just your own!'
+    - ''
+    - '&e⬩ &fUse /profile <player> to'
+    - '  &fcheck out someone else''s stats.'
+  personal:
+    name: '&e&lPersonal &f(%range%)'
+    lore:
+    - '&7Player Info'
+    - ''
+    - '&e&lGeneral:'
+    - ' &e⬩ &fRank: %rank%'
+    - ' &e⬩ &fFirst Join: %first_join%'
+    - ' &e⬩ &fTotal Votes: %votes%'
+    - ' &e⬩ &fPlaytime: %playtime%'
+    - ''
+    - '&e&lKeys Opened:'
+    - ' &e⬩ &bVoting&f: %keys_voting%'
+    - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
+  wealth:
+    name: '&a&lWealth &f(%range%)'
+    lore:
+    - '&7Player Statistics'
+    - ''
+    - '&a&lCurrencies:'
+    - ' &a⬩ &fBalance: &a%balance%'
+    - ' &a⬩ &fTotal Earned: &a%earned%'
+    - ''
+    - '&a&lTrading:'
+    - ' &a⬩ &fGenerator Drops Sold: %drops%'
+    - ''
+    - '&e▸ Click to view leaderboards'
+  usable:
+    name: '&d&lUsable Items &f(%range%)'
+    lore:
+    - '&7Player Inventory'
+    - ''
+    - '&d&lBombs Thrown:'
+    - ' &d⬩ &fTotal: %bombs%'
+    - ''
+    - ' &d⬩ &fTNT''s Thrown: %tnt%'
+    - ' &d⬩ &fRPG''s Thrown: %rpg%'
+    - ' &d⬩ &fC4''s Thrown: %c4%'
+    - ' &d⬩ &fGrenades''s Thrown: %grenade%'
+    - ' &d⬩ &fNukes Thrown: %nuke%'
+    - ''
+    - '&d&lConsumable Items:'
+    - ' &d⬩ &fTotal: %consumables%'
+    - ''
+    - ' &d⬩ &fCorner Bunker: %bunker%'
+    - ' &d⬩ &fDefense Wall: %wall%'
+    - ' &d⬩ &fEscape Tower: %tower%'
+    - ' &d⬩ &fRecall Beacons: %recall%'
+    - ' &d⬩ &fSmoke Bomb: %smoke%'
+    - ''
+    - '&e▸ Click to view leaderboards'
+  combat:
+    name: '&c&lCombat &f(%range%)'
+    lore:
+    - '&7Player Statistics'
+    - ''
+    - '&c&lGeneral:'
+    - ' &c⬩ &fKills: &a%kills%'
+    - ' &c⬩ &fDeaths: &c%deaths%'
+    - ' &c⬩ &fK/D Ratio: &e%kdr%'
+    - ''
+    - '&c&lKoth:'
+    - ' &c⬩ &fParticipated: %koth_joined%'
+    - ' &c⬩ &fWon: %koth_won%'
+    - ''
+    - '&c&lOutpost:'
+    - ' &c⬩ &fCapture Time: %outpost_time%'
+    - ''
+    - '&c&lStrongholds:'
+    - ' &c⬩ &fParticipated: %stronghold_joined%'
+    - ' &c⬩ &fWon: %stronghold_won%'
+    - ''
+    - '&e▸ Click to view leaderboards'
+  progression:
+    name: '&b&lProgression &f(%range%)'
+    lore:
+    - '&7Player Statistics'
+    - ''
+    - '&b&lLevel:'
+    - ' &b⬩ &fLevel: %level%'
+    - ' &b⬩ &fLevel EXP: %exp%'
+    - ''
+    - '&c&lKillstreak:'
+    - ' &c⬩ &fCurrent: &a%ks%'
+    - ' &c⬩ &fHighest: &e%ks_highest%'
+    - ''
+    - '&e▸ Click to view leaderboards'
+  team:
+    name: '&b&lTeam &f(%range%)'
+    lore:
+    - '&7Team Statistics'
+    - ''
+    - '&b&lOverview:'
+    - ' &b⬩ &fTeam: [%team%]'
+    - ' &b⬩ &fPoints: %points%'
+    - ' &b⬩ &fTop Place: %place%'
+    - ''
+    - '&b&lCombat:'
+    - ' &b⬩ &fKills: &a%kills%'
+    - ' &b⬩ &fDeaths: &c%deaths%'
+    - ' &b⬩ &fEvent Wins: %event_wins%'
+    - ''
+    - '&b&lRaid Shield:'
+    - ' &b⬩ &fStatus: %shield%'
+  team-none:
+    name: '&b&lTeam &f(%range%)'
+    lore:
+    - '&7Team Statistics'
+    - ''
+    - '&fThis player is not in a team.'
+  range:
+    name: '&b&lTime Range'
+    lore:
+    - '&7Currently Viewing'
+    - ''
+    - ' &b⬩ &fShowing: &b%range%'
+    switch:
+    - ''
+    - '&e▸ Click to switch to %next%!'
+  back:
+    name: '&#55FFFFBack'
+    lore:
+    - '&7Back to the profile'
+  board-lore:
+  - ''
+  - '&7Your Position: &f%rank%'
+  - '&7Your Value: &f%value%'
+  - ''
+  - '&e▸ Click to view the top 10'
+  top-empty: '&7Nobody yet'
+  boards:
+    kills:
+      name: '&#FF5555Kills'
+    deaths:
+      name: '&#FF5555Deaths'
+    streak:
+      name: '&#FF5555Highest Killstreak'
+    koth:
+      name: '&#55FFFFKoth Wins'
+    stronghold:
+      name: '&#55FFFFStronghold Wins'
+    outpost:
+      name: '&#55FFFFOutpost Capture Time'
+    earned:
+      name: '&#FFD24CTotal Earned'
+    drops:
+      name: '&#FFD24CDrops Sold'
+    bounty:
+      name: '&#FFD24CBounty Collected'
+    playtime:
+      name: '&#55FF55Playtime'
+    bombs:
+      name: '&dBombs Thrown'
+    consumables:
+      name: '&dConsumable Items Used'
+    level-exp:
+      name: '&bDaily Kill Challenges'

@@ -66,13 +66,13 @@ public final class ProfileTab implements MenuTab, TabExecutor {
     @Override
     public ItemStack icon(Player viewer) {
         Store.Data d = plugin.store().get(viewer.getUniqueId());
-        return Ui.head(viewer.getUniqueId(), gui().str("tabs.profile.name", "&b&lProfile"),
+        return Ui.head(viewer.getUniqueId(), gui().str("tabs.profile.name", "&bHồ sơ"),
                 Ui.fill(gui().list("tabs.profile.lore"), "level", d.level, "exp", Numbers.grouped(d.exp)));
     }
 
     @Override
     public String title(Player viewer) {
-        return Text.fill(gui().str("tabs.profile.title", "Profile of %player%"), "player", Ui.name(who(viewer)));
+        return Text.fill(gui().str("tabs.profile.title", "Hồ sơ của %player%"), "player", Ui.name(who(viewer)));
     }
 
     // ------------------------------------------------------------------ /profile [player]
@@ -164,7 +164,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         Store.Data d = plugin.store().get(u);
 
         var lay = com.dex.gencore.gui.Layout.tab(gui(), "profile");
-        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('H')), Ui.head(u, Text.fill(gui().str("profile.head.name", "&e&lProfile of %player%"), "player", Ui.name(u)),
+        pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('H')), Ui.head(u, Text.fill(gui().str("profile.head.name", "&eHồ sơ của %player%"), "player", Ui.name(u)),
                 gui().list("profile.head.lore")), null);
         pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('O')), Icons.of(gui(), "profile.others", Material.RECOVERY_COMPASS), null);
 
@@ -209,7 +209,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         }
         long[] standing = clan == null ? null : GenMenuApi.teamStanding(clan);
         long shield = clan == null ? 0 : GenMenuApi.shieldLeft(clan);
-        String none = gui().str("profile.none", "None");
+        String none = gui().str("profile.none", "Không có");
         Object[] team = {"range", rangeName, "team", clan == null ? none : Text.plain(GenMenuApi.clanName(clan)),
                 "points", standing == null ? "0" : Numbers.grouped(standing[0]),
                 "place", standing == null || standing[1] <= 0 ? "-" : "#" + Numbers.grouped(standing[1]),
@@ -225,7 +225,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
             rlore.addAll(Ui.fill(gui().list("profile.range.switch"), "next", gui().str("profile.range-names." + next, next)));
         }
         pane.slot(50, Icons.of(Icons.material(gui().str("profile.range.material", "CLOCK"), Material.CLOCK),
-                gui().str("profile.range.name", "&b&lTime Range"), rlore), click -> {
+                gui().str("profile.range.name", "&bKhoảng thời gian"), rlore), click -> {
             if (rs.size() <= 1) return;
             range.put(me, Math.floorMod(range.getOrDefault(me, 0) + 1, rs.size()));
             pane.redraw();
@@ -243,12 +243,12 @@ public final class ProfileTab implements MenuTab, TabExecutor {
     /** Rank shown in Personal: {@code profile.rank-placeholder} (PlaceholderAPI) for the player. */
     private String rank(OfflinePlayer p) {
         String ph = gui().str("profile.rank-placeholder", "%luckperms_prefix%");
-        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return gui().str("profile.rank-none", "Member");
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return gui().str("profile.rank-none", "Thành viên");
         try {
             String v = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, ph);
-            return v == null || v.isBlank() || v.equals(ph) ? gui().str("profile.rank-none", "Member") : v;
+            return v == null || v.isBlank() || v.equals(ph) ? gui().str("profile.rank-none", "Thành viên") : v;
         } catch (Throwable ex) {
-            return gui().str("profile.rank-none", "Member");
+            return gui().str("profile.rank-none", "Thành viên");
         }
     }
 

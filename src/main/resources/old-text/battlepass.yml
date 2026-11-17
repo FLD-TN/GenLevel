@@ -1,0 +1,134 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+levels:
+  1:
+    premium:
+      name: Level %level% Premium
+  2:
+    premium:
+      name: Level %level% Premium
+  3:
+    premium:
+      name: Level %level% Premium
+  4:
+    premium:
+      name: Level %level% Premium
+      lore:
+      - '&fx1 &6Gold Generator'
+      - '&fx1 &fChainmail Armor Voucher &f(Full)'
+  5:
+    premium:
+      name: Level %level% Premium
+  6:
+    premium:
+      name: Level %level% Premium
+  7:
+    premium:
+      name: Level %level% Premium
+  8:
+    premium:
+      name: Level %level% Premium
+      lore:
+      - '&fx1 &bDiamond Generator'
+      - '&fx1 &fChainmail Armor Voucher &f(Full)'
+  9:
+    premium:
+      name: Level %level% Premium
+  10:
+    premium:
+      name: Level %level% Premium
+  11:
+    premium:
+      name: Level %level% Premium
+  12:
+    premium:
+      name: Level %level% Premium
+  13:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  14:
+    free:
+      name: Level %level%
+      lore:
+      - '&f1x &d&lCoast Armor Trim Voucher &7(Seasonal)'
+      - '&fx1 &cRedstone Block Generator'
+    premium:
+      name: Level %level% Premium
+  15:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  16:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  17:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  18:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+      lore:
+      - '&fx1 &6Golden Armor Voucher &f(Full)'
+      - '&fx1 &fInstant &d&lEnchantment Rune'
+  19:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  20:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  21:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  22:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  23:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  24:
+    premium:
+      name: Level %level% Premium
+  25:
+    premium:
+      name: Level %level% Premium
+  26:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  27:
+    free:
+      name: Level %level%
+    premium:
+      name: Level %level% Premium
+  28:
+    free:
+      name: Level %level%
+      lore:
+      - '&fx1 &fInstant &d&lEnchantment Rune'
+      - '&fx1 &cNetherite Sword &f(Sharp V)'
+      - '&fx1 &cNetherite Axe &f(Sharp V)'
+      - '&fx1 &cNetherite Pickaxe &f(Eff V)'
+      - '&fx1 &cNetherite Helmet &f(Prot IV)'
+      - '&fx1 &cNetherite Chestplate &f(Prot IV)'
+      - '&f1x &d&lDune Armor Trim Voucher &7(Seasonal)'
+    premium:
+      name: Level %level% Premium

@@ -10,7 +10,7 @@ announce-end-from: 5
 
 tiers:
   3:
-    name: '3 Kill Streak'
+    name: 'Chuỗi 3 hạ gục'
     material: IRON_SWORD
     rewards:
       - '&f$250.000'
@@ -18,7 +18,7 @@ tiers:
       - 'eco give %player% 250000'
     broadcast: false
   5:
-    name: '5 Kill Streak'
+    name: 'Chuỗi 5 hạ gục'
     material: GOLDEN_SWORD
     rewards:
       - '&f$750.000'
@@ -27,7 +27,7 @@ tiers:
       - 'eco give %player% 750000'
       - 'give %player% golden_apple 2'
   10:
-    name: '10 Kill Streak'
+    name: 'Chuỗi 10 hạ gục'
     material: DIAMOND_SWORD
     rewards:
       - '&f$2.500.000'
@@ -36,7 +36,7 @@ tiers:
       - 'eco give %player% 2500000'
       - 'points give %player% 10'
   15:
-    name: '15 Kill Streak'
+    name: 'Chuỗi 15 hạ gục'
     material: DIAMOND_SWORD
     rewards:
       - '&f$5.000.000'
@@ -78,7 +78,7 @@ tiers:
   75:
     rewards:
       - 'x1 &c&lRedstone Generator'
-      - 'x1 &fChainmail Armor Voucher (Random)'
+      - 'x1 &fChainmail Armor Voucher (ngẫu nhiên)'
       - 'x1 &7Stone Sword &f(Sharpness III)'
     commands:
       - 'genadmin give %player% gen redstone 1'
@@ -151,7 +151,7 @@ tiers:
       - 'x1 &fIron Boots &f(Protection III)'
       - '1x &aCorner Bunker'
       - '1x &7Defense Wall'
-      - '1x &d&lWayfinder Armor Trim Voucher &f(Seasonal)'
+      - '1x &d&lWayfinder Armor Trim Voucher &f(theo mùa)'
     commands:
       - 'genadmin give %player% totem money 1'
       - 'genadmin give %player% pickaxe diamond'
@@ -312,7 +312,7 @@ tiers:
       - '2x &#8C7CFFEscape Tower'
       - '2x &aCorner Bunker'
       - '3x &b&lRecall Beacon'
-      - '1x &d&lRaiser Armor Trim Voucher &f(Seasonal)'
+      - '1x &d&lRaiser Armor Trim Voucher &f(theo mùa)'
     commands:
       - 'genadmin give %player% block tuff 32'
       - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'

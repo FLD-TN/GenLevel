@@ -3,128 +3,128 @@ bar-max: '&a■■■■■■■■■■'
 
 tabs:
   level:
-    title: 'GenPvP Levels'
+    title: 'Cấp độ GenPvP'
     material: EXPERIENCE_BOTTLE
-    name: '&#55FF55Levels'
+    name: '&#55FF55Cấp độ'
     # %level% %exp% %count%
     lore:
-      - '&fProgress through levels to unlock'
-      - '&fperks, boosters, and cosmetics.'
+      - '&fLên cấp để mở khoá'
+      - '&fquyền lợi, booster và trang trí.'
       - ''
-      - '&#55FF55Current Level: &f%level%'
-      - '&#55FF55Progress: &f%exp%'
+      - '&#55FF55Cấp hiện tại: &f%level%'
+      - '&#55FF55Tiến độ: &f%exp%'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fView level requirements'
-      - '&#FFD24C⬩ &fClaim rewards &7(%count% ready)'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fXem yêu cầu mỗi cấp'
+      - '&#FFD24C⬩ &fNhận quà &7(%count% quà chờ nhận)'
       - ''
-      - '&eClick to open levels'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   killstreak:
-    title: 'Killstreak Rewards'
+    title: 'Quà chuỗi hạ gục'
     material: GOLDEN_SWORD
-    name: '&#FF5A5A&lKillstreak Rewards'
+    name: '&#FF5A5AQuà chuỗi hạ gục'
     # %current% %next% %highest%
     lore:
       - ''
-      - '&fChain kills without dying to build'
-      - '&fstreak tiers and unlock rewards.'
+      - '&fHạ gục liên tiếp không chết để'
+      - '&fleo mốc chuỗi và mở quà.'
       - ''
-      - ' &fKill Streak: &e%current%'
-      - ' &fHighest Kill Streak: &e%highest%'
+      - ' &fChuỗi hiện tại: &e%current%'
+      - ' &fChuỗi cao nhất: &e%highest%'
       - ''
-      - '&#FF5A5A&lFeatures:'
-      - '&#FF5A5A⬩ &fView all streak tiers'
-      - '&#FF5A5A⬩ &fRewards sent automatically'
+      - '&#FF5A5AGồm có:'
+      - '&#FF5A5A⬩ &fXem mọi mốc chuỗi'
+      - '&#FF5A5A⬩ &fQuà tự gửi ngay'
       - ''
-      - '&e▸ Click to open killstreak rewards'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   daily-kill:
-    title: 'Kill Challenge Rewards'
+    title: 'Quà thử thách hạ gục'
     material: CROSSBOW
-    name: '&e&lDaily Kill Challenge'
+    name: '&eThử thách hạ gục ngày'
     # %streak% %highest% (ngày liên tiếp) %ks% %ks_highest% (kill streak)
     lore:
       - ''
-      - '&fComplete a daily kill target to earn'
-      - '&fkeys, protection blocks, and totems.'
+      - '&fĐạt chỉ tiêu hạ gục mỗi ngày để nhận'
+      - '&fkey, block thủ và totem.'
       - ''
-      - ' &fKill Streak: &e%ks%'
-      - ' &fHighest Kill Streak: &e%ks_highest%'
+      - ' &fChuỗi hiện tại: &e%ks%'
+      - ' &fChuỗi cao nhất: &e%ks_highest%'
       - ''
-      - '&e&lFeatures:'
-      - '&e⬩ &fScales with level'
-      - '&e⬩ &fStreak completion bonus'
+      - '&eGồm có:'
+      - '&e⬩ &fQuà tăng theo cấp'
+      - '&e⬩ &fThưởng khi giữ chuỗi ngày'
       - ''
-      - '&e▸ Click to open daily kill challenge'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   bounty:
-    title: 'Bounties'
+    title: 'Truy nã'
     material: TARGET
-    name: '&c&lBounties'
+    name: '&cTruy nã'
     # %on_you% %active% %top%
     lore:
       - ''
-      - '&fPlace bounties or hunt targets for'
-      - '&fbig payouts.'
+      - '&fTreo thưởng truy nã hoặc săn'
+      - '&fmục tiêu để nhận thưởng lớn.'
       - ''
-      - ' &fYour Bounty: &a%on_you%'
-      - ' &fActive Bounties: &e%active%'
+      - ' &fBạn đang bị treo: &a%on_you%'
+      - ' &fĐang truy nã: &e%active%'
       - ''
-      - '&c&lFeatures:'
-      - '&c⬩ &fCreate & increase bounties'
-      - '&c⬩ &fHunt the highest targets'
+      - '&cGồm có:'
+      - '&c⬩ &fTreo & tăng tiền truy nã'
+      - '&c⬩ &fSăn mục tiêu giá cao nhất'
       - ''
-      - '&e▸ Click to open bounties'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   profile:
-    title: 'Profile of %player%'
+    title: 'Hồ sơ của %player%'
     # icon = đầu của người chơi. %level% %exp%
-    name: '&b&lProfile'
+    name: '&bHồ sơ'
     lore:
       - ''
-      - '&fView your stats, achievements,'
-      - '&fand overall progress at a glance.'
+      - '&fXem chỉ số, thành tích'
+      - '&fvà tiến trình của bạn.'
       - ''
-      - ' &fRank: &7<&f%level%&7>'
-      - ' &fLevel Progress: &b%exp%'
+      - ' &fCấp: &7<&f%level%&7>'
+      - ' &fTiến độ cấp: &b%exp%'
       - ''
-      - '&b&lFeatures:'
-      - '&b⬩ &fView detailed statistics'
-      - '&b⬩ &fCheck leaderboards'
+      - '&bGồm có:'
+      - '&b⬩ &fXem chỉ số chi tiết'
+      - '&b⬩ &fXem bảng xếp hạng'
       - ''
-      - '&e▸ Click to open profile'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
 level:
   # %level% %max% %exp% %bar% %rebirths%
   info:
     material: EXPERIENCE_BOTTLE
-    name: '&#55FF55Level %level% &7/ %max%'
+    name: '&#55FF55Cấp %level% &7/ %max%'
     lore:
       - '%bar%'
-      - '&7Progress: &f%exp%'
-      - '&7Rebirths: &f%rebirths%'
+      - '&7Tiến độ: &f%exp%'
+      - '&7Số lần tái sinh: &f%rebirths%'
   # %gap%
   how:
     material: IRON_SWORD
-    name: '&#55FF55How to level up'
+    name: '&#55FF55Cách lên cấp'
     lore:
-      - '&fKill players to earn EXP.'
+      - '&fHạ gục người chơi để nhận EXP.'
       - ''
-      - '&#FFD24C⬩ &fStronger targets give more EXP'
-      - '&#FFD24C⬩ &f%gap%+ levels above them: no EXP'
-      - '&#FFD24C⬩ &fEvery level gives your team points'
+      - '&#FFD24C⬩ &fĐối thủ mạnh hơn cho nhiều EXP hơn'
+      - '&#FFD24C⬩ &fHơn họ từ %gap% cấp: không có EXP'
+      - '&#FFD24C⬩ &fMỗi cấp cộng điểm cho bang hội'
   # %max% %rebirths%
   rebirth:
     material: NETHER_STAR
-    name: '&#FF6EC7Rebirth'
+    name: '&#FF6EC7Tái sinh'
     lore:
-      - '&fGo back to level 1 and climb'
-      - '&fthe levels again.'
+      - '&fQuay về cấp 1 và leo'
+      - '&flại các cấp từ đầu.'
       - ''
-      - '&7Rebirths: &f%rebirths%'
+      - '&7Số lần tái sinh: &f%rebirths%'
       - ''
-      - '&cShift + Left Click to rebirth'
+      - '&8[&#FF8A8AShift + chuột trái để tái sinh&8]'
   rebirth-locked:
     material: GRAY_DYE
-    name: '&#FF6EC7Rebirth'
+    name: '&#FF6EC7Tái sinh'
     lore:
-      - '&cReach level %max% to rebirth'
+      - '&#FF6B6B✘ Cần đạt cấp %max% để tái sinh'
 
 pass:
   # Tab Levels: F quà thường, P quà premium (cùng số ô), < > trang
@@ -134,8 +134,8 @@ pass:
     - 'FFFFFFF'
     - 'PPPPPPP'
     - '.......'
-  standard-tier: 'Standard Tier'
-  premium-tier: 'Premium Tier'
+  standard-tier: 'Thường'
+  premium-tier: 'Premium'
   # màu tên level (Level 13 tím ... Level 28 đỏ, như Pika); level không ghi dùng level-color
   level-color: '&e'
   level-colors:
@@ -168,31 +168,31 @@ pass:
     27: '&#FF7840'
     28: '&#FF5050'
   # %color% %level% %tier% %have% %need%
-  reward-name: '%color%&lLevel %level%'
+  reward-name: '%color%Cấp %level%'
   reward-top:
     - '&7%tier%'
     - ''
-    - '&6⬩ &fProgress: %have%&f/%color%%need%'
+    - '&6⬩ &fTiến độ: %have%&f/%color%%need%'
     - ''
   # chỉ Standard Tier có dòng này (Pika)
-  rewards-header: '&e&lRewards'
+  rewards-header: '&ePhần thưởng'
   reward-line: ' &6⬩ %line%'
-  none: '&fNone'
+  none: '&fKhông có'
   state-locked:
     - ''
-    - '&c▸ Locked'
+    - '&#FF6B6B✘ Chưa mở khoá'
   state-ready:
     - ''
-    - '&a▸ Click to claim!'
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
   state-claimed:
     - ''
-    - '&a▸ Claimed!'
+    - '&#7CFC9A✔ Đã nhận'
   state-no-premium:
     - ''
-    - '&cYou need the &ePremium Pass'
-    - '&cto claim this reward!'
+    - '&cCần có &ePremium Pass'
+    - '&cđể nhận quà này!'
     - ''
-    - '&e▸ Click to view the premium pass!'
+    - '&8[&#7CFC9AChuột trái để xem Premium Pass&8]'
   # icon: standard = kính đỏ (khoá) / chest minecart (nhận được) / kính xanh lá (đã nhận);
   # premium = furnace minecart (khoá) / chest minecart (nhận được) / minecart (đã nhận)
   material-standard-locked: RED_STAINED_GLASS_PANE
@@ -203,62 +203,62 @@ pass:
   material-premium-claimed: MINECART
   prev:
     material: ARROW
-    name: '&aPrevious Page'
+    name: '&aTrang trước'
     lore: []
   next:
     material: ARROW
-    name: '&aNext Page'
+    name: '&aTrang sau'
     lore: []
   # ô 49. %gap%
   info:
     material: BOOK
-    name: '&a&lLevels Information'
+    name: '&aThông tin cấp độ'
     lore:
       - ''
-      - '&fEarn rank &aEXP &fby &ckilling'
-      - '&fother players.'
+      - '&fNhận &aEXP &fbằng cách &chạ gục'
+      - '&fngười chơi khác.'
       - ''
-      - '&fYou won''t earn exp from opponents'
-      - '&fwho are &e%gap% levels &fbelow you.'
+      - '&fKhông nhận EXP từ đối thủ'
+      - '&fthấp hơn bạn &e%gap% cấp&f.'
       - ''
-      - '&fEach level grants special &arewards'
-      - '&fthat can be claimed &conly once&f.'
+      - '&fMỗi cấp có &aquà &friêng'
+      - '&fchỉ nhận được &c1 lần&f.'
   # ô 50
   premium-pass:
     material: PAPER
-    name: '&6&lPremium Pass'
+    name: '&6Premium Pass'
     lore:
       - ''
-      - '&fUnlock exclusive &6rewards &fby'
-      - '&fpurchasing the &6Premium Pass&f.'
+      - '&fMở &6quà độc quyền &fkhi'
+      - '&fmua &6Premium Pass&f.'
       - ''
-      - '&fAll previous rewards will also'
-      - '&abe instantly unlocked &ffor you!'
+      - '&fMọi quà của các cấp trước'
+      - '&fcũng &amở ngay &fcho bạn!'
       - ''
-      - '&e▸ Click to purchase the pass.'
+      - '&8[&#7CFC9AChuột trái để mua pass&8]'
   # bấm Premium Pass / phần thưởng premium khi chưa có pass: lệnh console (%player%); trống = gửi tin pass-info
   click-commands: []
 
 killstreak:
   # %streak% %current%
-  tier-name: '&#FF5A5A&l%streak% Kill Streak'
+  tier-name: '&#FF5A5AChuỗi %streak% hạ gục'
   tier-top:
     - ''
-    - '&e&lRewards'
+    - '&ePhần thưởng'
   # mỗi dòng thưởng: %reward% (dòng trong killstreak.yml) %chance%
-  reward-line: ' &e⬩ &f%reward% &f(%chance%% chance)'
+  reward-line: ' &e⬩ &f%reward% &f(tỉ lệ %chance%%)'
   state-locked:
     - ''
-    - '&#FF5A5AReach a killstreak of &e%streak% &#FF5A5Ato unlock this reward!'
+    - '&#FF5A5ACần chuỗi &e%streak% &#FF5A5Ahạ gục để mở quà này!'
   state-next:
     - ''
-    - '&#FF5A5AReach a killstreak of &e%streak% &#FF5A5Ato unlock this reward!'
+    - '&#FF5A5ACần chuỗi &e%streak% &#FF5A5Ahạ gục để mở quà này!'
   state-reached:
     - ''
-    - '&a▸ Reward received!'
+    - '&#7CFC9A✔ Đã nhận quà'
   state-pending:
     - ''
-    - '&a▸ Click to claim!'
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
   # icon: chưa tới = kính đỏ, mốc kế tiếp = chest minecart, đã đạt trong streak này = kính xanh lá
   material-locked: RED_STAINED_GLASS_PANE
   material-next: CHEST_MINECART
@@ -269,27 +269,27 @@ killstreak:
   # ô 49
   info:
     material: BOOK
-    name: '&dInformation'
+    name: '&dThông tin'
     lore:
       - ''
-      - '&fEarn &aamazing &frewards by building'
-      - '&fa high &ekillstreak&f. Rewards are'
-      - '&fclaimed and sent to you right away.'
+      - '&fNhận &aquà lớn &fkhi giữ được'
+      - '&f&echuỗi hạ gục &fcao. Quà được'
+      - '&fgửi tới bạn ngay lập tức.'
       - ''
-      - '&fGetting &ckilled &fby another player resets'
-      - '&fyour streak to &c0&f.'
+      - '&fBị người khác &chạ gục &fsẽ đưa'
+      - '&fchuỗi của bạn về &c0&f.'
   # ô 50 (đầu người chơi). %kills% %current% %highest%
   stats:
-    name: '&#55D8FF&lKillstreak Statistics'
+    name: '&#55D8FFThống kê chuỗi hạ gục'
     lore:
       - ''
-      - '&fHere you can view all of your'
-      - '&ekillstreak &fstatistics.'
+      - '&fXem toàn bộ thống kê'
+      - '&echuỗi hạ gục &fcủa bạn.'
       - ''
-      - '&#55D8FFYour Statistics'
-      - ' &#55D8FF⬩ &fTotal Kills: &a%kills%'
-      - ' &#55D8FF⬩ &fCurrent Streak: &e%current%'
-      - ' &#55D8FF⬩ &fHighest Streak: &e%highest%'
+      - '&#55D8FFThống kê của bạn'
+      - ' &#55D8FF⬩ &fTổng hạ gục: &a%kills%'
+      - ' &#55D8FF⬩ &fChuỗi hiện tại: &e%current%'
+      - ' &#55D8FF⬩ &fChuỗi cao nhất: &e%highest%'
 
 daily:
   # Tab: I thông tin, S thống kê, D = ngày 1-7
@@ -300,26 +300,26 @@ daily:
     - '.......'
     - '.......'
   # tên theo trạng thái. %day% %kills% %target%
-  name-today: '&e&lKill Challenge: %day%'
-  name-locked: '&c&lKill Challenge: %day%'
-  name-done: '&a&lKill Challenge: %day%'
+  name-today: '&eThử thách hạ gục: %day%'
+  name-locked: '&cThử thách hạ gục: %day%'
+  name-done: '&aThử thách hạ gục: %day%'
   lore-today:
     - ''
-    - '&cYou do not meet the requirements'
-    - '&cto claim these rewards yet.'
+    - '&cBạn chưa đủ yêu cầu'
+    - '&cđể nhận quà này.'
     - ''
-    - '&fRequirements:'
-    - ' &7⬩ &f%kills%/%target% kills'
+    - '&fYêu cầu:'
+    - ' &7⬩ &f%kills%/%target% lượt hạ gục'
     - ''
-    - '&fRewards:'
+    - '&fPhần thưởng:'
   lore-done:
     - ''
-    - '&a▸ Challenge completed!'
+    - '&#7CFC9A✔ Đã hoàn thành'
     - ''
-    - '&fRewards:'
+    - '&fPhần thưởng:'
   lore-locked:
     - ''
-    - '&c▸ This challenge is locked!'
+    - '&#FF6B6B✘ Thử thách chưa mở khoá'
   # %chance% %name%
   reward-line: ' &7⬩ &6(%chance%%) &f%name%'
   # icon: hôm nay = minecart, xong = kính xanh lá, khoá = kính đỏ
@@ -329,26 +329,26 @@ daily:
   # ô 13
   info:
     material: BOOK
-    name: '&e&lWhat is the Daily Kill Challenge?'
+    name: '&eThử thách hạ gục ngày là gì?'
     lore:
       - ''
-      - '&fEach day, you unlock a new kill challenge'
-      - '&fup to 7. Kill other players to complete them!'
+      - '&fMỗi ngày mở thêm một thử thách'
+      - '&f(tối đa 7). Hạ gục người khác để hoàn thành!'
       - ''
-      - ' &fAll you have to do is come back every day,'
-      - ' &fand your kill challenge level will increase!'
+      - ' &fChỉ cần quay lại mỗi ngày,'
+      - ' &fcấp thử thách của bạn sẽ tăng!'
       - ''
-      - '&eThe higher your level gets, the better'
-      - '&eRewards you will receive.'
+      - '&eCấp càng cao thì quà'
+      - '&enhận được càng tốt.'
   # ô 15. %streak% %highest%
   stats:
     material: ENCHANTED_BOOK
-    name: '&e&lKill Challenge Statistics'
+    name: '&eThống kê thử thách hạ gục'
     lore:
       - ''
-      - '&e&lStatistics:'
-      - ' &7▪ &fCurrent Streak: &a%streak% &fdays'
-      - ' &7▪ &fLongest Streak: &a%highest% &fdays'
+      - '&eThống kê:'
+      - ' &7▪ &fChuỗi hiện tại: &a%streak% &fngày'
+      - ' &7▪ &fChuỗi dài nhất: &a%highest% &fngày'
 
 bounty:
   # Tab (7 chữ / hàng, 5 hàng): O = người bị treo thưởng
@@ -361,71 +361,71 @@ bounty:
   entry-name: '&e&l%player%'
   # %amount%
   entry-lore:
-    - '&7Bounty Target'
+    - '&7Mục tiêu truy nã'
     - ''
-    - '&fThis player currently has'
-    - '&a%amount% &fon their head.'
+    - '&fNgười này đang bị treo'
+    - '&a%amount% &ftiền truy nã.'
     - ''
-    - '&cKill them to claim it!'
+    - '&cHạ gục họ để nhận thưởng!'
     - ''
-    - '&e&lTop Contributors:'
+    - '&eNgười góp nhiều nhất:'
   contributor: ' &7▪ &f%player%: &a%amount%'
   contributors-shown: 5
-  more: '&fand %count% more...'
+  more: '&fvà %count% người khác...'
   previous:
     material: ARROW
-    name: '&a&l◀ Previous Page'
+    name: '&a◀ Trang trước'
     lore: []
   next:
     material: ARROW
-    name: '&a&lNext Page ▶'
+    name: '&aTrang sau ▶'
     lore: []
   # ô 49. %kills% %collected% (của người xem)
   hunters:
     material: OAK_SIGN
-    name: '&e&lBounty Hunters'
+    name: '&eThợ săn truy nã'
     shown: 3
     lore-top:
       - ''
-      - '&fThese are the top players who'
-      - '&fhunt down targets for bounties.'
-      - '&fThe &eTop 10 &fare the best hunters'
-      - '&fof the server.'
+      - '&fĐây là những người'
+      - '&fsăn truy nã giỏi nhất.'
+      - '&e10 người đứng đầu &flà thợ săn'
+      - '&fgiỏi nhất server.'
       - ''
-      - ' &fBounty Kills: &c%kills% &f(&a%collected%&f)'
+      - ' &fSăn được: &c%kills% &f(&a%collected%&f)'
       - ''
     # %rank% %player% %amount%
-    line: ' &e⬩ &e#%rank% &f%player%: &a%amount% &fcollected'
-    none: ' &7Nobody yet'
+    line: ' &e⬩ &e#%rank% &f%player%: &a%amount%'
+    none: ' &7Chưa có ai'
     lore-bottom:
       - ''
-      - '&e▸ Click view the leaderboard'
+      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 50. %on_you% %active%
   info:
     material: BOOK
-    name: '&a&lBounty Information'
+    name: '&aThông tin truy nã'
     lore:
       - ''
-      - '&fPlace bounties on enemies to'
-      - '&fencourage others to hunt them.'
-      - '&fThis makes them high-priority targets.'
+      - '&fTreo thưởng lên kẻ địch để'
+      - '&fngười khác săn lùng họ.'
+      - '&fHọ sẽ thành mục tiêu hàng đầu.'
       - ''
-      - '&a&lStatistics'
-      - ' &a⬩ &fYour Bounty: &c%on_you%'
-      - ' &a⬩ &fActive Bounties: &e%active%'
+      - '&aThống kê'
+      - ' &a⬩ &fBạn đang bị treo: &c%on_you%'
+      - ' &a⬩ &fĐang truy nã: &e%active%'
   # ô 51
   create:
     material: PAPER
-    name: '&c&lCreate a Bounty'
+    name: '&cTreo truy nã'
     lore:
       - ''
-      - '&fPut a &cmoney bounty &fon players'
-      - '&fto turn them into prime targets.'
-      - '&fAnyone can claim it by killing them.'
+      - '&fTreo &ctiền thưởng &flên người chơi'
+      - '&fđể biến họ thành mục tiêu.'
+      - '&fAi hạ gục họ sẽ nhận thưởng.'
       - ''
-      - ' &7⬩ &f/bounty create [player] [amount]'
+      - ' &7⬩ &f/bounty create [người chơi] [số tiền]'
       - ''
-      - '&e▸ Click to create a bounty'
+      - '&8[&#7CFC9AChuột trái để treo truy nã&8]'
 
 profile:
   # Tab Profile: H đầu người chơi, O xem người khác, P cá nhân, W tài sản, U đồ dùng, C chiến đấu, G tiến độ, T team
@@ -455,88 +455,88 @@ profile:
   # Thêm vào danh sách (vd [lifetime, weekly]) để bấm đồng hồ đổi qua lại.
   time-ranges: [lifetime]
   range-names:
-    lifetime: 'Lifetime'
-    daily: 'Daily'
-    weekly: 'Weekly'
-    monthly: 'Monthly'
+    lifetime: 'Trọn đời'
+    daily: 'Hôm nay'
+    weekly: 'Tuần này'
+    monthly: 'Tháng này'
   date-format: 'dd.MM.yyyy'
   # Rank trong Personal (PlaceholderAPI, của người được xem)
   rank-placeholder: '%luckperms_prefix%'
-  rank-none: 'Member'
-  none: 'None'
+  rank-none: 'Thành viên'
+  none: 'Không có'
   # ô 4 (đầu người chơi). %player%
   head:
-    name: '&e&lProfile of %player%'
+    name: '&eHồ sơ của %player%'
     lore:
-      - '&7Player Profile'
+      - '&7Hồ sơ người chơi'
       - ''
-      - '&fHover on items to the right to'
-      - '&fget an overview of all their'
-      - '&fstatistics this season.'
+      - '&fRê chuột vào các món bên phải'
+      - '&fđể xem tổng quan mọi'
+      - '&fchỉ số mùa này.'
   # ô 6
   others:
     material: RECOVERY_COMPASS
-    name: '&e&lView Other Profiles'
+    name: '&eXem hồ sơ người khác'
     lore:
-      - '&7Did You Know?'
+      - '&7Bạn có biết?'
       - ''
-      - '&fYou can also view the profile'
-      - '&fof any other player on the'
-      - '&fserver, not just your own!'
+      - '&fBạn có thể xem hồ sơ'
+      - '&fcủa bất kỳ ai trong'
+      - '&fserver, không chỉ của mình!'
       - ''
-      - '&e⬩ &fUse /profile <player> to'
-      - '  &fcheck out someone else''s stats.'
+      - '&e⬩ &fDùng /profile <tên> để'
+      - '  &fxem chỉ số của người khác.'
   # Mọi item: %range% = Lifetime / Weekly... Lore chạy qua PlaceholderAPI (người được xem):
   # thay %votes% / %keys_voting% bằng placeholder của plugin vote / crate nếu có (vd %votingplugin_total_alltime%).
   # ô 21. %rank% %first_join% %votes% %playtime% %keys_voting% %keys_divine%
   personal:
     material: NAME_TAG
-    name: '&e&lPersonal &f(%range%)'
+    name: '&eCá nhân &f(%range%)'
     lore:
-      - '&7Player Info'
+      - '&7Thông tin người chơi'
       - ''
-      - '&e&lGeneral:'
+      - '&eChung:'
       - ' &e⬩ &fRank: %rank%'
-      - ' &e⬩ &fFirst Join: %first_join%'
-      - ' &e⬩ &fTotal Votes: %votes%'
-      - ' &e⬩ &fPlaytime: %playtime%'
+      - ' &e⬩ &fVào lần đầu: %first_join%'
+      - ' &e⬩ &fTổng vote: %votes%'
+      - ' &e⬩ &fThời gian chơi: %playtime%'
       - ''
-      - '&e&lKeys Opened:'
+      - '&eKey đã mở:'
       - ' &e⬩ &bVoting&f: %keys_voting%'
       - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
   # ô 22. %balance% %earned% %drops%
   wealth:
     material: EMERALD
-    name: '&a&lWealth &f(%range%)'
+    name: '&aTài sản &f(%range%)'
     lore:
-      - '&7Player Statistics'
+      - '&7Thống kê người chơi'
       - ''
-      - '&a&lCurrencies:'
-      - ' &a⬩ &fBalance: &a%balance%'
-      - ' &a⬩ &fTotal Earned: &a%earned%'
+      - '&aTiền tệ:'
+      - ' &a⬩ &fSố dư: &a%balance%'
+      - ' &a⬩ &fTổng kiếm được: &a%earned%'
       - ''
-      - '&a&lTrading:'
-      - ' &a⬩ &fGenerator Drops Sold: %drops%'
+      - '&aMua bán:'
+      - ' &a⬩ &fĐồ rơi từ máy đã bán: %drops%'
       - ''
-      - '&e▸ Click to view leaderboards'
+      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 23. %bombs% %tnt% %rpg% %c4% %grenade% %nuke% %consumables% %bunker% %wall% %tower% %recall% %smoke%
   usable:
     material: TNT
-    name: '&d&lUsable Items &f(%range%)'
+    name: '&dVật phẩm dùng &f(%range%)'
     lore:
-      - '&7Player Inventory'
+      - '&7Túi đồ người chơi'
       - ''
-      - '&d&lBombs Thrown:'
-      - ' &d⬩ &fTotal: %bombs%'
+      - '&dBom đã dùng:'
+      - ' &d⬩ &fTổng: %bombs%'
       - ''
-      - ' &d⬩ &fTNT''s Thrown: %tnt%'
-      - ' &d⬩ &fRPG''s Thrown: %rpg%'
-      - ' &d⬩ &fC4''s Thrown: %c4%'
-      - ' &d⬩ &fGrenades''s Thrown: %grenade%'
-      - ' &d⬩ &fNukes Thrown: %nuke%'
+      - ' &d⬩ &fTNT: %tnt%'
+      - ' &d⬩ &fRPG: %rpg%'
+      - ' &d⬩ &fC4: %c4%'
+      - ' &d⬩ &fGrenade: %grenade%'
+      - ' &d⬩ &fNuke: %nuke%'
       - ''
-      - '&d&lConsumable Items:'
-      - ' &d⬩ &fTotal: %consumables%'
+      - '&dVật phẩm tiêu hao:'
+      - ' &d⬩ &fTổng: %consumables%'
       - ''
       - ' &d⬩ &fCorner Bunker: %bunker%'
       - ' &d⬩ &fDefense Wall: %wall%'
@@ -544,114 +544,114 @@ profile:
       - ' &d⬩ &fRecall Beacons: %recall%'
       - ' &d⬩ &fSmoke Bomb: %smoke%'
       - ''
-      - '&e▸ Click to view leaderboards'
+      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 24. %kills% %deaths% %kdr% %koth_joined% %koth_won% %outpost_time% %stronghold_joined% %stronghold_won%
   combat:
     material: IRON_SWORD
-    name: '&c&lCombat &f(%range%)'
+    name: '&cChiến đấu &f(%range%)'
     lore:
-      - '&7Player Statistics'
+      - '&7Thống kê người chơi'
       - ''
-      - '&c&lGeneral:'
-      - ' &c⬩ &fKills: &a%kills%'
-      - ' &c⬩ &fDeaths: &c%deaths%'
-      - ' &c⬩ &fK/D Ratio: &e%kdr%'
+      - '&cChung:'
+      - ' &c⬩ &fHạ gục: &a%kills%'
+      - ' &c⬩ &fBị hạ: &c%deaths%'
+      - ' &c⬩ &fTỉ lệ K/D: &e%kdr%'
       - ''
-      - '&c&lKoth:'
-      - ' &c⬩ &fParticipated: %koth_joined%'
-      - ' &c⬩ &fWon: %koth_won%'
+      - '&cKOTH:'
+      - ' &c⬩ &fĐã tham gia: %koth_joined%'
+      - ' &c⬩ &fĐã thắng: %koth_won%'
       - ''
-      - '&c&lOutpost:'
-      - ' &c⬩ &fCapture Time: %outpost_time%'
+      - '&cOutpost:'
+      - ' &c⬩ &fThời gian chiếm: %outpost_time%'
       - ''
-      - '&c&lStrongholds:'
-      - ' &c⬩ &fParticipated: %stronghold_joined%'
-      - ' &c⬩ &fWon: %stronghold_won%'
+      - '&cStronghold:'
+      - ' &c⬩ &fĐã tham gia: %stronghold_joined%'
+      - ' &c⬩ &fĐã thắng: %stronghold_won%'
       - ''
-      - '&e▸ Click to view leaderboards'
+      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 25. %level% %exp% %ks% %ks_highest%
   progression:
     material: EXPERIENCE_BOTTLE
-    name: '&b&lProgression &f(%range%)'
+    name: '&bTiến trình &f(%range%)'
     lore:
-      - '&7Player Statistics'
+      - '&7Thống kê người chơi'
       - ''
-      - '&b&lLevel:'
-      - ' &b⬩ &fLevel: %level%'
-      - ' &b⬩ &fLevel EXP: %exp%'
+      - '&bCấp độ:'
+      - ' &b⬩ &fCấp: %level%'
+      - ' &b⬩ &fEXP: %exp%'
       - ''
-      - '&c&lKillstreak:'
-      - ' &c⬩ &fCurrent: &a%ks%'
-      - ' &c⬩ &fHighest: &e%ks_highest%'
+      - '&cChuỗi hạ gục:'
+      - ' &c⬩ &fHiện tại: &a%ks%'
+      - ' &c⬩ &fCao nhất: &e%ks_highest%'
       - ''
-      - '&e▸ Click to view leaderboards'
+      - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 32. %team% %points% %place% %kills% %deaths% %event_wins% %shield%
   team:
     material: WHITE_BANNER
-    name: '&b&lTeam &f(%range%)'
+    name: '&bBang hội &f(%range%)'
     lore:
-      - '&7Team Statistics'
+      - '&7Thống kê bang hội'
       - ''
-      - '&b&lOverview:'
-      - ' &b⬩ &fTeam: [%team%]'
-      - ' &b⬩ &fPoints: %points%'
-      - ' &b⬩ &fTop Place: %place%'
+      - '&bTổng quan:'
+      - ' &b⬩ &fBang hội: [%team%]'
+      - ' &b⬩ &fĐiểm: %points%'
+      - ' &b⬩ &fHạng: %place%'
       - ''
-      - '&b&lCombat:'
-      - ' &b⬩ &fKills: &a%kills%'
-      - ' &b⬩ &fDeaths: &c%deaths%'
-      - ' &b⬩ &fEvent Wins: %event_wins%'
+      - '&bChiến đấu:'
+      - ' &b⬩ &fHạ gục: &a%kills%'
+      - ' &b⬩ &fBị hạ: &c%deaths%'
+      - ' &b⬩ &fThắng sự kiện: %event_wins%'
       - ''
-      - '&b&lRaid Shield:'
-      - ' &b⬩ &fStatus: %shield%'
+      - '&bKhiên chống raid:'
+      - ' &b⬩ &fTrạng thái: %shield%'
   team-none:
     material: WHITE_BANNER
-    name: '&b&lTeam &f(%range%)'
+    name: '&bBang hội &f(%range%)'
     lore:
-      - '&7Team Statistics'
+      - '&7Thống kê bang hội'
       - ''
-      - '&fThis player is not in a team.'
+      - '&fNgười này chưa có bang hội.'
   # ô 50. %range% ; switch: %next%
   range:
     material: CLOCK
-    name: '&b&lTime Range'
+    name: '&bKhoảng thời gian'
     lore:
-      - '&7Currently Viewing'
+      - '&7Đang xem'
       - ''
-      - ' &b⬩ &fShowing: &b%range%'
+      - ' &b⬩ &fHiển thị: &b%range%'
     switch:
       - ''
-      - '&e▸ Click to switch to %next%!'
+      - '&8[&#7CFC9AChuột trái để đổi sang %next%&8]'
   back:
     material: ARROW
-    name: '&#55FFFFBack'
+    name: '&#55FFFFQuay lại'
     lore:
-      - '&7Back to the profile'
+      - '&7Về hồ sơ'
   # %rank% %value%
   board-lore:
     - ''
-    - '&7Your Position: &f%rank%'
-    - '&7Your Value: &f%value%'
+    - '&7Hạng của bạn: &f%rank%'
+    - '&7Chỉ số của bạn: &f%value%'
     - ''
-    - '&e▸ Click to view the top 10'
+    - '&8[&#7CFC9AChuột trái để xem top 10&8]'
   top-name: '&e#%rank% &f%player%'
   # %value% %stat%
   top-lore:
     - '&7%stat%: &f%value%'
-  top-empty: '&7Nobody yet'
+  top-empty: '&7Chưa có ai'
   # Bảng xếp hạng: stat = key thống kê GenCore, format = number | money | time
   boards:
-    kills: { name: '&#FF5555Kills', material: DIAMOND_SWORD, stat: kills }
-    deaths: { name: '&#FF5555Deaths', material: SKELETON_SKULL, stat: deaths }
-    streak: { name: '&#FF5555Highest Killstreak', material: IRON_SWORD, stat: highest-killstreak }
-    koth: { name: '&#55FFFFKoth Wins', material: BEACON, stat: koth-won }
-    stronghold: { name: '&#55FFFFStronghold Wins', material: LODESTONE, stat: stronghold-won }
-    outpost: { name: '&#55FFFFOutpost Capture Time', material: END_CRYSTAL, stat: outpost-seconds, format: time }
-    earned: { name: '&#FFD24CTotal Earned', material: GOLD_INGOT, stat: money-earned, format: money }
-    drops: { name: '&#FFD24CDrops Sold', material: HOPPER, stat: drops-sold }
-    bounty: { name: '&#FFD24CBounty Collected', material: GOLDEN_SWORD, stat: bounty-collected, format: money }
-    playtime: { name: '&#55FF55Playtime', material: CLOCK, stat: playtime, format: time }
-    bombs: { name: '&dBombs Thrown', material: TNT, stat: bombs-thrown }
-    consumables: { name: '&dConsumable Items Used', material: SCAFFOLDING, stat: tactical-used }
-    level-exp: { name: '&bDaily Kill Challenges', material: CROSSBOW, stat: daily-completed }
+    kills: { name: '&#FF5555Hạ gục', material: DIAMOND_SWORD, stat: kills }
+    deaths: { name: '&#FF5555Bị hạ', material: SKELETON_SKULL, stat: deaths }
+    streak: { name: '&#FF5555Chuỗi hạ gục cao nhất', material: IRON_SWORD, stat: highest-killstreak }
+    koth: { name: '&#55FFFFThắng KOTH', material: BEACON, stat: koth-won }
+    stronghold: { name: '&#55FFFFThắng Stronghold', material: LODESTONE, stat: stronghold-won }
+    outpost: { name: '&#55FFFFThời gian chiếm Outpost', material: END_CRYSTAL, stat: outpost-seconds, format: time }
+    earned: { name: '&#FFD24CTổng kiếm được', material: GOLD_INGOT, stat: money-earned, format: money }
+    drops: { name: '&#FFD24CĐồ rơi đã bán', material: HOPPER, stat: drops-sold }
+    bounty: { name: '&#FFD24CTiền truy nã đã nhận', material: GOLDEN_SWORD, stat: bounty-collected, format: money }
+    playtime: { name: '&#55FF55Thời gian chơi', material: CLOCK, stat: playtime, format: time }
+    bombs: { name: '&dBom đã dùng', material: TNT, stat: bombs-thrown }
+    consumables: { name: '&dVật phẩm đã dùng', material: SCAFFOLDING, stat: tactical-used }
+    level-exp: { name: '&bThử thách hạ gục ngày', material: CROSSBOW, stat: daily-completed }
 

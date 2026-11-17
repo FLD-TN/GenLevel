@@ -129,7 +129,7 @@ public final class Killstreaks {
         for (String c : t.list("commands")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName(), "streak", tier));
         }
-        plugin.messages().send(p, "killstreak-claimed", "streak", tier, "name", t.str("name", tier + " Kill Streak"));
+        plugin.messages().send(p, "killstreak-claimed", "streak", tier, "name", t.str("name", "Chuỗi " + tier + " hạ gục"));
     }
 
     // ------------------------------------------------------------------ tab
@@ -169,7 +169,7 @@ public final class Killstreaks {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("tabs.killstreak.title", "Killstreak Rewards");
+                return plugin.gui().str("tabs.killstreak.title", "Quà chuỗi hạ gục");
             }
 
             @Override
@@ -192,7 +192,7 @@ public final class Killstreaks {
                     Object[] ph = {"streak", tier, "current", current};
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("killstreak.tier-top"), ph));
                     for (String r : t.list("rewards")) {
-                        lore.add(Text.fill(plugin.gui().str("killstreak.reward-line", " &e⬩ %reward% &f(100% chance)"),
+                        lore.add(Text.fill(plugin.gui().str("killstreak.reward-line", " &e⬩ %reward% &f(tỉ lệ 100%)"),
                                 "reward", r, "chance", Numbers.format(t.num("chance", 100))));
                     }
                     lore.addAll(Ui.fill(plugin.gui().list("killstreak.state-" + state), ph));
@@ -203,7 +203,7 @@ public final class Killstreaks {
                     };
                     Material m = Icons.material(plugin.gui().str("killstreak.material-" + state, fallback.name()), fallback);
                     ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("killstreak.tier-name",
-                            "&#FF5A5A&l%streak% Kill Streak"), ph), lore);
+                            "&#FF5A5AChuỗi %streak% hạ gục"), ph), lore);
                     if (state.equals("pending")) Ui.glint(item);
                     pane.slot(slots.get(i++), item, click -> {
                         if (click != ClickType.LEFT || !pending(u).contains(tier)) return;
@@ -216,7 +216,7 @@ public final class Killstreaks {
                     });
                 }
                 pane.slot(49, Icons.of(plugin.gui(), "killstreak.info", Material.BOOK), null);
-                pane.slot(50, Ui.head(u, plugin.gui().str("killstreak.stats.name", "&#55D8FF&lKillstreak Statistics"),
+                pane.slot(50, Ui.head(u, plugin.gui().str("killstreak.stats.name", "&#55D8FFThống kê chuỗi hạ gục"),
                         Ui.fill(plugin.gui().list("killstreak.stats.lore"),
                                 "kills", Numbers.grouped((long) GenMenuApi.stat(u, "kills")), "current", current,
                                 "highest", (long) GenMenuApi.stat(u, HIGHEST))), null);

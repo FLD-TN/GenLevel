@@ -207,7 +207,7 @@ public final class Bounties implements TabExecutor {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("tabs.bounty.title", "Bounties");
+                return plugin.gui().str("tabs.bounty.title", "Truy nã");
             }
 
             @Override
@@ -241,7 +241,7 @@ public final class Bounties implements TabExecutor {
                                 "player", Ui.name(contrib.get(n).getKey()),
                                 "amount", Numbers.money(contrib.get(n).getValue())).get(0));
                     }
-                    if (contrib.size() > max) lore.add(Ui.fill(List.of(plugin.gui().str("bounty.more", "&fand %count% more...")),
+                    if (contrib.size() > max) lore.add(Ui.fill(List.of(plugin.gui().str("bounty.more", "&fvà %count% người khác...")),
                             "count", contrib.size() - max).get(0));
                     pane.slot(SLOTS[i], Ui.head(e.getKey(), Ui.fill(List.of(plugin.gui().str("bounty.entry-name",
                             "&e&l%player%")), "player", Ui.name(e.getKey())).get(0), lore), null);
@@ -255,13 +255,13 @@ public final class Bounties implements TabExecutor {
                 for (Map.Entry<UUID, Double> h : GenMenuApi.topStat(COLLECTED, plugin.gui().integer("bounty.hunters.shown", 3)).entrySet()) {
                     rank++;
                     hunters.add(Ui.fill(List.of(plugin.gui().str("bounty.hunters.line",
-                                    " &e⬩ &e#%rank% &f%player%: &a%amount% &fcollected")), "rank", rank,
+                                    " &e⬩ &e#%rank% &f%player%: &a%amount%")), "rank", rank,
                             "player", Ui.name(h.getKey()), "amount", Numbers.money(h.getValue())).get(0));
                 }
-                if (rank == 0) hunters.add(plugin.gui().str("bounty.hunters.none", " &7Nobody yet"));
+                if (rank == 0) hunters.add(plugin.gui().str("bounty.hunters.none", " &7Chưa có ai"));
                 hunters.addAll(plugin.gui().list("bounty.hunters.lore-bottom"));
                 pane.slot(49, Icons.of(Icons.material(plugin.gui().str("bounty.hunters.material", "OAK_SIGN"), Material.OAK_SIGN),
-                        plugin.gui().str("bounty.hunters.name", "&e&lBounty Hunters"), hunters), click -> top10(viewer));
+                        plugin.gui().str("bounty.hunters.name", "&eThợ săn truy nã"), hunters), click -> top10(viewer));
                 pane.slot(50, Icons.of(plugin.gui(), "bounty.info", Material.BOOK,
                         "on_you", Numbers.money(on(u)), "active", all.size()), null);
                 pane.slot(51, Icons.of(plugin.gui(), "bounty.create", Material.PAPER), click -> {

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@code level} (Pika "GenPvP Levels"): seven levels per page, every level 1..max. Row 2 (20-26) = Standard Tier,
+ * {@code level} (Pika "Cấp độ GenPvP"): seven levels per page, every level 1..max. Row 2 (20-26) = Standard Tier,
  * row 3 (29-35) = Premium Tier ({@code genlevel.premium}); arrows on 13 / 15 turn the page; 49 = Levels Information,
  * 50 = Premium Pass. Progress = total EXP / total EXP needed for that level. Click a reward to claim it.
  */
@@ -45,7 +45,7 @@ public final class LevelTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return plugin.gui().str("tabs.level.title", "GenPvP Levels");
+        return plugin.gui().str("tabs.level.title", "Cấp độ GenPvP");
     }
 
     @Override
@@ -109,12 +109,12 @@ public final class LevelTab implements MenuTab {
         String c = color(level);
         Object[] ph = {"level", level, "color", c,
                 "tier", plugin.gui().str(premiumTrack ? "pass.premium-tier" : "pass.standard-tier",
-                premiumTrack ? "Premium Tier" : "Standard Tier"),
+                premiumTrack ? "Premium" : "Thường"),
                 "have", Numbers.grouped(have), "need", Numbers.grouped(totalFor(level))};
         List<String> lore = new ArrayList<>(Text.fill(plugin.gui().list("pass.reward-top"), ph));
-        if (!premiumTrack) lore.add(plugin.gui().str("pass.rewards-header", "&e&lRewards"));
+        if (!premiumTrack) lore.add(plugin.gui().str("pass.rewards-header", "&ePhần thưởng"));
         if (lines.isEmpty()) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line",
-                plugin.gui().str("pass.none", "None")));
+                plugin.gui().str("pass.none", "Không có")));
         for (String l : lines) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line", l));
         // nothing to claim on this level: reached = done
         boolean done = claimed || (r == null && reached);
@@ -129,7 +129,7 @@ public final class LevelTab implements MenuTab {
             default -> premiumTrack ? Material.FURNACE_MINECART : Material.RED_STAINED_GLASS_PANE;
         };
         ItemStack icon = Icons.of(Icons.material(plugin.gui().str(matKey, fallback.name()), fallback),
-                Text.fill(plugin.gui().str("pass.reward-name", "%color%&lLevel %level%"), ph), lore);
+                Text.fill(plugin.gui().str("pass.reward-name", "%color%Cấp %level%"), ph), lore);
         if (state.equals("ready")) Ui.glint(icon);
         pane.slot(slot, icon, click -> {
             if (click != ClickType.LEFT) return;
