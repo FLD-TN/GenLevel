@@ -18,7 +18,7 @@ tabs:
       - '&#FFD24C⬩ &fXem yêu cầu mỗi cấp'
       - '&#FFD24C⬩ &fNhận quà &7(%count% quà chờ nhận)'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   killstreak:
     title: 'Quà chuỗi hạ gục'
     material: GOLDEN_SWORD
@@ -119,7 +119,7 @@ level:
       - ''
       - '&7Số lần tái sinh: &f%rebirths%'
       - ''
-      - '&cShift + chuột trái để tái sinh'
+      - '&#FF7575▸ &cShift + chuột trái để tái sinh'
   rebirth-locked:
     material: GRAY_DYE
     name: '&#FF6EC7Tái sinh'
