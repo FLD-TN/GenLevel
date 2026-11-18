@@ -5,21 +5,68 @@ levels:
       lore:
       - '&fx1 &6Gold Generator'
       - '&fx1 &fChainmail Armor Voucher &f(Full)'
+      commands:
+      - genadmin give %player% gen gold 1
+      - minecraft:give %player% chainmail_helmet 1
+      - minecraft:give %player% chainmail_chestplate 1
+      - minecraft:give %player% chainmail_leggings 1
+      - minecraft:give %player% chainmail_boots 1
+    free:
+      lore:
+      - '&fx1 &7Coal Generator'
+      - '&fx1 &fChainmail Helmet &f(Prot II)'
+      - '&fx1 &fChainmail Boots &f(Prot II)'
+      - '&fx1 &7Stone Sword &f(Sharpness III)'
+      commands:
+      - genadmin give %player% gen coal 1
+      - minecraft:give %player% chainmail_helmet[enchantments={protection:2}] 1
+      - minecraft:give %player% chainmail_boots[enchantments={protection:2}] 1
+      - minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1
   8:
     premium:
       lore:
       - '&fx1 &bDiamond Generator'
       - '&fx1 &fChainmail Armor Voucher &f(Full)'
+      commands:
+      - genadmin give %player% gen diamond 1
+      - minecraft:give %player% chainmail_helmet 1
+      - minecraft:give %player% chainmail_chestplate 1
+      - minecraft:give %player% chainmail_leggings 1
+      - minecraft:give %player% chainmail_boots 1
+    free:
+      lore:
+      - '&fx1 &fIron Block Generator'
+      commands:
+      - genadmin give %player% gen iron_block 1
   14:
     free:
       lore:
       - '&f1x &d&lCoast Armor Trim Voucher &7(Seasonal)'
       - '&fx1 &cRedstone Block Generator'
+      commands:
+      - genadmin give %player% gen redstone_block 1
+    premium:
+      lore:
+      - '&fx1 &fQuartz Block Generator'
+      - '&fx1 &7Stone Turret'
+      commands:
+      - genadmin give %player% gen quartz_block 1
+      - genadmin give %player% turret stone 1
   18:
     premium:
       lore:
       - '&fx1 &6Golden Armor Voucher &f(Full)'
       - '&fx1 &fInstant &d&lEnchantment Rune'
+      commands:
+      - minecraft:give %player% golden_helmet 1
+      - minecraft:give %player% golden_chestplate 1
+      - minecraft:give %player% golden_leggings 1
+      - minecraft:give %player% golden_boots 1
+    free:
+      lore:
+      - '&fx16 &eYellow Concrete Blocks'
+      commands:
+      - genadmin give %player% block yellow_concrete 16
   28:
     free:
       lore:
@@ -30,3 +77,388 @@ levels:
       - '&fx1 &cNetherite Helmet &f(Prot IV)'
       - '&fx1 &cNetherite Chestplate &f(Prot IV)'
       - '&f1x &d&lDune Armor Trim Voucher &7(Seasonal)'
+      commands:
+      - minecraft:give %player% netherite_sword[enchantments={sharpness:5}] 1
+      - minecraft:give %player% netherite_axe[enchantments={sharpness:5}] 1
+      - genadmin give %player% pickaxe netherite
+      - minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1
+      - minecraft:give %player% netherite_chestplate[enchantments={protection:4}] 1
+    premium:
+      lore:
+      - '&fx1 &dTeam Points Bomb'
+      - '&fx1 &aMoney &fBomb'
+      - '&fx16 &#F2EDC4End Stone Blocks'
+      - '&fx1 &9&lKOTH Starter'
+      - '&fx1 &b&lStronghold KoTH Starter'
+      - '&fx1 &eSeasonal Key'
+      - '&fx1 &cNetherite Leggings &f(Prot IV)'
+      - '&fx1 &cNetherite Boots &f(Prot IV)'
+      commands:
+      - genadmin give %player% block end_stone 16
+      - minecraft:give %player% netherite_leggings[enchantments={protection:4}] 1
+      - minecraft:give %player% netherite_boots[enchantments={protection:4}] 1
+  1:
+    free:
+      lore:
+      - '&fx8 &7Cobblestone Blocks'
+      - '&fx1 &6Leather Helmet &f(Prot III)'
+      - '&fx1 &6Wooden Sword &f(Sharpness II)'
+      commands:
+      - genadmin give %player% block cobblestone 8
+      - minecraft:give %player% leather_helmet[enchantments={protection:3}] 1
+      - minecraft:give %player% wooden_sword[enchantments={sharpness:2}] 1
+    premium:
+      lore:
+      - '&fx16 &8Cobbled Deepslate Blocks'
+      - '&fx1 &7Coal Generator'
+      commands:
+      - genadmin give %player% block deepslate 16
+      - genadmin give %player% gen coal 1
+  2:
+    free:
+      lore:
+      - '&fx1 &6Leather Chestplate &f(Prot III)'
+      - '&fx1 &7Stone Sword &f(Sharpness II)'
+      commands:
+      - minecraft:give %player% leather_chestplate[enchantments={protection:3}] 1
+      - minecraft:give %player% stone_sword[enchantments={sharpness:2}] 1
+    premium:
+      lore:
+      - '&fx32 &7Stone Bricks Blocks'
+      - '&fx2 &eTNT Bomb'
+      commands:
+      - genadmin give %player% block stone_bricks 32
+      - genadmin give %player% bomb tnt 2
+  3:
+    free:
+      lore:
+      - '&fx1 &6Leather Leggings &f(Prot IV)'
+      - '&fx1 &6Leather Boots &f(Prot IV)'
+      - '&fx1 &7Stone Sword &f(Sharpness III)'
+      - '&fx16 &7Stone Blocks'
+      - '&fx1 &fIron Helmet &f(Prot III)'
+      - '&fx1 &fIron Chestplate &f(Prot III)'
+      - '&fx1 &fIron Leggings &f(Prot III)'
+      - '&fx1 &fIron Boots &f(Prot III)'
+      commands:
+      - minecraft:give %player% leather_leggings[enchantments={protection:4}] 1
+      - minecraft:give %player% leather_boots[enchantments={protection:4}] 1
+      - minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1
+      - genadmin give %player% block stone 16
+      - minecraft:give %player% iron_helmet[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_chestplate[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_leggings[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_boots[enchantments={protection:3}] 1
+    premium:
+      lore:
+      - '&fx1 &fIron Sword &f(Sharpness III)'
+      - '&fx1 &fIron Axe &f(Sharpness III)'
+      - '&fx16 &cRed Concrete Blocks'
+      commands:
+      - minecraft:give %player% iron_sword[enchantments={sharpness:3}] 1
+      - minecraft:give %player% iron_axe[enchantments={sharpness:3}] 1
+      - genadmin give %player% block red_concrete 16
+  5:
+    free:
+      lore:
+      - '&fx8 &7Stone Bricks Blocks'
+      - '&fx1 &fChainmail Chestplate &f(Prot III)'
+      - '&fx1 &fChainmail Leggings &f(Prot III)'
+      - '&fx1 &fIron Sword &f(Sharpness III)'
+      commands:
+      - genadmin give %player% block stone_bricks 8
+      - minecraft:give %player% chainmail_chestplate[enchantments={protection:3}] 1
+      - minecraft:give %player% chainmail_leggings[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_sword[enchantments={sharpness:3}] 1
+    premium:
+      lore:
+      - '&fx1 &cRedstone Generator'
+      - '&fx1 &6Mining &fTotem'
+      commands:
+      - genadmin give %player% gen redstone 1
+      - genadmin give %player% totem mining 1
+  6:
+    free:
+      lore:
+      - '&fx32 &8Cobbled Deepslate Blocks'
+      - '&fx1 &fIron Sword &f(Sharpness IV)'
+      commands:
+      - genadmin give %player% block deepslate 32
+      - minecraft:give %player% iron_sword[enchantments={sharpness:4}] 1
+    premium:
+      lore:
+      - '&fx1 &fIron Axe &f(Sharpness IV)'
+      commands:
+      - minecraft:give %player% iron_axe[enchantments={sharpness:4}] 1
+  7:
+    free:
+      lore:
+      - '&fx2 &6TNT Bomb'
+      - '&fx1 &9Lapis Generator'
+      commands:
+      - genadmin give %player% bomb tnt 2
+      - genadmin give %player% gen lapis 1
+    premium:
+      lore:
+      - '&fx4 &eTNT Bomb'
+      - '&fx1 &9RPG Bomb'
+      commands:
+      - genadmin give %player% bomb tnt 4
+      - genadmin give %player% bomb rpg 1
+  9:
+    free:
+      lore:
+      - '&fx16 &8Cobbled Deepslate Blocks'
+      - '&fx1 &fIron Chestplate &f(Prot III)'
+      - '&fx1 &fIron Leggings &f(Prot III)'
+      - '&fx1 &fIron Sword &f(Sharpness IV)'
+      commands:
+      - genadmin give %player% block deepslate 16
+      - minecraft:give %player% iron_chestplate[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_leggings[enchantments={protection:3}] 1
+      - minecraft:give %player% iron_sword[enchantments={sharpness:4}] 1
+    premium:
+      lore:
+      - '&fx32 &eYellow Concrete Blocks'
+      - '&fx1 &cStrength &fTotem'
+      commands:
+      - genadmin give %player% block yellow_concrete 32
+      - genadmin give %player% totem strength 1
+  10:
+    free:
+      lore:
+      - '&fx1 &7Stone Pickaxe'
+      - '&fx1 &#FFB3C1Random Pet Box'
+      commands:
+      - genadmin give %player% pickaxe stone
+    premium:
+      lore:
+      - '&fx1 &aEmerald Generator'
+      - '&fx1 &#D2A060Wooden Turret'
+      commands:
+      - genadmin give %player% gen emerald 1
+      - genadmin give %player% turret wooden 1
+  11:
+    free:
+      lore:
+      - '&fx1 &6Gold Block Generator'
+      commands:
+      - genadmin give %player% gen gold_block 1
+    premium:
+      lore:
+      - '&fx1 &fQuartz Generator'
+      - '&fx16 &bLight Blue Concrete Blocks'
+      commands:
+      - genadmin give %player% gen quartz 1
+      - genadmin give %player% block light_blue_concrete 16
+  12:
+    free:
+      lore:
+      - '&fx1 &fIron Leggings &f(Prot IV)'
+      - '&fx1 &fIron Boots &f(Prot IV)'
+      commands:
+      - minecraft:give %player% iron_leggings[enchantments={protection:4}] 1
+      - minecraft:give %player% iron_boots[enchantments={protection:4}] 1
+    premium:
+      lore:
+      - '&fx1 &fIron Helmet &f(Prot IV)'
+      - '&fx1 &fIron Chestplate &f(Prot IV)'
+      - '&fx1 &fIron Sword &f(Sharpness IV)'
+      - '&fx1 &dRegeneration &fTotem'
+      commands:
+      - minecraft:give %player% iron_helmet[enchantments={protection:4}] 1
+      - minecraft:give %player% iron_chestplate[enchantments={protection:4}] 1
+      - minecraft:give %player% iron_sword[enchantments={sharpness:4}] 1
+      - genadmin give %player% totem regen 1
+  13:
+    free:
+      lore:
+      - '&fx8 &cRed Concrete Blocks'
+      commands:
+      - genadmin give %player% block red_concrete 8
+    premium:
+      lore:
+      - '&fx1 &aEmerald Block Generator'
+      - '&fx2 &cC4 Bomb'
+      commands:
+      - genadmin give %player% gen emerald_block 1
+      - genadmin give %player% bomb c4 2
+  15:
+    free:
+      lore:
+      - '&fx1 &#9AB8E0Weakness &fTotem'
+      - '&fx1 &bDiamond Helmet &f(Prot IV)'
+      commands:
+      - genadmin give %player% totem weakness 1
+      - minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1
+    premium:
+      lore:
+      - '&fx1 &bDiamond Sword &f(Sharpness V)'
+      - '&fx1 &bDiamond Axe &f(Sharpness V)'
+      - '&fx1 &bDiamond Chestplate &f(Prot IV)'
+      - '&fx1 &aMoney &fTotem'
+      - '&fx1 &#FFB3C1Random Pet Box'
+      - '&fx1 &eSeasonal Key'
+      commands:
+      - minecraft:give %player% diamond_sword[enchantments={sharpness:5}] 1
+      - minecraft:give %player% diamond_axe[enchantments={sharpness:5}] 1
+      - minecraft:give %player% diamond_chestplate[enchantments={protection:4}] 1
+      - genadmin give %player% totem money 1
+  16:
+    free:
+      lore:
+      - '&fx1 &fIron Sword'
+      commands:
+      - minecraft:give %player% iron_sword 1
+    premium:
+      lore:
+      - '&fx32 &bLight Blue Concrete Blocks'
+      commands:
+      - genadmin give %player% block light_blue_concrete 32
+  17:
+    free:
+      lore:
+      - '&fx1 &9Lapis Block Generator'
+      commands:
+      - genadmin give %player% gen lapis_block 1
+    premium:
+      lore:
+      - '&fx1 &9Heart of the Sea Generator'
+      - '&fx2 &6Grenade Bomb'
+      commands:
+      - genadmin give %player% gen heart_of_the_sea 1
+      - genadmin give %player% bomb grenade 2
+  19:
+    free:
+      lore:
+      - '&fx1 &bDiamond Generator'
+      commands:
+      - genadmin give %player% gen diamond 1
+    premium:
+      lore:
+      - '&fx1 &fNether Star Generator'
+      - '&fx1 &fIron Turret'
+      commands:
+      - genadmin give %player% gen nether_star 1
+      - genadmin give %player% turret iron 1
+  20:
+    free:
+      lore:
+      - '&fx1 &fIron Pickaxe'
+      - '&fx1 &#FFB3C1Random Pet Box'
+      commands:
+      - genadmin give %player% pickaxe iron
+    premium:
+      lore:
+      - '&fx1 &dTeam Points Bomb'
+      - '&fx16 &dPurple Concrete Blocks'
+      - '&fx1 &9&lKOTH Starter'
+      - '&fx1 &eSeasonal Key'
+      commands:
+      - genadmin give %player% block purple_concrete 16
+  21:
+    free:
+      lore:
+      - '&fx1 &bDiamond Block Generator'
+      commands:
+      - genadmin give %player% gen diamond_block 1
+    premium:
+      lore:
+      - '&fx1 &9Beacon Generator'
+      - '&fx32 &dPurple Concrete Blocks'
+      commands:
+      - genadmin give %player% gen beacon 1
+      - genadmin give %player% block purple_concrete 32
+  22:
+    free:
+      lore:
+      - '&fx1 &cNetherite Helmet &f(Prot IV)'
+      - '&fx1 &cNetherite Boots &f(Prot IV)'
+      commands:
+      - minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1
+      - minecraft:give %player% netherite_boots[enchantments={protection:4}] 1
+    premium:
+      lore:
+      - '&fx1 &cNetherite Sword &f(Sharpness V)'
+      - '&fx1 &cNetherite Axe &f(Sharpness V)'
+      - '&fx1 &cNetherite Chestplate &f(Prot IV)'
+      - '&fx1 &cNetherite Leggings &f(Prot IV)'
+      - '&fx2 &#FFB3C1Random Pet Box'
+      commands:
+      - minecraft:give %player% netherite_sword[enchantments={sharpness:5}] 1
+      - minecraft:give %player% netherite_axe[enchantments={sharpness:5}] 1
+      - minecraft:give %player% netherite_chestplate[enchantments={protection:4}] 1
+      - minecraft:give %player% netherite_leggings[enchantments={protection:4}] 1
+  23:
+    free:
+      lore:
+      - '&fx8 &bLight Blue Concrete Blocks'
+      commands:
+      - genadmin give %player% block light_blue_concrete 8
+    premium:
+      lore:
+      - '&fx1 &aMoney &fBomb'
+      - '&fx1 &eGolden Turret'
+      - '&fx1 &cNuke Bomb'
+      commands:
+      - genadmin give %player% turret golden 1
+      - genadmin give %player% bomb nuke 1
+  24:
+    free:
+      lore:
+      - '&fx16 &bLight Blue Concrete Blocks'
+      - '&fx1 &cStrength &fTotem'
+      commands:
+      - genadmin give %player% block light_blue_concrete 16
+      - genadmin give %player% totem strength 1
+    premium:
+      lore:
+      - '&fx1 &bDiamond Pickaxe &f(Efficiency IV)'
+      - '&fx1 &9Block Strength &fBomb'
+      - '&fx3 &#FFB3C1Random Pet Box'
+      commands:
+      - genadmin give %player% pickaxe diamond
+  25:
+    free:
+      lore:
+      - '&fx1 &aEmerald Block Generator'
+      - '&fx2 &6TNT Bomb'
+      commands:
+      - genadmin give %player% gen emerald_block 1
+      - genadmin give %player% bomb tnt 2
+    premium:
+      lore:
+      - '&fx1 &bDiamond Pickaxe &f(Efficiency IV)'
+      - '&fx1 &9Block Strength &fBomb'
+      - '&fx3 &#FFB3C1Random Pet Box'
+      - '&fx2 &eSeasonal Key'
+      commands:
+      - genadmin give %player% pickaxe diamond
+  26:
+    free:
+      lore:
+      - '&fx1 &bDiamond Helmet &f(Prot IV)'
+      commands:
+      - minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1
+    premium:
+      lore:
+      - '&fx1 &bDiamond Sword &f(Sharpness IV)'
+      - '&fx1 &cNetherite Pickaxe &f(Efficiency V)'
+      commands:
+      - minecraft:give %player% diamond_sword[enchantments={sharpness:4}] 1
+      - genadmin give %player% pickaxe netherite
+  27:
+    free:
+      lore:
+      - '&fx1 &fQuartz Block Generator'
+      - '&fx1 &#FFB3C1Random Pet Box'
+      commands:
+      - genadmin give %player% gen quartz_block 1
+    premium:
+      lore:
+      - '&fx1 &bDiamond Turret'
+      - '&fx32 &8Blackstone Blocks'
+      - '&fx2 &fInstant &d&lEnchantment Rune'
+      commands:
+      - genadmin give %player% turret diamond 1
+      - genadmin give %player% block blackstone 32
