@@ -14,9 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@code level} (Pika "Level GenPvP"): seven levels per page, every level 1..max. Row 2 (20-26) = Standard Tier,
- * row 3 (29-35) = Premium Tier ({@code genlevel.premium}); arrows on 13 / 15 turn the page; 49 = Levels Information,
- * 50 = Premium Pass. Progress = total EXP / total EXP needed for that level. Click a reward to claim it.
+ * {@code level} (Pika "GenPvP Levels", title "Levels"): seven levels per page. Row 2 (20-26) = Standard Tier,
+ * row 3 (29-35) = Premium Tier ({@code genlevel.premium}). Slots ({@code pass.slots}): 5 = Levels Information,
+ * 49 / 51 = page arrows, 50 = the player's head (Level statistics). Per tier the first reward not claimed yet is the
+ * chest minecart (click to claim, an error while the level is not reached), claimed ones are lime panes, later ones
+ * red panes. Premium without the pass: "click to buy" opens the pass page of Shop Xu.
  */
 public final class LevelTab implements MenuTab {
 
@@ -45,7 +47,7 @@ public final class LevelTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return plugin.gui().str("tabs.level.title", "Level GenPvP");
+        return plugin.gui().str("tabs.level.title", "Levels");
     }
 
     @Override
@@ -78,17 +80,47 @@ public final class LevelTab implements MenuTab {
         long have = totalFor(d.level) + d.exp;
         var lay = layout();
         int perPage = Math.max(1, lay.count('F'));
+        int nextFree = plugin.nextUnclaimed(viewer, false);
+        int nextPremium = plugin.nextUnclaimed(viewer, true);
         for (int i = 0; i < perPage; i++) {
             int level = page * perPage + i + 1;
             if (level > max) break;
             boolean reached = d.level >= level;
-            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('F', i)), viewer, level, false, reached, d.freeClaimed.contains(level), true, have);
-            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('P', i)), viewer, level, true, reached, d.premiumClaimed.contains(level), premium, have);
+            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('F', i)), viewer, level, false, reached,
+                    d.freeClaimed.contains(level), true, have, nextFree);
+            reward(pane, com.dex.gencore.gui.Layout.virtual(lay.slot('P', i)), viewer, level, true, reached,
+                    d.premiumClaimed.contains(level), premium, have, nextPremium);
         }
-        if (page > 0) pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('<')), Icons.of(plugin.gui(), "pass.prev", Material.ARROW), click -> pane.page(page - 1));
-        if (page + 1 < pages) pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('>')), Icons.of(plugin.gui(), "pass.next", Material.ARROW), click -> pane.page(page + 1));
-        pane.slot(49, Icons.of(plugin.gui(), "pass.info", Material.BOOK, "gap", plugin.math().noExpGap()), null);
-        pane.slot(50, Icons.of(plugin.gui(), "pass.premium-pass", Material.PAPER), click -> viewPass(viewer));
+        var gui = plugin.gui();
+        if (page > 0) pane.slot(gui.integer("pass.slots.prev", 49), Icons.of(gui, "pass.prev", Material.ARROW),
+                click -> pane.page(page - 1));
+        if (page + 1 < pages) pane.slot(gui.integer("pass.slots.next", 51), Icons.of(gui, "pass.next", Material.ARROW),
+                click -> pane.page(page + 1));
+        pane.slot(gui.integer("pass.slots.info", 5), Icons.of(gui, "pass.info", Material.BOOK,
+                "gap", plugin.math().noExpGap()), null);
+        pane.slot(gui.integer("pass.slots.stats", 50), stats(viewer, d), null);
+    }
+
+    /** Player head: Level statistics (Pika "Level Statistics"). */
+    private ItemStack stats(Player viewer, Store.Data d) {
+        boolean maxed = d.level >= plugin.math().maxLevel();
+        ItemStack head = Icons.of(plugin.gui(), "pass.stats", Material.PLAYER_HEAD, "player", viewer.getName(),
+                "level", d.level, "exp", Numbers.grouped(d.exp),
+                "need", maxed ? "-" : Numbers.grouped(plugin.math().expToNext(d.level)));
+        if (head.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta sm) {
+            sm.setOwningPlayer(viewer);
+            head.setItemMeta(sm);
+        }
+        return head;
+    }
+
+    /** Premium pass page of Shop Xu ({@code pass.buy-tab}); {@code pass.click-commands} first when set. */
+    private void buyPass(Player p, Pane pane) {
+        if (!plugin.gui().list("pass.click-commands").isEmpty()) {
+            viewPass(p);
+            return;
+        }
+        pane.openTab(plugin.gui().str("pass.buy-tab", "xushop:passes"));
     }
 
     /** "Click to view / purchase the premium pass": pass.click-commands (console, %player%), else a message. */
@@ -103,7 +135,7 @@ public final class LevelTab implements MenuTab {
     }
 
     private void reward(Pane pane, int slot, Player viewer, int level, boolean premiumTrack, boolean reached,
-                        boolean claimed, boolean hasPass, long have) {
+                        boolean claimed, boolean hasPass, long have, int next) {
         GenLevelPlugin.Reward r = (premiumTrack ? plugin.premiumRewards() : plugin.freeRewards()).get(level);
         List<String> lines = r == null ? List.of() : r.lore();
         String c = color(level);
@@ -116,25 +148,24 @@ public final class LevelTab implements MenuTab {
         if (lines.isEmpty()) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line",
                 plugin.gui().str("pass.none", "Không có")));
         for (String l : lines) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line", l));
-        // nothing to claim on this level: reached = done
-        boolean done = claimed || (r == null && reached);
-        String state = premiumTrack && !hasPass ? "no-premium" : done ? "claimed" : reached ? "ready" : "locked";
+        // the first reward not claimed yet is the one to take; levels without a reward count as taken
+        boolean done = claimed || r == null;
+        String look = done ? "claimed" : level == next ? "ready" : "locked";
+        String state = !done && premiumTrack && !hasPass ? "no-premium" : look;
         lore.addAll(Text.fill(plugin.gui().list("pass.state-" + state), ph));
-        String matKey = (premiumTrack ? "pass.material-premium-" : "pass.material-standard-")
-                + (state.equals("no-premium") ? (reached ? "ready" : "locked") : state);
-        Material fallback = switch (state) {
+        String matKey = (premiumTrack ? "pass.material-premium-" : "pass.material-standard-") + look;
+        Material fallback = switch (look) {
             case "claimed" -> premiumTrack ? Material.MINECART : Material.LIME_STAINED_GLASS_PANE;
             case "ready" -> Material.CHEST_MINECART;
-            case "no-premium" -> reached ? Material.CHEST_MINECART : Material.FURNACE_MINECART;
             default -> premiumTrack ? Material.FURNACE_MINECART : Material.RED_STAINED_GLASS_PANE;
         };
         ItemStack icon = Icons.of(Icons.material(plugin.gui().str(matKey, fallback.name()), fallback),
                 Text.fill(plugin.gui().str("pass.reward-name", "%color%Level %level%"), ph), lore);
-        if (state.equals("ready")) Ui.glint(icon);
+        if (look.equals("ready") && reached && (hasPass || !premiumTrack)) Ui.glint(icon);
         pane.slot(slot, icon, click -> {
-            if (click != ClickType.LEFT) return;
+            if (click != ClickType.LEFT || done) return;
             if (premiumTrack && !hasPass) {
-                viewPass(viewer);
+                buyPass(viewer, pane);
                 return;
             }
             GenLevelPlugin.ClaimResult res = plugin.claim(viewer, level, premiumTrack);

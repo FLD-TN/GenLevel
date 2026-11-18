@@ -159,6 +159,12 @@ pass:
     - '&abe instantly unlocked &ffor you!'
     - ''
     - '&e▸ Click to purchase the pass.'
+  layout:
+  - '.......'
+  - ..<.>..
+  - FFFFFFF
+  - PPPPPPP
+  - '.......'
 killstreak:
   tier-name: '&#FF5A5A&l%streak% Kill Streak'
   tier-top:

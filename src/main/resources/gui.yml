@@ -3,7 +3,7 @@ bar-max: '&a■■■■■■■■■■'
 
 tabs:
   level:
-    title: 'Level GenPvP'
+    title: 'Levels'
     material: EXPERIENCE_BOTTLE
     name: '&#55FF55Level'
     # %level% %exp% %count%
@@ -127,10 +127,10 @@ level:
       - '&#FF6B6B✘ Cần đạt Level %max% để tái sinh'
 
 pass:
-  # Tab Levels: F quà thường, P quà premium (cùng số ô), < > trang
+  # Tab Levels: F quà thường, P quà premium (cùng số ô)
   layout:
     - '.......'
-    - '..<.>..'
+    - '.......'
     - 'FFFFFFF'
     - 'PPPPPPP'
     - '.......'
@@ -192,7 +192,7 @@ pass:
     - '&cCần có &ePremium Pass'
     - '&cđể nhận quà này!'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem Premium Pass&8]'
+    - '&8[&#7CFC9AChuột trái để mua Premium Pass&8]'
   # icon: standard = kính đỏ (khoá) / chest minecart (nhận được) / kính xanh lá (đã nhận);
   # premium = furnace minecart (khoá) / chest minecart (nhận được) / minecart (đã nhận)
   material-standard-locked: RED_STAINED_GLASS_PANE
@@ -201,6 +201,25 @@ pass:
   material-premium-locked: FURNACE_MINECART
   material-premium-ready: CHEST_MINECART
   material-premium-claimed: MINECART
+  # ô của menu (0-53): info = Thông tin Level, prev / next = trang trước / sau, stats = đầu người chơi
+  slots:
+    info: 5
+    prev: 49
+    stats: 50
+    next: 51
+  # đầu người chơi (ô stats). %player% %level% %exp% %need%
+  stats:
+    material: PLAYER_HEAD
+    name: '&eThống kê Level'
+    lore:
+      - ''
+      - '&fXem thống kê Level'
+      - '&fcủa bạn ở đây.'
+      - ''
+      - '&fTiến độ EXP: &e%exp%&f/%need%'
+      - '&fLevel của bạn: &7<&f%level%&7>'
+  # chưa có Premium Pass, bấm quà premium: mở tab này của menu (Shop Xu > Pass)
+  buy-tab: 'xushop:passes'
   prev:
     material: ARROW
     name: '&aTrang trước'
@@ -209,7 +228,7 @@ pass:
     material: ARROW
     name: '&aTrang sau'
     lore: []
-  # ô 49. %gap%
+  # ô slots.info. %gap%
   info:
     material: BOOK
     name: '&aThông tin Level'
@@ -223,20 +242,7 @@ pass:
       - ''
       - '&fMỗi Level có &aquà &friêng'
       - '&fchỉ nhận được &c1 lần&f.'
-  # ô 50
-  premium-pass:
-    material: PAPER
-    name: '&6Premium Pass'
-    lore:
-      - ''
-      - '&fMở &6quà độc quyền &fkhi'
-      - '&fmua &6Premium Pass&f.'
-      - ''
-      - '&fMọi quà của các Level trước'
-      - '&fcũng &amở ngay &fcho bạn!'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mua pass&8]'
-  # bấm Premium Pass / phần thưởng premium khi chưa có pass: lệnh console (%player%); trống = gửi tin pass-info
+  # bấm phần thưởng premium khi chưa có pass: lệnh console (%player%) thay cho buy-tab; trống = mở buy-tab
   click-commands: []
 
 killstreak:

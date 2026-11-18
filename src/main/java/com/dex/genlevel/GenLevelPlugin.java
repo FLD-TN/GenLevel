@@ -282,7 +282,18 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         return p.hasPermission("genlevel.premium");
     }
 
-    public enum ClaimResult { OK, LOCKED, CLAIMED, NO_PREMIUM, NONE }
+    public enum ClaimResult { OK, LOCKED, CLAIMED, NO_PREMIUM, NONE, PREVIOUS }
+
+    /** The lowest level of a tier whose reward is not claimed yet ({@code Integer.MAX_VALUE} when all are). */
+    public int nextUnclaimed(Player p, boolean premiumTrack) {
+        Store.Data d = store.get(p.getUniqueId());
+        java.util.Set<Integer> claimed = premiumTrack ? d.premiumClaimed : d.freeClaimed;
+        int next = Integer.MAX_VALUE;
+        for (int lv : (premiumTrack ? premium : free).keySet()) {
+            if (!claimed.contains(lv) && lv < next) next = lv;
+        }
+        return next;
+    }
 
     public ClaimResult claim(Player p, int level, boolean premiumTrack) {
         Reward r = (premiumTrack ? premium : free).get(level);
@@ -290,7 +301,10 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         Store.Data d = store.get(p.getUniqueId());
         if (d.level < level) return ClaimResult.LOCKED;
         if (premiumTrack && !premium(p)) return ClaimResult.NO_PREMIUM;
-        if (!(premiumTrack ? d.premiumClaimed : d.freeClaimed).add(level)) return ClaimResult.CLAIMED;
+        if ((premiumTrack ? d.premiumClaimed : d.freeClaimed).contains(level)) return ClaimResult.CLAIMED;
+        // rewards go in order: the lower levels of the tier first
+        if (nextUnclaimed(p, premiumTrack) < level) return ClaimResult.PREVIOUS;
+        (premiumTrack ? d.premiumClaimed : d.freeClaimed).add(level);
         store.save(p.getUniqueId());
         for (String c : r.commands()) run(c, p, level);
         messages.send(p, "pass-claimed", "reward", r.name(), "level", level);

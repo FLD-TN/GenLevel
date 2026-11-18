@@ -2,3 +2,5 @@
 level-show: '&f%player% &7- level &e%level% &7(%exp% EXP, %rebirths% rebirth)'
 daily-progress: '&#7CFC9ADaily Kill Challenge: &f%kills%&7/&f%target%'
 bounty-top-line: '&e#%rank% &f%player% &7- &a%amount% &7(%kills% kill)'
+pass-error-locked: '&#FF6B6B✘ Cần level &f%level%'
+pass-error-no-premium: '&#FF6B6B✘ Cần BattlePass premium'
