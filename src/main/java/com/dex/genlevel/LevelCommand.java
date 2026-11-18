@@ -117,11 +117,34 @@ public final class LevelCommand implements TabExecutor {
                         + dk.killsToday(t.getUniqueId()) + "/" + dk.target(t.getUniqueId(), c) + " kill &7- chuỗi &f"
                         + dk.streak(t.getUniqueId()) + " ngày" + (dk.doneToday(t.getUniqueId()) ? " &a(xong hôm nay)" : ""));
             }
+            case "premium" -> {
+                if (a.length < 2) {
+                    say(s, "&#FF6B6B✘ /genlevel premium <người> [on|off]");
+                    return true;
+                }
+                org.bukkit.OfflinePlayer t = Bukkit.getPlayerExact(a[1]);
+                if (t == null) t = Bukkit.getOfflinePlayerIfCached(a[1]);
+                if (t == null) {
+                    say(s, "&#FF6B6B✘ Không tìm thấy người chơi: &f" + a[1]);
+                    return true;
+                }
+                if (a.length > 2) {
+                    String v = a[2].toLowerCase(Locale.ROOT);
+                    if (!v.equals("on") && !v.equals("off")) {
+                        say(s, "&#FF6B6B✘ /genlevel premium <người> [on|off]");
+                        return true;
+                    }
+                    plugin.premium(t.getUniqueId(), v.equals("on"));
+                }
+                say(s, "&#7CFC9APremium Pass mùa này của &f" + t.getName() + "&#7CFC9A: &f"
+                        + (plugin.store().get(t.getUniqueId()).premium ? "có" : "không"));
+            }
             case "wipe" -> {
                 if (a.length < 2 || !a[1].equalsIgnoreCase("confirm")) {
-                    say(s, "&#FFD166(!) Xoá level / EXP / rebirth / BattlePass của mọi người (mùa mới): /genlevel wipe confirm");
+                    say(s, "&#FFD166(!) Xoá level / EXP / rebirth / quà pass / Premium của mọi người (mùa mới, tự chạy khi "
+                            + "/genadmin season end): /genlevel wipe confirm");
                 } else {
-                    plugin.store().wipe();
+                    plugin.wipeSeason();
                     say(s, "&#7CFC9A✔ Đã xoá dữ liệu level");
                 }
             }
@@ -135,6 +158,7 @@ public final class LevelCommand implements TabExecutor {
                 say(s, "&e/genlevel killstreak <người> <số|reset> &7- chuỗi hạ gục hiện tại (chỉ là số, không có quà)");
                 say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill (kills đủ số = xong"
                         + " thử thách hôm nay, người chơi vào menu nhận; streak chỉ ghi số ngày, không có quà)");
+                say(s, "&e/genlevel premium <người> [on|off] &7- Premium Pass mùa này");
                 say(s, "&e/genlevel wipe confirm &7| &ereload");
             }
         }
@@ -155,9 +179,10 @@ public final class LevelCommand implements TabExecutor {
         if (command.getName().equalsIgnoreCase("level")) {
             if (a.length == 1) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
         } else if (s.hasPermission("genlevel.admin")) {
-            if (a.length == 1) out.addAll(List.of("exp", "setlevel", "reset", "killstreak", "daily", "wipe", "reload"));
+            if (a.length == 1) out.addAll(List.of("exp", "setlevel", "reset", "killstreak", "daily", "premium", "wipe", "reload"));
             else if (a.length == 2) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
             else if (a.length == 3 && a[0].equalsIgnoreCase("daily")) out.addAll(List.of("kills", "streak", "reset"));
+            else if (a.length == 3 && a[0].equalsIgnoreCase("premium")) out.addAll(List.of("on", "off"));
             else if (a.length == 3 && a[0].toLowerCase(Locale.ROOT).startsWith("k")) out.add("reset");
         }
         String last = a.length == 0 ? "" : a[a.length - 1].toLowerCase(Locale.ROOT);

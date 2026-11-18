@@ -102,6 +102,8 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
                 pc.setTabCompleter(cmd);
             }
         }
+        GenMenuApi.onSeasonEnd(seasonEnd);
+        for (Player p : Bukkit.getOnlinePlayers()) passPermission(p);
         String group = cfg.str("menu.group", "progression");
         GenMenuApi.registerTab(group, new LevelTab(this));
         GenMenuApi.registerTab(group, daily.tab());
@@ -127,6 +129,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         try {
+            GenMenuApi.removeSeasonEndHook(seasonEnd);
             for (String id : List.of("level", "killstreak", "daily-kill", "bounty", "profile")) {
                 GenMenuApi.unregisterTab(id);
             }
@@ -278,9 +281,52 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         return RebirthResult.OK;
     }
 
+    /** Premium Pass: bought this season (genlevel.db), or the genlevel.premium permission. */
     public boolean premium(Player p) {
-        return p.hasPermission("genlevel.premium");
+        return store.get(p.getUniqueId()).premium || p.hasPermission("genlevel.premium");
     }
+
+    private final Map<UUID, org.bukkit.permissions.PermissionAttachment> passPerms = new HashMap<>();
+
+    /** Premium of this season on / off; online players get genlevel.premium while they have it (Shop Xu "owned"). */
+    public void premium(UUID player, boolean on) {
+        store.get(player).premium = on;
+        store.save(player);
+        Player p = Bukkit.getPlayer(player);
+        if (p != null) passPermission(p);
+    }
+
+    private void passPermission(Player p) {
+        org.bukkit.permissions.PermissionAttachment a = passPerms.remove(p.getUniqueId());
+        if (a != null) {
+            try {
+                p.removeAttachment(a);
+            } catch (IllegalArgumentException ignored) {
+                // already gone
+            }
+        }
+        if (store.get(p.getUniqueId()).premium) {
+            passPerms.put(p.getUniqueId(), p.addAttachment(this, "genlevel.premium", true));
+        }
+    }
+
+    @EventHandler
+    public void onPassJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+        passPermission(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onPassQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        passPerms.remove(event.getPlayer().getUniqueId());
+    }
+
+    /** New season: levels, EXP, rebirths, claimed rewards and Premium of everybody wiped. */
+    public void wipeSeason() {
+        store.wipe();
+        for (Player p : Bukkit.getOnlinePlayers()) passPermission(p);
+    }
+
+    private final Runnable seasonEnd = this::wipeSeason;
 
     public enum ClaimResult { OK, LOCKED, CLAIMED, NO_PREMIUM, NONE, PREVIOUS }
 
