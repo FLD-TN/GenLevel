@@ -1,3 +1,7 @@
+# LƯU TRỮ (19/11/2026): quà mốc chuỗi hạ gục, đã gỡ khỏi plugin (quà theo kill dễ bị farm bằng acc phụ).
+# Giữ lại để sau này dùng cho tính năng khác. Plugin KHÔNG đọc file này.
+# Lệnh trong 'commands' chạy bằng console, %player% = người nhận.
+
 # GenLevel - killstreak.yml: Killstreak Rewards (Progression > Killstreak), mốc + lore theo Pika.
 # Giết liên tục không chết đạt mốc thì nhận thưởng ngay (Pika: gửi vào gifts). Chết thì streak về 0.
 # Mỗi mốc: rewards (dòng hiện trong lore, sau "⬩ " và trước "(100% chance)"), commands (%player% %streak%), broadcast.

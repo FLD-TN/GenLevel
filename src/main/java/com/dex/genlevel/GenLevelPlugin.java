@@ -59,7 +59,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     private volatile Cfg gui;
     private volatile Messages messages;
     private volatile LevelMath math;
-    private volatile Cfg killstreakCfg;
     private volatile Cfg dailyCfg;
     private Killstreaks killstreaks;
     private DailyKills daily;
@@ -103,7 +102,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         }
         String group = cfg.str("menu.group", "progression");
         GenMenuApi.registerTab(group, new LevelTab(this));
-        GenMenuApi.registerTab(group, killstreaks.tab());
         GenMenuApi.registerTab(group, daily.tab());
         GenMenuApi.registerTab(group, bounties.tab());
         ProfileTab profile = new ProfileTab(this);
@@ -148,7 +146,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         cfg = Cfg.load(this, "config.yml");
         gui = Cfg.load(this, "gui.yml");
         messages = new Messages(Cfg.load(this, "messages.yml"));
-        killstreakCfg = Cfg.load(this, "killstreak.yml");
         dailyCfg = Cfg.load(this, "daily.yml");
         math = new LevelMath(cfg.num("levels.base-exp", 100), cfg.num("levels.exponent", 1.4),
                 Math.max(2, cfg.integer("levels.max-level", 50)), cfg.num("exp.kill", 25),
@@ -347,9 +344,6 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         return messages;
     }
 
-    public Cfg killstreakCfg() {
-        return killstreakCfg;
-    }
 
     public Cfg dailyCfg() {
         return dailyCfg;

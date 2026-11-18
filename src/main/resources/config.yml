@@ -1,7 +1,7 @@
 # GenLevel - config.yml. /genlevel reload để nạp lại.
 
 menu:
-  # Nhóm menu tổng (GenCore menu.yml) chứa tab Levels, Killstreak, Daily Kill, Bounty, Profile
+  # Nhóm menu tổng (GenCore menu.yml) chứa tab Levels, Daily Kill, Bounty, Profile
   group: progression
 
 levels:

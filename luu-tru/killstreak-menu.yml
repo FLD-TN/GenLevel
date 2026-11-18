@@ -1,0 +1,72 @@
+# LƯU TRỮ (19/11/2026): chữ và bố cục menu chuỗi hạ gục cũ (gui.yml của GenLevel: tabs.killstreak và killstreak).
+tabs:
+  killstreak:
+    title: 'Quà chuỗi hạ gục'
+    material: GOLDEN_SWORD
+    name: '&#FF5A5AQuà chuỗi hạ gục'
+    # %current% %next% %highest%
+    lore:
+      - ''
+      - '&fHạ gục liên tiếp không chết để'
+      - '&fleo mốc chuỗi và mở quà.'
+      - ''
+      - ' &fChuỗi hiện tại: &e%current%'
+      - ' &fChuỗi cao nhất: &e%highest%'
+      - ''
+      - '&#FF5A5AGồm có:'
+      - '&#FF5A5A⬩ &fXem mọi mốc chuỗi'
+      - '&#FF5A5A⬩ &fQuà tự gửi ngay'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+killstreak:
+  # %streak% %current%
+  tier-name: '&#FF5A5AChuỗi %streak% hạ gục'
+  tier-top:
+    - ''
+    - '&ePhần thưởng'
+  # mỗi dòng thưởng: %reward% (dòng trong killstreak.yml) %chance%
+  reward-line: ' &e⬩ &f%reward% &f(tỉ lệ %chance%%)'
+  state-locked:
+    - ''
+    - '&#FF5A5ACần chuỗi &e%streak% &#FF5A5Ahạ gục để mở quà này!'
+  state-next:
+    - ''
+    - '&#FF5A5ACần chuỗi &e%streak% &#FF5A5Ahạ gục để mở quà này!'
+  state-reached:
+    - ''
+    - '&a▸ Đã nhận quà'
+  state-pending:
+    - ''
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
+  # icon: chưa tới = kính đỏ, mốc kế tiếp = chest minecart, đã đạt trong streak này = kính xanh lá
+  material-locked: RED_STAINED_GLASS_PANE
+  material-next: CHEST_MINECART
+  material-reached: LIME_STAINED_GLASS_PANE
+  material-pending: CHEST_MINECART
+  # đường đi các mốc (như Pika)
+  slots: [2, 11, 20, 29, 38, 39, 40, 31, 22, 13, 4, 5, 6, 15, 24, 33, 42, 43, 44, 35, 26, 17, 8]
+  # ô 49
+  info:
+    material: BOOK
+    name: '&dThông tin'
+    lore:
+      - ''
+      - '&fNhận &aquà lớn &fkhi giữ được'
+      - '&f&echuỗi hạ gục &fcao. Quà được'
+      - '&fgửi tới bạn ngay lập tức.'
+      - ''
+      - '&fBị người khác &chạ gục &fsẽ đưa'
+      - '&fchuỗi của bạn về &c0&f.'
+  # ô 50 (đầu người chơi). %kills% %current% %highest%
+  stats:
+    name: '&#55D8FFThống kê chuỗi hạ gục'
+    lore:
+      - ''
+      - '&fXem toàn bộ thống kê'
+      - '&echuỗi hạ gục &fcủa bạn.'
+      - ''
+      - '&#55D8FFThống kê của bạn'
+      - ' &#55D8FF⬩ &fTổng hạ gục: &a%kills%'
+      - ' &#55D8FF⬩ &fChuỗi hiện tại: &e%current%'
+      - ' &#55D8FF⬩ &fChuỗi cao nhất: &e%highest%'
+
