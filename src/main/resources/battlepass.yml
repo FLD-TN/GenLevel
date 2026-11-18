@@ -437,11 +437,11 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &#6FE3E3Heart of the Sea Generator'
-        - '&fx1 &#9FD8FFAirstrike &fBomb'
+        - '&fx2 &#55FFFFDrill &fBomb'
         - '&fx2 &cDefense &fWall'
       commands:
         - 'genadmin give %player% gen heart_of_the_sea 1'
-        - 'genadmin give %player% bomb airstrike 1'
+        - 'genadmin give %player% bomb drill 2'
         - 'genadmin give %player% tactical defence-wall 2'
   22:
     free:
@@ -584,9 +584,9 @@ levels:
         - '&fx1 &cNetherite Helmet &f(Prot IV)'
         - '&fx1 &#8DE08ATurtle Generator'
         - '&fx3 &#FFB3C1Random Pet Box'
-        - '&fx1 &#9FD8FFAirstrike &fBomb'
+        - '&fx2 &#55FF55Generator Upgrade &fToken'
       commands:
         - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'
         - 'genadmin give %player% gen turtle 1'
         - 'genpets box %player% random 3'
-        - 'genadmin give %player% bomb airstrike 1'
+        - 'genadmin give %player% tactical generator-upgrade-token 2'
