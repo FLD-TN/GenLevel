@@ -133,8 +133,8 @@ public final class LevelCommand implements TabExecutor {
                 say(s, "&#FFD166GenLevel");
                 say(s, "&e/genlevel exp <người> <số> &7| &esetlevel <người> <level> &7| &ereset <người>");
                 say(s, "&e/genlevel killstreak <người> <số|reset> &7- chuỗi hạ gục hiện tại (chỉ là số, không có quà)");
-                say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill (chỉ ghi số, không phát quà;"
-                        + " kill kế tiếp đủ số mới xong thử thách)");
+                say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill (kills đủ số = xong"
+                        + " thử thách hôm nay, người chơi vào menu nhận; streak chỉ ghi số ngày, không có quà)");
                 say(s, "&e/genlevel wipe confirm &7| &ereload");
             }
         }

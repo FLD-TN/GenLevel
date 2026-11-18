@@ -29,7 +29,8 @@ level-show: '&f%player% &7- Level &e%level% &7(%exp% EXP, %rebirths% lần tái 
 # %kills% %target%
 daily-progress: '&#7CFC9AThử thách hạ gục ngày: &f%kills%&7/&f%target%'
 # %challenge% %streak%
-daily-complete: '&#7CFC9A✔ Hoàn thành Daily Kill Challenge %challenge% &7(chuỗi %streak% ngày)'
+daily-complete: '&#7CFC9A✔ Hoàn thành thử thách hạ gục %challenge% &7(chuỗi %streak% ngày) &#7CFC9A- vào menu để nhận quà'
+daily-not-ready: '&#FF6B6B✘ Chưa có quà để nhận ở thử thách này'
 # %reward%
 daily-reward: '&#7CFC9A+ %reward%'
 daily-bonus: '&#FFD166(!) Hoàn thành cả 7 thử thách, nhận thưởng chuỗi!'

@@ -19,8 +19,9 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Daily Kill Challenge ({@code daily.yml}): one kill target per day, growing with the level. Completing days in a
- * row moves through challenges 1-7 (then starts again); missing a day goes back to challenge 1. Rewards roll their
- * chance when the target is reached. Stored in GenCore's lifetime profile ({@code daily.*}).
+ * row moves through challenges 1-7 (then starts again); missing a day goes back to challenge 1. A new day starts at
+ * 00:00 of {@code daily.yml timezone}. Reaching the target only makes the reward claimable: the player claims it in
+ * the tab (rewards roll their chance then). Stored in GenCore's lifetime profile ({@code daily.*}).
  */
 public final class DailyKills {
 
@@ -28,6 +29,8 @@ public final class DailyKills {
     private static final String KILLS = "daily.kills";
     private static final String STREAK = "daily.streak";
     private static final String DONE = "daily.done";
+    /** Completed challenges not claimed yet ("3,4"). */
+    private static final String PENDING = "daily.pending";
     public static final String HIGHEST = "highest-daily-streak";
 
     private final GenLevelPlugin plugin;
@@ -62,10 +65,11 @@ public final class DailyKills {
 
     // ------------------------------------------------------------------ admin (/genlevel daily)
 
-    /** Kills of today's challenge (the challenge completes on the next kill if it reaches the target). */
+    /** Kills of today's challenge; reaching its target completes it (claimable in the tab, nothing given). */
     public void setKills(UUID p, int kills) {
         GenMenuApi.profile(p, DATE, today());
         GenMenuApi.profile(p, KILLS, Math.max(0, kills));
+        if (!doneToday(p) && kills >= target(p, challenge(p))) complete(p);
     }
 
     /** Days completed in a row; today's challenge becomes number streak + 1 (not completed today). */
@@ -75,7 +79,67 @@ public final class DailyKills {
     }
 
     public void reset(UUID p) {
-        for (String k : new String[]{DATE, KILLS, STREAK, DONE}) GenMenuApi.profile(p, k, null);
+        for (String k : new String[]{DATE, KILLS, STREAK, DONE, PENDING}) GenMenuApi.profile(p, k, null);
+    }
+
+    /** Completed challenges waiting to be claimed (a number twice = claimable twice). */
+    public List<Integer> pending(UUID p) {
+        List<Integer> out = new ArrayList<>();
+        String s = GenMenuApi.profile(p, PENDING);
+        if (s == null || s.isBlank()) return out;
+        for (String x : s.split(",")) {
+            try {
+                out.add(Integer.parseInt(x.trim()));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        return out;
+    }
+
+    private void pending(UUID p, List<Integer> list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i : list) {
+            if (sb.length() > 0) sb.append(',');
+            sb.append(i);
+        }
+        GenMenuApi.profile(p, PENDING, sb.length() == 0 ? null : sb.toString());
+    }
+
+    /** Today's challenge is done: streak +1, the reward becomes claimable in the tab. */
+    private void complete(UUID u) {
+        int challenge = challenge(u);
+        int streak = streak(u) + 1;
+        GenMenuApi.profile(u, STREAK, streak);
+        GenMenuApi.profile(u, DONE, today());
+        GenMenuApi.maxStat(u, HIGHEST, streak);
+        GenMenuApi.addStat(u, "daily-completed", 1);
+        List<Integer> p = pending(u);
+        p.add(challenge);
+        pending(u, p);
+        Player online = Bukkit.getPlayer(u);
+        if (online != null) plugin.messages().send(online, "daily-complete", "challenge", challenge, "streak", streak);
+    }
+
+    /** Claims a completed challenge: rolls and gives its rewards (and the 7-day bonus for challenge 7). */
+    private boolean claim(Player player, int challenge) {
+        UUID u = player.getUniqueId();
+        List<Integer> p = pending(u);
+        if (!p.remove((Integer) challenge)) return false;
+        pending(u, p);
+        for (Cfg r : roll(challenge)) {
+            for (String c : r.list("commands")) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", player.getName()));
+            }
+            plugin.messages().send(player, "daily-reward", "reward", r.str("name", "?"));
+        }
+        if (challenge == 7) {
+            for (String c : cfg().list("streak-bonus.commands")) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", player.getName()));
+            }
+            plugin.messages().send(player, "daily-bonus");
+        }
+        return true;
     }
 
     /** Days completed in a row (0 after a missed day). */
@@ -120,24 +184,7 @@ public final class DailyKills {
             if (cfg().bool("actionbar", true)) plugin.messages().actionbar(killer, "daily-progress", "kills", kills, "target", target);
             return;
         }
-        int streak = streak(u) + 1;
-        GenMenuApi.profile(u, STREAK, streak);
-        GenMenuApi.profile(u, DONE, day);
-        GenMenuApi.maxStat(u, HIGHEST, streak);
-        GenMenuApi.addStat(u, "daily-completed", 1);
-        plugin.messages().send(killer, "daily-complete", "challenge", challenge, "streak", streak);
-        for (Cfg r : roll(challenge)) {
-            for (String c : r.list("commands")) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", killer.getName()));
-            }
-            plugin.messages().send(killer, "daily-reward", "reward", r.str("name", "?"));
-        }
-        if (challenge == 7) {
-            for (String c : cfg().list("streak-bonus.commands")) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", killer.getName()));
-            }
-            plugin.messages().send(killer, "daily-bonus");
-        }
+        complete(u);
     }
 
     /**
@@ -196,9 +243,11 @@ public final class DailyKills {
                 UUID u = viewer.getUniqueId();
                 int today = challenge(u);
                 boolean done = doneToday(u);
+                List<Integer> pending = pending(u);
                 for (int day = 1; day <= 7; day++) {
                     int target = target(u, day);
-                    String state = day < today || (day == today && done) ? "done" : day == today ? "today" : "locked";
+                    String state = pending.contains(day) ? "ready"
+                            : day < today || (day == today && done) ? "done" : day == today ? "today" : "locked";
                     Object[] ph = {"day", day, "kills", day == today ? killsToday(u) : target, "target", target};
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("daily.lore-" + state), ph));
                     if (!state.equals("locked")) {
@@ -212,12 +261,24 @@ public final class DailyKills {
                     Material fallback = switch (state) {
                         case "done" -> Material.LIME_STAINED_GLASS_PANE;
                         case "today" -> Material.MINECART;
+                        case "ready" -> Material.CHEST_MINECART;
                         default -> Material.RED_STAINED_GLASS_PANE;
                     };
                     Material m = Icons.material(plugin.gui().str("daily.material-" + state, fallback.name()), fallback);
                     ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("daily.name-" + state,
                             "&eThử thách hạ gục: %day%"), ph), lore);
-                    pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('D', day - 1)), item, null);
+                    if (state.equals("ready")) Ui.glint(item);
+                    final int d = day;
+                    pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('D', day - 1)), item, click -> {
+                        if (click != org.bukkit.event.inventory.ClickType.LEFT) return;
+                        if (claim(viewer, d)) {
+                            com.dex.gencore.GenCorePlugin.instance().sounds().success(viewer);
+                        } else {
+                            plugin.messages().send(viewer, "daily-not-ready");
+                            com.dex.gencore.GenCorePlugin.instance().sounds().error(viewer);
+                        }
+                        pane.redraw();
+                    });
                 }
                 pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('I')), Icons.of(plugin.gui(), "daily.info", Material.BOOK), null);
                 pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('S')), Icons.of(plugin.gui(), "daily.stats", Material.ENCHANTED_BOOK, "streak", streak(u),
