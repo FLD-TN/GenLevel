@@ -52,7 +52,7 @@ tiers:
     commands:
       - 'genadmin give %player% gen iron 1'
       - 'genadmin give %player% block deepslate 32'
-      - 'minecraft:give %player% leather_boots[enchantments={protection:1}] 1'
+      - 'gi give ARMOR leather_boots_p1 %player% 1 source:killstreak'
   40:
     rewards:
       - 'x1 &6&lMining Totem'
@@ -62,8 +62,8 @@ tiers:
     commands:
       - 'genadmin give %player% totem mining 1'
       - 'genadmin give %player% bomb tnt 4'
-      - 'minecraft:give %player% leather_leggings[enchantments={protection:1}] 1'
-      - 'minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1'
+      - 'gi give ARMOR leather_leggings_p1 %player% 1 source:killstreak'
+      - 'gi give SWORD stone_sword_s3 %player% 1 source:killstreak'
   50:
     rewards:
       - 'x1 &e&lGold Generator'
@@ -74,7 +74,7 @@ tiers:
       - 'genadmin give %player% gen gold 1'
       - 'genadmin give %player% pickaxe iron'
       - 'genadmin give %player% block red_concrete 16'
-      - 'minecraft:give %player% leather_chestplate[enchantments={protection:1}] 1'
+      - 'gi give ARMOR leather_chestplate_p1 %player% 1 source:killstreak'
   75:
     rewards:
       - 'x1 &c&lRedstone Generator'
@@ -82,8 +82,8 @@ tiers:
       - 'x1 &7Stone Sword &f(Sharpness III)'
     commands:
       - 'genadmin give %player% gen redstone 1'
-      - 'minecraft:give %player% chainmail_chestplate 1'
-      - 'minecraft:give %player% stone_sword[enchantments={sharpness:3}] 1'
+      - 'gi give ARMOR chainmail_chestplate %player% 1 source:killstreak'
+      - 'gi give SWORD stone_sword_s3 %player% 1 source:killstreak'
   100:
     rewards:
       - 'x1 &cStrength Totem'
@@ -93,8 +93,8 @@ tiers:
     commands:
       - 'genadmin give %player% totem strength 1'
       - 'genadmin give %player% block yellow_concrete 8'
-      - 'minecraft:give %player% chainmail_helmet[enchantments={protection:2}] 1'
-      - 'minecraft:give %player% chainmail_chestplate[enchantments={protection:2}] 1'
+      - 'gi give ARMOR chainmail_helmet_p2 %player% 1 source:killstreak'
+      - 'gi give ARMOR chainmail_chestplate_p2 %player% 1 source:killstreak'
   150:
     rewards:
       - 'x1 &9&lLapis Generator'
@@ -107,9 +107,9 @@ tiers:
     commands:
       - 'genadmin give %player% gen lapis 1'
       - 'genadmin give %player% bomb rpg 1'
-      - 'minecraft:give %player% stone_sword 1'
-      - 'minecraft:give %player% chainmail_leggings[enchantments={protection:2}] 1'
-      - 'minecraft:give %player% chainmail_boots[enchantments={protection:2}] 1'
+      - 'gi give SWORD stone_sword %player% 1 source:killstreak'
+      - 'gi give ARMOR chainmail_leggings_p2 %player% 1 source:killstreak'
+      - 'gi give ARMOR chainmail_boots_p2 %player% 1 source:killstreak'
       - 'genadmin give %player% tactical corner-bunker 1'
       - 'genadmin give %player% tactical smoke-bomb 1'
   200:
@@ -137,9 +137,9 @@ tiers:
     commands:
       - 'genadmin give %player% gen quartz 1'
       - 'genadmin give %player% totem regen 1'
-      - 'minecraft:give %player% iron_helmet[enchantments={protection:3}] 1'
-      - 'minecraft:give %player% iron_boots[enchantments={protection:3}] 1'
-      - 'minecraft:give %player% crossbow[enchantments={quick_charge:2}] 1'
+      - 'gi give ARMOR iron_helmet_p3 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_boots_p3 %player% 1 source:killstreak'
+      - 'gi give BOW crossbow_qc2 %player% 1 source:killstreak'
   500:
     rewards:
       - 'x1 &a&lMoney Totem'
@@ -156,10 +156,10 @@ tiers:
       - 'genadmin give %player% totem money 1'
       - 'genadmin give %player% pickaxe diamond'
       - 'genadmin give %player% bomb c4 32'
-      - 'minecraft:give %player% bow[enchantments={power:4}] 1'
-      - 'minecraft:give %player% crossbow[enchantments={quick_charge:2}] 1'
-      - 'minecraft:give %player% iron_helmet[enchantments={protection:3}] 1'
-      - 'minecraft:give %player% iron_boots[enchantments={protection:3}] 1'
+      - 'gi give BOW bow_pw4 %player% 1 source:killstreak'
+      - 'gi give BOW crossbow_qc2 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_helmet_p3 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_boots_p3 %player% 1 source:killstreak'
       - 'genadmin give %player% tactical corner-bunker 1'
       - 'genadmin give %player% tactical defence-wall 1'
   625:
@@ -180,9 +180,9 @@ tiers:
     commands:
       - 'genadmin give %player% gen quartz_block 1'
       - 'genadmin give %player% turret stone 1'
-      - 'minecraft:give %player% iron_chestplate[enchantments={protection:3}] 1'
-      - 'minecraft:give %player% iron_leggings[enchantments={protection:3}] 1'
-      - 'minecraft:give %player% iron_sword[enchantments={sharpness:4}] 1'
+      - 'gi give ARMOR iron_chestplate_p3 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_leggings_p3 %player% 1 source:killstreak'
+      - 'gi give SWORD iron_sword_s4 %player% 1 source:killstreak'
   1000:
     rewards:
       - '&b&lHeart of the Sea Generator'
@@ -197,12 +197,12 @@ tiers:
       - '1-3x &b&lRecall Beacon'
     commands:
       - 'genadmin give %player% gen heart_of_the_sea 1'
-      - 'minecraft:give %player% iron_helmet[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% iron_chestplate[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% iron_leggings[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% iron_boots[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% iron_sword[enchantments={sharpness:5}] 1'
-      - 'minecraft:give %player% iron_axe[enchantments={sharpness:5}] 1'
+      - 'gi give ARMOR iron_helmet_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_chestplate_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_leggings_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR iron_boots_p4 %player% 1 source:killstreak'
+      - 'gi give SWORD iron_sword_s5 %player% 1 source:killstreak'
+      - 'gi give AXE iron_axe_s5 %player% 1 source:killstreak'
       - 'genadmin give %player% pickaxe iron'
       - 'genadmin give %player% tactical recall-beacon 2'
   1250:
@@ -220,8 +220,8 @@ tiers:
       - 'genadmin give %player% gen heart_of_the_sea 1'
       - 'genadmin give %player% turret iron 1'
       - 'genadmin give %player% block purple_concrete 8'
-      - 'minecraft:give %player% bow[enchantments={power:5}] 1'
-      - 'minecraft:give %player% crossbow[enchantments={quick_charge:3}] 1'
+      - 'gi give BOW bow_pw5 %player% 1 source:killstreak'
+      - 'gi give BOW crossbow_qc3 %player% 1 source:killstreak'
       - 'genadmin give %player% tactical smoke-bomb 1'
       - 'genadmin give %player% tactical defence-wall 1'
       - 'genadmin give %player% tactical escape-tower 1'
@@ -237,8 +237,8 @@ tiers:
       - '1x &#8C7CFFEscape Tower'
     commands:
       - 'genadmin give %player% gen nether_star 1'
-      - 'minecraft:give %player% netherite_sword[enchantments={sharpness:5}] 1'
-      - 'minecraft:give %player% netherite_axe[enchantments={sharpness:5}] 1'
+      - 'gi give SWORD netherite_sword_s5 %player% 1 source:killstreak'
+      - 'gi give AXE netherite_axe_s5 %player% 1 source:killstreak'
       - 'genadmin give %player% pickaxe netherite'
       - 'genadmin give %player% tactical smoke-bomb 2'
       - 'genadmin give %player% tactical defence-wall 1'
@@ -270,10 +270,10 @@ tiers:
       - '2x &#8C7CFFEscape Tower'
       - '2x &aCorner Bunker'
     commands:
-      - 'minecraft:give %player% diamond_helmet[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% diamond_chestplate[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% diamond_leggings[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% diamond_boots[enchantments={protection:4}] 1'
+      - 'gi give ARMOR diamond_helmet_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR diamond_chestplate_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR diamond_leggings_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR diamond_boots_p4 %player% 1 source:killstreak'
       - 'genadmin give %player% bomb nuke 1'
       - 'genadmin give %player% tactical defence-wall 3'
       - 'genadmin give %player% tactical escape-tower 2'
@@ -292,8 +292,8 @@ tiers:
     commands:
       - 'genadmin give %player% gen dragon_egg 1'
       - 'genadmin give %player% turret diamond 1'
-      - 'minecraft:give %player% diamond_sword[enchantments={sharpness:5}] 1'
-      - 'minecraft:give %player% diamond_axe[enchantments={sharpness:5}] 1'
+      - 'gi give SWORD diamond_sword_s5 %player% 1 source:killstreak'
+      - 'gi give AXE diamond_axe_s5 %player% 1 source:killstreak'
       - 'genadmin give %player% pickaxe diamond'
       - 'genadmin give %player% tactical defence-wall 3'
       - 'genadmin give %player% tactical escape-tower 2'
@@ -315,10 +315,10 @@ tiers:
       - '1x &d&lRaiser Armor Trim Voucher &f(theo mùa)'
     commands:
       - 'genadmin give %player% block tuff 32'
-      - 'minecraft:give %player% netherite_helmet[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% netherite_chestplate[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% netherite_leggings[enchantments={protection:4}] 1'
-      - 'minecraft:give %player% netherite_boots[enchantments={protection:4}] 1'
+      - 'gi give ARMOR netherite_helmet_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR netherite_chestplate_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR netherite_leggings_p4 %player% 1 source:killstreak'
+      - 'gi give ARMOR netherite_boots_p4 %player% 1 source:killstreak'
       - 'genadmin give %player% tactical smoke-bomb 3'
       - 'genadmin give %player% tactical defence-wall 3'
       - 'genadmin give %player% tactical escape-tower 2'
