@@ -43,6 +43,15 @@ public final class DailyKills {
         return plugin.dailyCfg();
     }
 
+    /** "challenges" (each reward rolls its own chance) or the hand-edited old "days" (pick: one / all). */
+    private String root() {
+        return plugin.dailyRoot();
+    }
+
+    private boolean oldDays() {
+        return root().equals("days");
+    }
+
     private long today() {
         ZoneId z;
         try {
@@ -134,7 +143,7 @@ public final class DailyKills {
             plugin.messages().send(player, "daily-reward", "reward", r.str("name", "?"));
         }
         if (challenge == 7) {
-            for (String c : cfg().list("streak-bonus.commands")) {
+            for (String c : cfg().list(oldDays() ? "streak-bonus.commands" : "week-bonus.commands")) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", player.getName()));
             }
             plugin.messages().send(player, "daily-bonus");
@@ -193,12 +202,12 @@ public final class DailyKills {
      */
     private List<Cfg> roll(int challenge) {
         List<Cfg> all = new ArrayList<>();
-        for (String id : cfg().keys("days." + challenge + ".rewards")) {
-            Cfg r = cfg().section("days." + challenge + ".rewards." + id);
+        for (String id : cfg().keys(root() + "." + challenge + ".rewards")) {
+            Cfg r = cfg().section(root() + "." + challenge + ".rewards." + id);
             if (r != null) all.add(r);
         }
         List<Cfg> out = new ArrayList<>();
-        if (cfg().str("pick", "one").equalsIgnoreCase("one")) {
+        if (oldDays() && cfg().str("pick", "one").equalsIgnoreCase("one")) {
             double total = 0;
             for (Cfg r : all) total += Math.max(0, r.num("chance", 0));
             double x = ThreadLocalRandom.current().nextDouble(Math.max(total, 1e-9));
@@ -251,11 +260,17 @@ public final class DailyKills {
                     Object[] ph = {"day", day, "kills", day == today ? killsToday(u) : target, "target", target};
                     List<String> lore = new ArrayList<>(Ui.fill(plugin.gui().list("daily.lore-" + state), ph));
                     if (!state.equals("locked")) {
-                        for (String id : cfg().keys("days." + day + ".rewards")) {
-                            Cfg r = cfg().section("days." + day + ".rewards." + id);
+                        for (String id : cfg().keys(root() + "." + day + ".rewards")) {
+                            Cfg r = cfg().section(root() + "." + day + ".rewards." + id);
                             lore.add(Text.fill(plugin.gui().str("daily.reward-line", " &7⬩ &6(%chance%%) %name%"),
                                     "chance", com.dex.gencore.util.Numbers.format(r.num("chance", 100)),
                                     "name", r.str("name", id)));
+                        }
+                        if (day == 7 && !oldDays()) {
+                            for (String n : cfg().list("week-bonus.names")) {
+                                lore.add(Text.fill(plugin.gui().str("daily.bonus-line", " &7⬩ &6(thưởng 7 ngày) %name%"),
+                                        "name", n));
+                            }
                         }
                     }
                     Material fallback = switch (state) {

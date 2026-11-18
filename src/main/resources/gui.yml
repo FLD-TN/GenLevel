@@ -267,6 +267,8 @@ daily:
     - '&fPhần thưởng:'
   # %chance% %name%
   reward-line: ' &7⬩ &6(%chance%%) &f%name%'
+  # thưởng thêm khi xong cả 7 ngày (daily.yml week-bonus.names), hiện ở thử thách 7
+  bonus-line: ' &7⬩ &6(thưởng 7 ngày) &f%name%'
   # icon: hôm nay = minecart, xong = kính xanh lá, khoá = kính đỏ
   material-today: MINECART
   material-done: LIME_STAINED_GLASS_PANE

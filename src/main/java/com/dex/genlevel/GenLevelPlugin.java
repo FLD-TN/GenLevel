@@ -60,6 +60,8 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
     private volatile Messages messages;
     private volatile LevelMath math;
     private volatile Cfg dailyCfg;
+    /** "challenges" (rewards of 19/11/2026) or "days" when the server's old days section was edited by hand. */
+    private volatile String dailyRoot = "challenges";
     private Killstreaks killstreaks;
     private DailyKills daily;
     private Bounties bounties;
@@ -147,6 +149,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         gui = Cfg.load(this, "gui.yml");
         messages = new Messages(Cfg.load(this, "messages.yml"));
         dailyCfg = Cfg.load(this, "daily.yml");
+        dailyRoot = pickDailyRoot();
         math = new LevelMath(cfg.num("levels.base-exp", 100), cfg.num("levels.exponent", 1.4),
                 Math.max(2, cfg.integer("levels.max-level", 50)), cfg.num("exp.kill", 25),
                 Math.max(1, cfg.integer("exp.no-exp-level-gap", 7)), cfg.num("exp.step-per-level", 0.1),
@@ -344,6 +347,45 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         return messages;
     }
 
+
+    /**
+     * The daily rewards in use: the new "challenges", unless the server's daily.yml still has an old "days" section
+     * changed by hand (an untouched one equals old-text/daily-days.yml and is ignored).
+     */
+    private String pickDailyRoot() {
+        File f = new File(getDataFolder(), "daily.yml");
+        if (!f.isFile()) return "challenges";
+        org.bukkit.configuration.file.YamlConfiguration file =
+                org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
+        org.bukkit.configuration.ConfigurationSection days = file.getConfigurationSection("days");
+        if (days == null || file.isConfigurationSection("challenges")) return "challenges";
+        org.bukkit.configuration.file.YamlConfiguration old = new org.bukkit.configuration.file.YamlConfiguration();
+        try (var in = getResource("old-text/daily-days.yml")) {
+            if (in != null) old.load(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception ex) {
+            return "challenges";
+        }
+        org.bukkit.configuration.ConfigurationSection was = old.getConfigurationSection("days");
+        if (was == null) return "challenges";
+        boolean same = leaves(days).equals(leaves(was));
+        if (!same) getLogger().info("daily.yml: your edited 'days' rewards are kept (delete 'days' to use the new ones)");
+        return same ? "challenges" : "days";
+    }
+
+    private static java.util.Map<String, String> leaves(org.bukkit.configuration.ConfigurationSection s) {
+        java.util.Map<String, String> out = new java.util.TreeMap<>();
+        for (java.util.Map.Entry<String, Object> e : s.getValues(true).entrySet()) {
+            if (e.getValue() instanceof org.bukkit.configuration.ConfigurationSection) continue;
+            // the English name of an older jar counts as untouched too
+            if (e.getKey().equals("3.rewards.mining.name")) continue;
+            out.put(e.getKey(), String.valueOf(e.getValue()));
+        }
+        return out;
+    }
+
+    public String dailyRoot() {
+        return dailyRoot;
+    }
 
     public Cfg dailyCfg() {
         return dailyCfg;

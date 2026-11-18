@@ -1,0 +1,141 @@
+# daily.yml "days" của jar trước 19/11/2026: server còn đúng như này = chưa sửa tay, dùng "challenges" mới.
+days:
+  1:
+    rewards:
+      cobble:
+        name: x8 &7Cobblestone Blocks
+        chance: 40
+        commands:
+        - genadmin give %player% block cobblestone 8
+      stone:
+        name: x4 &7Stone Blocks
+        chance: 30
+        commands:
+        - genadmin give %player% block stone 4
+      tnt:
+        name: x2 &6TNT Bomb
+        chance: 15
+        commands:
+        - genadmin give %player% bomb tnt 2
+      coal:
+        name: x1 &7&lCoal Generator
+        chance: 10
+        commands:
+        - genadmin give %player% gen coal 1
+      lightblue:
+        name: x16 &bLight Blue Concrete
+        chance: 5
+        commands:
+        - genadmin give %player% block light_blue_concrete 16
+      wall:
+        name: 1x &7Defense Wall
+        chance: 2
+        commands:
+        - genadmin give %player% tactical defence-wall 1
+  2:
+    rewards:
+      money:
+        name: $750.000
+        chance: 100
+        commands:
+        - eco give %player% 750000
+      gapple:
+        name: x2 Golden Apple
+        chance: 50
+        commands:
+        - give %player% golden_apple 2
+  3:
+    rewards:
+      red:
+        name: x8 &cRed Concrete Blocks
+        chance: 30
+        commands:
+        - genadmin give %player% block red_concrete 8
+      gold:
+        name: '&6Gold Generator'
+        chance: 25
+        commands:
+        - genadmin give %player% gen gold 1
+      rpg:
+        name: 1x &9RPG Bomb
+        chance: 20
+        commands:
+        - genadmin give %player% bomb rpg 1
+      yellow:
+        name: x16 &eYellow Concrete Blocks
+        chance: 15
+        commands:
+        - genadmin give %player% block yellow_concrete 16
+      wall:
+        name: 2x &7Defense Wall
+        chance: 6
+        commands:
+        - genadmin give %player% tactical defence-wall 2
+      tower:
+        name: 2x &#8C7CFFEscape Tower
+        chance: 3
+        commands:
+        - genadmin give %player% tactical escape-tower 2
+      smoke:
+        name: 2x &7Smoke Bomb
+        chance: 3
+        commands:
+        - genadmin give %player% tactical smoke-bomb 2
+      redstone:
+        name: x1 &cRedstone Generator
+        chance: 7
+        commands:
+        - genadmin give %player% gen redstone 1
+      mining:
+        name: 1x &6Mining &fTotem (5 phút | cá nhân)
+        chance: 3
+        commands:
+        - genadmin give %player% totem mining 1
+  4:
+    rewards:
+      money:
+        name: $1.500.000
+        chance: 100
+        commands:
+        - eco give %player% 1500000
+      totem:
+        name: x1 Totem of Undying
+        chance: 25
+        commands:
+        - give %player% totem_of_undying 1
+  5:
+    rewards:
+      money:
+        name: $2.000.000
+        chance: 100
+        commands:
+        - eco give %player% 2000000
+      xu:
+        name: 10 Xu
+        chance: 50
+        commands:
+        - points give %player% 10
+  6:
+    rewards:
+      money:
+        name: $3.000.000
+        chance: 100
+        commands:
+        - eco give %player% 3000000
+      totem:
+        name: x1 Totem of Undying
+        chance: 50
+        commands:
+        - give %player% totem_of_undying 1
+  7:
+    rewards:
+      money:
+        name: $5.000.000
+        chance: 100
+        commands:
+        - eco give %player% 5000000
+      xu:
+        name: 25 Xu
+        chance: 100
+        commands:
+        - points give %player% 25
