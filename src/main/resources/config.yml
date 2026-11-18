@@ -4,6 +4,13 @@ menu:
   # Nhóm menu tổng (GenCore menu.yml) chứa tab Levels, Daily Kill, Bounty, Profile
   group: progression
 
+# Chuỗi hạ gục (kill liên tiếp không chết): chỉ thông báo ra chat tổng, không có quà.
+killstreak-announce:
+  # báo khi chuỗi đạt đúng các mốc này
+  milestones: [5, 10, 15, 25, 50, 75, 100]
+  # sau mốc cuối, cứ thêm bấy nhiêu kill lại báo (100 > 125 > 150...). 0 = không báo nữa
+  every-after: 25
+
 levels:
   # Pika: 28 level, mỗi level cần thêm 125 EXP (level 13 = 1.500 EXP tổng)
   max-level: 28

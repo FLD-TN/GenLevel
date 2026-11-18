@@ -25,6 +25,9 @@ pass-error-none: ''
 # %player% %level% %exp% %rebirths%
 level-show: '&f%player% &7- Level &e%level% &7(%exp% EXP, %rebirths% lần tái sinh)'
 
+# chuỗi hạ gục đạt mốc (config.yml killstreak-announce). %player% %streak%
+killstreak-broadcast: '&#FF5555(!) &f%player% &#FF5555đang có chuỗi &f%streak% &#FF5555hạ gục!'
+
 # ---- 0.2.0: daily kill, bounty
 # %kills% %target%
 daily-progress: '&#7CFC9AThử thách hạ gục ngày: &f%kills%&7/&f%target%'

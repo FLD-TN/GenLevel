@@ -16,7 +16,10 @@ public final class Killstreaks {
     public static final String CURRENT = "ks.current";
     public static final String HIGHEST = "highest-killstreak";
 
+    private final GenLevelPlugin plugin;
+
     public Killstreaks(GenLevelPlugin plugin) {
+        this.plugin = plugin;
     }
 
     public int current(UUID p) {
@@ -29,9 +32,29 @@ public final class Killstreaks {
         }
     }
 
-    /** A kill: +1 streak. */
+    /** A kill: +1 streak, a chat announcement at the milestones of config.yml killstreak-announce. */
     public void kill(Player killer) {
-        set(killer, current(killer.getUniqueId()) + 1);
+        int streak = current(killer.getUniqueId()) + 1;
+        set(killer, streak);
+        if (announced(streak, plugin.cfg().list("killstreak-announce.milestones"),
+                plugin.cfg().integer("killstreak-announce.every-after", 25))) {
+            plugin.messages().broadcast("killstreak-broadcast", "player", killer.getName(), "streak", streak);
+        }
+    }
+
+    /** {@code streak} is one of the milestones, or past the last one by a multiple of {@code everyAfter}. */
+    static boolean announced(int streak, java.util.List<String> milestones, int everyAfter) {
+        int last = 0;
+        for (String m : milestones) {
+            try {
+                int v = Integer.parseInt(m.trim());
+                if (v == streak) return true;
+                last = Math.max(last, v);
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        return everyAfter > 0 && last > 0 && streak > last && (streak - last) % everyAfter == 0;
     }
 
     public void died(Player victim) {
