@@ -1,7 +1,7 @@
 # GenLevel - battlepass.yml: quà mỗi Level của menu Levels (bộ quà riêng của server, không chép Pika).
 # free = Standard Tier (ai cũng nhận), premium = Premium Tier (cần Premium Pass, quyền genlevel.premium).
 # Mỗi phần thưởng: lore (dòng hiện trong menu), commands (lệnh console, %player% %level%).
-# Giáp / vũ khí / cúp phát bằng genitems give (chuẩn chung của GenItems, nguồn level).
+# Giáp / vũ khí / cúp phát bằng mẫu GenItems: gi give <LOẠI> <mã> (sửa mẫu trong menu /gi).
 # Cân theo thang giá server: giáp đi từng mảnh Leather > Chainmail > Copper > Golden > Iron > Diamond, Generator lên dần
 # từng bậc; premium luôn hơn hẳn quà thường cùng mốc (tổng: thường ~2 tỉ, premium ~4,5 tỉ) và giữ riêng Turret Golden, Generator đời cao,
 # mảnh Netherite (mũ Level 26, áo Level 28). Level không ghi free = "Không có".
@@ -17,8 +17,8 @@ levels:
         - '&fx2 &8Coal Block Generator'
       commands:
         - 'genadmin give %player% block cobblestone 64'
-        - 'genitems give %player% wooden_sword 1 sharpness:1 source:level'
-        - 'genitems give %player% leather_chestplate 1 protection:1 source:level'
+        - 'gi give SWORD wooden_sword_s1 %player% 1 source:level'
+        - 'gi give ARMOR leather_chestplate_p1 %player% 1 source:level'
         - 'genadmin give %player% gen iron 2'
         - 'genadmin give %player% gen coal_block 2'
     premium:
@@ -31,8 +31,8 @@ levels:
         - '&fx2 &6TNT &fBomb'
       commands:
         - 'genadmin give %player% gen redstone_block 1'
-        - 'genitems give %player% chainmail_chestplate 1 protection:2 source:level'
-        - 'genitems give %player% chainmail_leggings 1 protection:2 source:level'
+        - 'gi give ARMOR chainmail_chestplate_p2 %player% 1 source:level'
+        - 'gi give ARMOR chainmail_leggings_p2 %player% 1 source:level'
         - 'genadmin give %player% block stone_bricks 64'
         - 'genadmin give %player% bomb tnt 2'
   2:
@@ -45,9 +45,9 @@ levels:
         - '&fx1 &7Stone Sword &f(Sharpness I)'
       commands:
         - 'genadmin give %player% gen copper 2'
-        - 'genitems give %player% leather_helmet 1 protection:2 source:level'
-        - 'genitems give %player% leather_boots 1 protection:2 source:level'
-        - 'genitems give %player% stone_sword 1 sharpness:1 source:level'
+        - 'gi give ARMOR leather_helmet_p2 %player% 1 source:level'
+        - 'gi give ARMOR leather_boots_p2 %player% 1 source:level'
+        - 'gi give SWORD stone_sword_s1 %player% 1 source:level'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -57,8 +57,8 @@ levels:
         - '&fx32 &8Reinforced Deepslate Blocks'
       commands:
         - 'genadmin give %player% gen lapis 1'
-        - 'genitems give %player% chainmail_helmet 1 protection:2 source:level'
-        - 'genitems give %player% chainmail_boots 1 protection:2 source:level'
+        - 'gi give ARMOR chainmail_helmet_p2 %player% 1 source:level'
+        - 'gi give ARMOR chainmail_boots_p2 %player% 1 source:level'
         - 'genadmin give %player% block reinforced_deepslate 32'
   3:
     free:
@@ -70,8 +70,8 @@ levels:
         - '&fx64 &7Stone Bricks Blocks'
       commands:
         - 'genadmin give %player% gen copper_block 2'
-        - 'genitems give %player% chainmail_chestplate 1 protection:1 source:level'
-        - 'genitems give %player% leather_leggings 1 protection:2 source:level'
+        - 'gi give ARMOR chainmail_chestplate_p1 %player% 1 source:level'
+        - 'gi give ARMOR leather_leggings_p2 %player% 1 source:level'
         - 'genadmin give %player% block stone_bricks 64'
     premium:
       name: 'Level %level% Premium'
@@ -82,7 +82,7 @@ levels:
         - '&fx2 &6TNT &fBomb'
       commands:
         - 'genadmin give %player% gen lapis_block 1'
-        - 'genitems give %player% pickaxe:stone 1 source:level'
+        - 'gi give PICKAXE stone %player% 1 source:level'
         - 'genadmin give %player% block red_concrete 16'
         - 'genadmin give %player% bomb tnt 2'
   4:
@@ -95,8 +95,8 @@ levels:
         - '&fx32 &8Reinforced Deepslate Blocks'
       commands:
         - 'genadmin give %player% gen redstone 2'
-        - 'genitems give %player% chainmail_helmet 1 protection:1 source:level'
-        - 'genitems give %player% chainmail_boots 1 protection:1 source:level'
+        - 'gi give ARMOR chainmail_helmet_p1 %player% 1 source:level'
+        - 'gi give ARMOR chainmail_boots_p1 %player% 1 source:level'
         - 'genadmin give %player% block reinforced_deepslate 32'
     premium:
       name: 'Level %level% Premium'
@@ -105,7 +105,7 @@ levels:
         - '&fx1 &#7A9CFFLapis Block Generator'
         - '&fx2 &#BFC7D5Smoke Bomb'
       commands:
-        - 'genitems give %player% copper_chestplate 1 protection:2 source:level'
+        - 'gi give ARMOR copper_chestplate_p2 %player% 1 source:level'
         - 'genadmin give %player% gen lapis_block 1'
         - 'genadmin give %player% tactical smoke-bomb 2'
   5:
@@ -118,7 +118,7 @@ levels:
         - '&fx1 &6Mining &fTotem'
       commands:
         - 'genadmin give %player% gen redstone_block 2'
-        - 'genitems give %player% chainmail_leggings 1 protection:2 source:level'
+        - 'gi give ARMOR chainmail_leggings_p2 %player% 1 source:level'
         - 'genadmin give %player% block red_concrete 16'
         - 'genadmin give %player% totem mining 1'
     premium:
@@ -141,7 +141,7 @@ levels:
         - '&fx2 &#7A9CFFLapis Generator'
         - '&fx16 &#FF6B6BRed Concrete Blocks'
       commands:
-        - 'genitems give %player% copper_sword 1 sharpness:1 source:level'
+        - 'gi give SWORD copper_sword_s1 %player% 1 source:level'
         - 'genadmin give %player% gen lapis 2'
         - 'genadmin give %player% block red_concrete 16'
     premium:
@@ -153,8 +153,8 @@ levels:
         - '&fx2 &6TNT &fBomb'
       commands:
         - 'genadmin give %player% gen diamond_block 1'
-        - 'genitems give %player% copper_helmet 1 protection:2 source:level'
-        - 'genitems give %player% copper_boots 1 protection:2 source:level'
+        - 'gi give ARMOR copper_helmet_p2 %player% 1 source:level'
+        - 'gi give ARMOR copper_boots_p2 %player% 1 source:level'
         - 'genadmin give %player% bomb tnt 2'
   7:
     free:
@@ -164,8 +164,8 @@ levels:
         - '&fx1 &#E3A27ACopper Boots &f(Prot I)'
         - '&fx2 &#7A9CFFLapis Block Generator'
       commands:
-        - 'genitems give %player% copper_helmet 1 protection:1 source:level'
-        - 'genitems give %player% copper_boots 1 protection:1 source:level'
+        - 'gi give ARMOR copper_helmet_p1 %player% 1 source:level'
+        - 'gi give ARMOR copper_boots_p1 %player% 1 source:level'
         - 'genadmin give %player% gen lapis_block 2'
     premium:
       name: 'Level %level% Premium'
@@ -175,7 +175,7 @@ levels:
         - '&fx1 &#A64DFFEscape &fTower'
       commands:
         - 'genadmin give %player% gen emerald 1'
-        - 'genitems give %player% copper_leggings 1 protection:2 source:level'
+        - 'gi give ARMOR copper_leggings_p2 %player% 1 source:level'
         - 'genadmin give %player% tactical escape-tower 1'
   8:
     free:
@@ -186,8 +186,8 @@ levels:
         - '&fx1 &#7FDBFFDiamond Generator'
         - '&fx2 &#7A9CFFLapis Block Generator'
       commands:
-        - 'genitems give %player% copper_chestplate 1 protection:1 source:level'
-        - 'genitems give %player% copper_leggings 1 protection:1 source:level'
+        - 'gi give ARMOR copper_chestplate_p1 %player% 1 source:level'
+        - 'gi give ARMOR copper_leggings_p1 %player% 1 source:level'
         - 'genadmin give %player% gen diamond 1'
         - 'genadmin give %player% gen lapis_block 2'
     premium:
@@ -198,7 +198,7 @@ levels:
         - '&fx2 &9RPG &fBomb'
       commands:
         - 'genadmin give %player% gen emerald 2'
-        - 'genitems give %player% pickaxe:copper 1 source:level'
+        - 'gi give PICKAXE copper %player% 1 source:level'
         - 'genadmin give %player% bomb rpg 2'
   9:
     free:
@@ -210,7 +210,7 @@ levels:
         - '&fx32 &#7FDBFFLight Blue Concrete Blocks'
       commands:
         - 'genadmin give %player% gen diamond 2'
-        - 'genitems give %player% pickaxe:copper 1 source:level'
+        - 'gi give PICKAXE copper %player% 1 source:level'
         - 'genadmin give %player% block red_concrete 32'
         - 'genadmin give %player% block light_blue_concrete 32'
     premium:
@@ -221,8 +221,8 @@ levels:
         - '&fx1 &#D2804BWooden Turret'
         - '&fx1 &#7CFC9AEmerald Block Generator'
       commands:
-        - 'genitems give %player% golden_helmet 1 protection:2 source:level'
-        - 'genitems give %player% golden_chestplate 1 protection:2 source:level'
+        - 'gi give ARMOR golden_helmet_p2 %player% 1 source:level'
+        - 'gi give ARMOR golden_chestplate_p2 %player% 1 source:level'
         - 'genadmin give %player% turret wooden 1'
         - 'genadmin give %player% gen emerald_block 1'
   10:
@@ -244,7 +244,7 @@ levels:
         - '&fx2 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen emerald_block 2'
-        - 'genitems give %player% golden_sword 1 sharpness:2 source:level'
+        - 'gi give SWORD golden_sword_s2 %player% 1 source:level'
         - 'genpets box %player% random 2'
   11:
     free:
@@ -254,8 +254,8 @@ levels:
         - '&fx1 &eGolden Helmet &f(Prot I)'
         - '&fx1 &#7CFC9AEmerald Generator'
       commands:
-        - 'genitems give %player% golden_sword 1 sharpness:1 source:level'
-        - 'genitems give %player% golden_helmet 1 protection:1 source:level'
+        - 'gi give SWORD golden_sword_s1 %player% 1 source:level'
+        - 'gi give ARMOR golden_helmet_p1 %player% 1 source:level'
         - 'genadmin give %player% gen emerald 1'
     premium:
       name: 'Level %level% Premium'
@@ -265,8 +265,8 @@ levels:
         - '&fx1 &#F2EDE4Quartz Generator'
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
       commands:
-        - 'genitems give %player% golden_leggings 1 protection:2 source:level'
-        - 'genitems give %player% golden_boots 1 protection:2 source:level'
+        - 'gi give ARMOR golden_leggings_p2 %player% 1 source:level'
+        - 'gi give ARMOR golden_boots_p2 %player% 1 source:level'
         - 'genadmin give %player% gen quartz 1'
         - 'genadmin give %player% block purple_concrete 32'
   12:
@@ -278,7 +278,7 @@ levels:
         - '&fx32 &#FFD166Yellow Concrete Blocks'
       commands:
         - 'genadmin give %player% gen emerald 2'
-        - 'genitems give %player% golden_boots 1 protection:1 source:level'
+        - 'gi give ARMOR golden_boots_p1 %player% 1 source:level'
         - 'genadmin give %player% block yellow_concrete 32'
     premium:
       name: 'Level %level% Premium'
@@ -288,7 +288,7 @@ levels:
         - '&fx1 &cStrength &fTotem'
       commands:
         - 'genadmin give %player% gen quartz 2'
-        - 'genitems give %player% pickaxe:golden 1 source:level'
+        - 'gi give PICKAXE golden %player% 1 source:level'
         - 'genadmin give %player% totem strength 1'
   13:
     free:
@@ -299,8 +299,8 @@ levels:
         - '&fx1 &#7CFC9AEmerald Block Generator'
         - '&fx1 &#9AB8E0Weakness &fTotem'
       commands:
-        - 'genitems give %player% golden_chestplate 1 protection:1 source:level'
-        - 'genitems give %player% golden_leggings 1 protection:1 source:level'
+        - 'gi give ARMOR golden_chestplate_p1 %player% 1 source:level'
+        - 'gi give ARMOR golden_leggings_p1 %player% 1 source:level'
         - 'genadmin give %player% gen emerald_block 1'
         - 'genadmin give %player% totem weakness 1'
     premium:
@@ -311,7 +311,7 @@ levels:
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
         - '&fx2 &cC4 &fBomb'
       commands:
-        - 'genitems give %player% iron_helmet 1 protection:2 source:level'
+        - 'gi give ARMOR iron_helmet_p2 %player% 1 source:level'
         - 'genadmin give %player% gen quartz_block 1'
         - 'genadmin give %player% block purple_concrete 32'
         - 'genadmin give %player% bomb c4 2'
@@ -324,7 +324,7 @@ levels:
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
       commands:
         - 'genadmin give %player% gen emerald_block 2'
-        - 'genitems give %player% pickaxe:golden 1 source:level'
+        - 'gi give PICKAXE golden %player% 1 source:level'
         - 'genadmin give %player% block purple_concrete 32'
     premium:
       name: 'Level %level% Premium'
@@ -347,8 +347,8 @@ levels:
         - '&fx1 &#F2EDE4Quartz Generator'
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
-        - 'genitems give %player% iron_helmet 1 protection:1 source:level'
-        - 'genitems give %player% iron_boots 1 protection:1 source:level'
+        - 'gi give ARMOR iron_helmet_p1 %player% 1 source:level'
+        - 'gi give ARMOR iron_boots_p1 %player% 1 source:level'
         - 'genadmin give %player% gen quartz 1'
         - 'genpets box %player% random 1'
     premium:
@@ -360,7 +360,7 @@ levels:
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen amethyst 2'
-        - 'genitems give %player% iron_chestplate 1 protection:2 source:level'
+        - 'gi give ARMOR iron_chestplate_p2 %player% 1 source:level'
         - 'genadmin give %player% totem money 1'
         - 'genpets box %player% random 1'
   16:
@@ -372,7 +372,7 @@ levels:
         - '&fx2 &6Grenade &fBomb'
       commands:
         - 'genadmin give %player% gen quartz 2'
-        - 'genitems give %player% iron_sword 1 sharpness:1 source:level'
+        - 'gi give SWORD iron_sword_s1 %player% 1 source:level'
         - 'genadmin give %player% bomb grenade 2'
     premium:
       name: 'Level %level% Premium'
@@ -384,8 +384,8 @@ levels:
         - '&fx1 &#B4B4B4Stone Turret'
       commands:
         - 'genadmin give %player% gen amethyst 2'
-        - 'genitems give %player% iron_leggings 1 protection:2 source:level'
-        - 'genitems give %player% iron_boots 1 protection:2 source:level'
+        - 'gi give ARMOR iron_leggings_p2 %player% 1 source:level'
+        - 'gi give ARMOR iron_boots_p2 %player% 1 source:level'
         - 'genadmin give %player% block deepslate 16'
         - 'genadmin give %player% turret stone 1'
   17:
@@ -396,7 +396,7 @@ levels:
         - '&fx1 &fIron Chestplate &f(Prot I)'
       commands:
         - 'genadmin give %player% gen quartz_block 2'
-        - 'genitems give %player% iron_chestplate 1 protection:1 source:level'
+        - 'gi give ARMOR iron_chestplate_p1 %player% 1 source:level'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -405,7 +405,7 @@ levels:
         - '&fx1 &fInstant &#B57BFFEnchantment Rune'
       commands:
         - 'genadmin give %player% gen heart_of_the_sea 2'
-        - 'genitems give %player% iron_sword 1 sharpness:3 source:level'
+        - 'gi give SWORD iron_sword_s3 %player% 1 source:level'
         - 'genadmin give %player% tactical instant-enchantment-rune 1'
   18:
     free:
@@ -415,8 +415,8 @@ levels:
         - '&fx1 &#E8E8E8Iron Pickaxe'
         - '&fx3 &#F2EDE4Quartz Block Generator'
       commands:
-        - 'genitems give %player% iron_leggings 1 protection:1 source:level'
-        - 'genitems give %player% pickaxe:iron 1 source:level'
+        - 'gi give ARMOR iron_leggings_p1 %player% 1 source:level'
+        - 'gi give PICKAXE iron %player% 1 source:level'
         - 'genadmin give %player% gen quartz_block 3'
     premium:
       name: 'Level %level% Premium'
@@ -425,7 +425,7 @@ levels:
         - '&fx2 &#6FE3E3Heart of the Sea Generator'
         - '&fx1 &#5555FFBlock Strength &fBomb'
       commands:
-        - 'genitems give %player% diamond_helmet 1 protection:2 source:level'
+        - 'gi give ARMOR diamond_helmet_p2 %player% 1 source:level'
         - 'genadmin give %player% gen heart_of_the_sea 2'
         - 'genadmin give %player% tactical block-strength-bomb 1'
   19:
@@ -472,7 +472,7 @@ levels:
       commands:
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
-        - 'genitems give %player% diamond_boots 1 protection:3 source:level'
+        - 'gi give ARMOR diamond_boots_p3 %player% 1 source:level'
         - 'genadmin give %player% totem money 2'
   21:
     free:
@@ -482,7 +482,7 @@ levels:
         - '&fx1 &#6FE3E3Heart of the Sea Generator'
         - '&fx1 &cStrength &fTotem'
       commands:
-        - 'genitems give %player% diamond_helmet 1 protection:1 source:level'
+        - 'gi give ARMOR diamond_helmet_p1 %player% 1 source:level'
         - 'genadmin give %player% gen heart_of_the_sea 1'
         - 'genadmin give %player% totem strength 1'
     premium:
@@ -497,7 +497,7 @@ levels:
       commands:
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
-        - 'genitems give %player% diamond_chestplate 1 protection:3 source:level'
+        - 'gi give ARMOR diamond_chestplate_p3 %player% 1 source:level'
         - 'genadmin give %player% block blackstone 16'
         - 'genadmin give %player% bomb drill 2'
         - 'genadmin give %player% tactical defence-wall 2'
@@ -522,7 +522,7 @@ levels:
         - '&fx2 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen beacon 2'
-        - 'genitems give %player% diamond_sword 1 sharpness:3 source:level'
+        - 'gi give SWORD diamond_sword_s3 %player% 1 source:level'
         - 'genpets box %player% random 2'
   23:
     free:
@@ -532,8 +532,8 @@ levels:
         - '&fx1 &bDiamond Sword &f(Sharpness I)'
         - '&fx1 &#B8B8D1Nether Star Generator'
       commands:
-        - 'genitems give %player% diamond_boots 1 protection:1 source:level'
-        - 'genitems give %player% diamond_sword 1 sharpness:1 source:level'
+        - 'gi give ARMOR diamond_boots_p1 %player% 1 source:level'
+        - 'gi give SWORD diamond_sword_s1 %player% 1 source:level'
         - 'genadmin give %player% gen nether_star 1'
     premium:
       name: 'Level %level% Premium'
@@ -571,7 +571,7 @@ levels:
       commands:
         - 'genadmin give %player% gen dragon_egg 1'
         - 'genadmin give %player% gen beacon 1'
-        - 'genitems give %player% pickaxe:diamond 1 source:level'
+        - 'gi give PICKAXE diamond %player% 1 source:level'
   25:
     free:
       name: 'Level %level%'
@@ -583,9 +583,9 @@ levels:
         - '&fx1 &#9BF6FFBeacon Generator'
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
-        - 'genitems give %player% diamond_chestplate 1 protection:2 source:level'
-        - 'genitems give %player% diamond_leggings 1 protection:2 source:level'
-        - 'genitems give %player% pickaxe:diamond 1 source:level'
+        - 'gi give ARMOR diamond_chestplate_p2 %player% 1 source:level'
+        - 'gi give ARMOR diamond_leggings_p2 %player% 1 source:level'
+        - 'gi give PICKAXE diamond %player% 1 source:level'
         - 'genadmin give %player% block end_stone 8'
         - 'genadmin give %player% gen beacon 1'
         - 'genpets box %player% random 1'
@@ -622,7 +622,7 @@ levels:
         - '&fx32 &8Blackstone Blocks'
         - '&fx2 &#FFB3C1Random Pet Box'
       commands:
-        - 'genitems give %player% netherite_helmet 1 protection:3 source:level'
+        - 'gi give ARMOR netherite_helmet_p3 %player% 1 source:level'
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% block blackstone 32'
         - 'genpets box %player% random 2'
@@ -664,8 +664,8 @@ levels:
       commands:
         - 'genadmin give %player% gen dragon_egg 2'
         - 'genadmin give %player% gen beacon 1'
-        - 'genitems give %player% diamond_sword 1 sharpness:2 source:level'
-        - 'genitems give %player% diamond_helmet 1 protection:2 source:level'
+        - 'gi give SWORD diamond_sword_s2 %player% 1 source:level'
+        - 'gi give ARMOR diamond_helmet_p2 %player% 1 source:level'
         - 'genpets box %player% random 2'
         - 'genadmin give %player% tactical instant-enchantment-rune 1'
     premium:
@@ -677,7 +677,7 @@ levels:
         - '&fx3 &#FFB3C1Random Pet Box'
         - '&fx2 &#55FF55Generator Upgrade &fToken'
       commands:
-        - 'genitems give %player% netherite_chestplate 1 protection:4 source:level'
+        - 'gi give ARMOR netherite_chestplate_p4 %player% 1 source:level'
         - 'genadmin give %player% gen turtle 1'
         - 'genadmin give %player% turret golden 1'
         - 'genpets box %player% random 3'
