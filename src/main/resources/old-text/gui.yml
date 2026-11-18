@@ -338,6 +338,18 @@ profile:
     - '&e&lKeys Opened:'
     - ' &e⬩ &bVoting&f: %keys_voting%'
     - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
+    lore~2:
+    - '&7Thông tin người chơi'
+    - ''
+    - '&eChung:'
+    - ' &e⬩ &fRank: %rank%'
+    - ' &e⬩ &fVào lần đầu: %first_join%'
+    - ' &e⬩ &fTổng vote: %votes%'
+    - ' &e⬩ &fThời gian chơi: %playtime%'
+    - ''
+    - '&eKey đã mở:'
+    - ' &e⬩ &bVoting&f: %keys_voting%'
+    - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
   wealth:
     name: '&a&lWealth &f(%range%)'
     lore:

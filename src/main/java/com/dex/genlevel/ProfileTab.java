@@ -171,7 +171,7 @@ public final class ProfileTab implements MenuTab, TabExecutor {
         String first = op.getFirstPlayed() <= 0 ? "-" : DateTimeFormatter.ofPattern(gui().str("profile.date-format", "dd.MM.yyyy"))
                 .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(op.getFirstPlayed()));
         Object[] personal = {"range", rangeName, "rank", rank(op), "first_join", first, "votes", n.apply("votes"),
-                "playtime", hm((long) (double) st.apply("playtime")),
+                "playtime", hm((long) (double) st.apply("playtime")), "online", hm((long) (double) st.apply("online-time")),
                 "keys_voting", n.apply("keys-voting"), "keys_divine", n.apply("keys-divine")};
         pane.slot(com.dex.gencore.gui.Layout.virtual(lay.slot('P')), item("profile.personal", Material.NAME_TAG, op, personal), null);
 

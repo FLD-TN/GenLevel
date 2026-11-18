@@ -424,7 +424,8 @@ profile:
       - '  &fxem chỉ số của người khác.'
   # Mọi item: %range% = Lifetime / Weekly... Lore chạy qua PlaceholderAPI (người được xem):
   # thay %votes% / %keys_voting% bằng placeholder của plugin vote / crate nếu có (vd %votingplugin_total_alltime%).
-  # ô 21. %rank% %first_join% %votes% %playtime% %keys_voting% %keys_divine%
+  # ô 21. %rank% %first_join% %votes% %playtime% %online% %keys_voting% %keys_divine%
+  # %playtime% = thời gian chơi (không tính AFK), %online% = thời gian online (cả AFK), đếm bởi GenPlayTime
   personal:
     material: NAME_TAG
     name: '&eCá nhân &f(%range%)'
@@ -435,6 +436,7 @@ profile:
       - ' &e⬩ &fRank: %rank%'
       - ' &e⬩ &fVào lần đầu: %first_join%'
       - ' &e⬩ &fTổng vote: %votes%'
+      - ' &e⬩ &fThời gian online: %online%'
       - ' &e⬩ &fThời gian chơi: %playtime%'
       - ''
       - '&eKey đã mở:'
