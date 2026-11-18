@@ -91,8 +91,8 @@ public final class LevelCommand implements TabExecutor {
                 }
                 if (a.length > 2) {
                     int n = a[2].equalsIgnoreCase("reset") ? 0 : (int) Math.max(0, parse(a[2]));
-                    com.dex.gencore.api.GenMenuApi.profile(t.getUniqueId(), Killstreaks.CURRENT, n == 0 ? null : n);
-                    com.dex.gencore.api.GenMenuApi.maxStat(t.getUniqueId(), Killstreaks.HIGHEST, n);
+                    List<Integer> given = plugin.killstreaks().set(t, n);
+                    if (!given.isEmpty()) say(s, "&#7CFC9A✔ Đã phát quà mốc &f" + given + " &#7CFC9A(như kill thật)");
                 }
                 say(s, "&#7CFC9AKill streak của &f" + t.getName() + "&#7CFC9A: &f"
                         + plugin.killstreaks().current(t.getUniqueId()) + " &7(kill tiếp theo sẽ tính mốc +1)");
@@ -133,8 +133,9 @@ public final class LevelCommand implements TabExecutor {
             default -> {
                 say(s, "&#FFD166GenLevel");
                 say(s, "&e/genlevel exp <người> <số> &7| &esetlevel <người> <level> &7| &ereset <người>");
-                say(s, "&e/genlevel killstreak <người> <số|reset> &7- kill streak hiện tại");
-                say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill Challenge");
+                say(s, "&e/genlevel killstreak <người> <số|reset> &7- chuỗi hiện tại; đặt cao hơn = phát quà các mốc vượt qua");
+                say(s, "&e/genlevel daily <người> <kills <số>|streak <số>|reset> &7- Daily Kill (chỉ ghi số, không phát quà;"
+                        + " kill kế tiếp đủ số mới xong thử thách)");
                 say(s, "&e/genlevel wipe confirm &7| &ereload");
             }
         }

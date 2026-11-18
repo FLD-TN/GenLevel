@@ -113,6 +113,26 @@ public final class Killstreaks {
         give(killer, c);
     }
 
+    /**
+     * Staff sets the streak ({@code /genlevel killstreak}). Going up gives the tiers passed like real kills (the tab
+     * shows every tier up to the streak as received); going down gives nothing. Returns the tiers given.
+     */
+    public List<Integer> set(Player p, int streak) {
+        UUID u = p.getUniqueId();
+        int from = current(u);
+        int to = Math.max(0, streak);
+        GenMenuApi.profile(u, CURRENT, to == 0 ? null : to);
+        GenMenuApi.maxStat(u, HIGHEST, to);
+        List<Integer> given = new ArrayList<>();
+        for (int t : tiers()) {
+            if (t > from && t <= to) {
+                give(p, t);
+                given.add(t);
+            }
+        }
+        return given;
+    }
+
     public void died(Player victim) {
         int c = current(victim.getUniqueId());
         if (c >= cfg().integer("announce-end-from", 5)) {
