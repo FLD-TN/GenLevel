@@ -46,7 +46,7 @@ public final class LevelCommand implements TabExecutor {
                 return true;
             }
             if (a.length == 0 && s instanceof Player p) {
-                GenMenuApi.openMenu(p);
+                if (!GenMenuApi.openTab(p, "level")) GenMenuApi.openMenu(p);
                 return true;
             }
             Store.Data d = plugin.store().get(target.getUniqueId());
