@@ -363,6 +363,17 @@ profile:
     - ' &a⬩ &fGenerator Drops Sold: %drops%'
     - ''
     - '&e▸ Click to view leaderboards'
+    lore~2:
+    - '&7Thống kê người chơi'
+    - ''
+    - '&aTiền tệ:'
+    - ' &a⬩ &fSố dư: &a%balance%'
+    - ' &a⬩ &fTổng kiếm được: &a%earned%'
+    - ''
+    - '&aMua bán:'
+    - ' &a⬩ &fĐồ rơi từ máy đã bán: %drops%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   usable:
     name: '&d&lUsable Items &f(%range%)'
     lore:

@@ -466,7 +466,7 @@ profile:
       - ' &a⬩ &fTổng kiếm được: &a%earned%'
       - ''
       - '&aMua bán:'
-      - ' &a⬩ &fĐồ rơi từ máy đã bán: %drops%'
+      - ' &a⬩ &fGenerators Drop đã bán: %drops%'
       - ''
       - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   # ô 23. %bombs% %tnt% %rpg% %c4% %grenade% %nuke% %consumables% %bunker% %wall% %tower% %recall% %smoke%
