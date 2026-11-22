@@ -255,7 +255,7 @@ public final class Bounties implements TabExecutor {
                 for (Map.Entry<UUID, Double> h : GenMenuApi.topStat(COLLECTED, plugin.gui().integer("bounty.hunters.shown", 3)).entrySet()) {
                     rank++;
                     hunters.add(Ui.fill(List.of(plugin.gui().str("bounty.hunters.line",
-                                    " &e⬩ &e#%rank% &f%player%: &a%amount%")), "rank", rank,
+                                    " &e&l◦&e &e#%rank% &f%player%: &a%amount%")), "rank", rank,
                             "player", Ui.name(h.getKey()), "amount", Numbers.money(h.getValue())).get(0));
                 }
                 if (rank == 0) hunters.add(plugin.gui().str("bounty.hunters.none", " &7Chưa có ai"));

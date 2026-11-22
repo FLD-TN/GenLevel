@@ -262,13 +262,13 @@ public final class DailyKills {
                     if (!state.equals("locked")) {
                         for (String id : cfg().keys(root() + "." + day + ".rewards")) {
                             Cfg r = cfg().section(root() + "." + day + ".rewards." + id);
-                            lore.add(Text.fill(plugin.gui().str("daily.reward-line", " &7⬩ &6(%chance%%) %name%"),
+                            lore.add(Text.fill(plugin.gui().str("daily.reward-line", " &7&l◦&7 &6(%chance%%) %name%"),
                                     "chance", com.dex.gencore.util.Numbers.format(r.num("chance", 100)),
                                     "name", r.str("name", id)));
                         }
                         if (day == 7 && !oldDays()) {
                             for (String n : cfg().list("week-bonus.names")) {
-                                lore.add(Text.fill(plugin.gui().str("daily.bonus-line", " &7⬩ &6(thưởng 7 ngày) %name%"),
+                                lore.add(Text.fill(plugin.gui().str("daily.bonus-line", " &7&l◦&7 &6(thưởng 7 ngày) %name%"),
                                         "name", n));
                             }
                         }

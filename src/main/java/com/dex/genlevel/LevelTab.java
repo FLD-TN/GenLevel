@@ -145,9 +145,9 @@ public final class LevelTab implements MenuTab {
                 "have", Numbers.grouped(have), "need", Numbers.grouped(totalFor(level))};
         List<String> lore = new ArrayList<>(Text.fill(plugin.gui().list("pass.reward-top"), ph));
         if (!premiumTrack) lore.add(plugin.gui().str("pass.rewards-header", "&ePhần thưởng"));
-        if (lines.isEmpty()) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line",
+        if (lines.isEmpty()) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6&l◦&6 &f%line%"), "line",
                 plugin.gui().str("pass.none", "Không có")));
-        for (String l : lines) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6⬩ &f%line%"), "line", l));
+        for (String l : lines) lore.add(Text.fill(plugin.gui().str("pass.reward-line", " &6&l◦&6 &f%line%"), "line", l));
         // the first reward not claimed yet is the one to take; levels without a reward count as taken
         boolean done = claimed || r == null;
         String look = done ? "claimed" : level == next ? "ready" : "locked";

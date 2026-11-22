@@ -15,6 +15,18 @@ tabs:
     - '&#FFD24C⬩ &fClaim rewards &7(%count% ready)'
     - ''
     - '&eClick to open levels'
+    lore~2:
+    - '&fLên Level để mở khoá'
+    - '&fquyền lợi, booster và trang trí.'
+    - ''
+    - '&#55FF55Level hiện tại: &f%level%'
+    - '&#55FF55Tiến độ: &f%exp%'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fXem yêu cầu mỗi Level'
+    - '&#FFD24C⬩ &fNhận quà &7(%count% quà chờ nhận)'
+    - ''
+    - '&eChuột trái để mở'
   killstreak:
     title: Killstreak Rewards
     name: '&#FF5A5A&lKillstreak Rewards'
@@ -47,6 +59,19 @@ tabs:
     - '&e⬩ &fStreak completion bonus'
     - ''
     - '&e▸ Click to open daily kill challenge'
+    lore~2:
+    - ''
+    - '&fĐạt chỉ tiêu hạ gục mỗi ngày để nhận'
+    - '&fkey, block thủ và totem.'
+    - ''
+    - ' &fChuỗi hiện tại: &e%ks%'
+    - ' &fChuỗi cao nhất: &e%ks_highest%'
+    - ''
+    - '&eGồm có:'
+    - '&e⬩ &fQuà tăng theo Level'
+    - '&e⬩ &fThưởng khi giữ chuỗi ngày'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   bounty:
     title: Bounties
     name: '&c&lBounties'
@@ -63,6 +88,19 @@ tabs:
     - '&c⬩ &fHunt the highest targets'
     - ''
     - '&e▸ Click to open bounties'
+    lore~2:
+    - ''
+    - '&fTreo thưởng truy nã hoặc săn'
+    - '&fmục tiêu để nhận thưởng lớn.'
+    - ''
+    - ' &fBạn đang bị treo: &a%on_you%'
+    - ' &fĐang truy nã: &e%active%'
+    - ''
+    - '&cGồm có:'
+    - '&c⬩ &fTreo & tăng tiền truy nã'
+    - '&c⬩ &fSăn mục tiêu giá cao nhất'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   profile:
     title: Profile of %player%
     name: '&b&lProfile'
@@ -79,6 +117,19 @@ tabs:
     - '&b⬩ &fCheck leaderboards'
     - ''
     - '&e▸ Click to open profile'
+    lore~2:
+    - ''
+    - '&fXem chỉ số, thành tích'
+    - '&fvà tiến trình của bạn.'
+    - ''
+    - ' &fLevel: &7<&f%level%&7>'
+    - ' &fTiến độ Level: &b%exp%'
+    - ''
+    - '&bGồm có:'
+    - '&b⬩ &fXem chỉ số chi tiết'
+    - '&b⬩ &fXem bảng xếp hạng'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
 level:
   info:
     lore:
@@ -93,6 +144,12 @@ level:
     - '&#FFD24C⬩ &fStronger targets give more EXP'
     - '&#FFD24C⬩ &f%gap%+ levels above them: no EXP'
     - '&#FFD24C⬩ &fEvery level gives your team points'
+    lore~2:
+    - '&fHạ gục người chơi để nhận EXP.'
+    - ''
+    - '&#FFD24C⬩ &fĐối thủ mạnh hơn cho nhiều EXP hơn'
+    - '&#FFD24C⬩ &fHơn họ từ %gap% Level: không có EXP'
+    - '&#FFD24C⬩ &fMỗi Level cộng điểm cho bang hội'
   rebirth:
     name: '&#FF6EC7Rebirth'
     lore:
@@ -165,6 +222,12 @@ pass:
   - FFFFFFF
   - PPPPPPP
   - '.......'
+  reward-top~2:
+  - '&7%tier%'
+  - ''
+  - '&6⬩ &fTiến độ: %have%&f/%color%%need%'
+  - ''
+  reward-line: ' &6⬩ %line%'
 killstreak:
   tier-name: '&#FF5A5A&l%streak% Kill Streak'
   tier-top:
@@ -244,6 +307,17 @@ daily:
     - '&e&lStatistics:'
     - ' &7▪ &fCurrent Streak: &a%streak% &fdays'
     - ' &7▪ &fLongest Streak: &a%highest% &fdays'
+  lore-today~2:
+  - ''
+  - '&cBạn chưa đủ yêu cầu'
+  - '&cđể nhận quà này.'
+  - ''
+  - '&fYêu cầu:'
+  - ' &7⬩ &f%kills%/%target% lượt hạ gục'
+  - ''
+  - '&fPhần thưởng:'
+  reward-line: ' &7⬩ &6(%chance%%) &f%name%'
+  bonus-line: ' &7⬩ &6(thưởng 7 ngày) &f%name%'
 bounty:
   entry-lore:
   - '&7Bounty Target'
@@ -275,6 +349,7 @@ bounty:
     lore-bottom:
     - ''
     - '&e▸ Click view the leaderboard'
+    line~2: ' &e⬩ &e#%rank% &f%player%: &a%amount%'
   info:
     name: '&a&lBounty Information'
     lore:
@@ -286,6 +361,15 @@ bounty:
     - '&a&lStatistics'
     - ' &a⬩ &fYour Bounty: &c%on_you%'
     - ' &a⬩ &fActive Bounties: &e%active%'
+    lore~2:
+    - ''
+    - '&fTreo thưởng lên kẻ địch để'
+    - '&fngười khác săn lùng họ.'
+    - '&fHọ sẽ thành mục tiêu hàng đầu.'
+    - ''
+    - '&aThống kê'
+    - ' &a⬩ &fBạn đang bị treo: &c%on_you%'
+    - ' &a⬩ &fĐang truy nã: &e%active%'
   create:
     name: '&c&lCreate a Bounty'
     lore:
@@ -297,6 +381,15 @@ bounty:
     - ' &7⬩ &f/bounty create [player] [amount]'
     - ''
     - '&e▸ Click to create a bounty'
+    lore~2:
+    - ''
+    - '&fTreo &ctiền thưởng &flên người chơi'
+    - '&fđể biến họ thành mục tiêu.'
+    - '&fAi hạ gục họ sẽ nhận thưởng.'
+    - ''
+    - ' &7⬩ &f/bounty create [người chơi] [số tiền]'
+    - ''
+    - '&8[&#7CFC9AChuột trái để treo truy nã&8]'
 profile:
   range-names:
     lifetime: Lifetime
@@ -324,6 +417,15 @@ profile:
     - ''
     - '&e⬩ &fUse /profile <player> to'
     - '  &fcheck out someone else''s stats.'
+    lore~2:
+    - '&7Bạn có biết?'
+    - ''
+    - '&fBạn có thể xem hồ sơ'
+    - '&fcủa bất kỳ ai trong'
+    - '&fserver, không chỉ của mình!'
+    - ''
+    - '&e⬩ &fDùng /profile <tên> để'
+    - '  &fxem chỉ số của người khác.'
   personal:
     name: '&e&lPersonal &f(%range%)'
     lore:
@@ -345,6 +447,19 @@ profile:
     - ' &e⬩ &fRank: %rank%'
     - ' &e⬩ &fVào lần đầu: %first_join%'
     - ' &e⬩ &fTổng vote: %votes%'
+    - ' &e⬩ &fThời gian chơi: %playtime%'
+    - ''
+    - '&eKey đã mở:'
+    - ' &e⬩ &bVoting&f: %keys_voting%'
+    - ' &e⬩ &6&lDivine Crate&f: %keys_divine%'
+    lore~3:
+    - '&7Thông tin người chơi'
+    - ''
+    - '&eChung:'
+    - ' &e⬩ &fRank: %rank%'
+    - ' &e⬩ &fVào lần đầu: %first_join%'
+    - ' &e⬩ &fTổng vote: %votes%'
+    - ' &e⬩ &fThời gian online: %online%'
     - ' &e⬩ &fThời gian chơi: %playtime%'
     - ''
     - '&eKey đã mở:'
@@ -374,6 +489,17 @@ profile:
     - ' &a⬩ &fĐồ rơi từ máy đã bán: %drops%'
     - ''
     - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
+    lore~3:
+    - '&7Thống kê người chơi'
+    - ''
+    - '&aTiền tệ:'
+    - ' &a⬩ &fSố dư: &a%balance%'
+    - ' &a⬩ &fTổng kiếm được: &a%earned%'
+    - ''
+    - '&aMua bán:'
+    - ' &a⬩ &fGenerators Drop đã bán: %drops%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   usable:
     name: '&d&lUsable Items &f(%range%)'
     lore:
@@ -398,6 +524,28 @@ profile:
     - ' &d⬩ &fSmoke Bomb: %smoke%'
     - ''
     - '&e▸ Click to view leaderboards'
+    lore~2:
+    - '&7Túi đồ người chơi'
+    - ''
+    - '&dBom đã dùng:'
+    - ' &d⬩ &fTổng: %bombs%'
+    - ''
+    - ' &d⬩ &fTNT: %tnt%'
+    - ' &d⬩ &fRPG: %rpg%'
+    - ' &d⬩ &fC4: %c4%'
+    - ' &d⬩ &fGrenade: %grenade%'
+    - ' &d⬩ &fNuke: %nuke%'
+    - ''
+    - '&dVật phẩm tiêu hao:'
+    - ' &d⬩ &fTổng: %consumables%'
+    - ''
+    - ' &d⬩ &fCorner Bunker: %bunker%'
+    - ' &d⬩ &fDefense Wall: %wall%'
+    - ' &d⬩ &fEscape Tower: %tower%'
+    - ' &d⬩ &fRecall Beacons: %recall%'
+    - ' &d⬩ &fSmoke Bomb: %smoke%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   combat:
     name: '&c&lCombat &f(%range%)'
     lore:
@@ -420,6 +568,26 @@ profile:
     - ' &c⬩ &fWon: %stronghold_won%'
     - ''
     - '&e▸ Click to view leaderboards'
+    lore~2:
+    - '&7Thống kê người chơi'
+    - ''
+    - '&cChung:'
+    - ' &c⬩ &fHạ gục: &a%kills%'
+    - ' &c⬩ &fBị hạ: &c%deaths%'
+    - ' &c⬩ &fTỉ lệ K/D: &e%kdr%'
+    - ''
+    - '&cKOTH:'
+    - ' &c⬩ &fĐã tham gia: %koth_joined%'
+    - ' &c⬩ &fĐã thắng: %koth_won%'
+    - ''
+    - '&cOutpost:'
+    - ' &c⬩ &fThời gian chiếm: %outpost_time%'
+    - ''
+    - '&cStronghold:'
+    - ' &c⬩ &fĐã tham gia: %stronghold_joined%'
+    - ' &c⬩ &fĐã thắng: %stronghold_won%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   progression:
     name: '&b&lProgression &f(%range%)'
     lore:
@@ -434,6 +602,18 @@ profile:
     - ' &c⬩ &fHighest: &e%ks_highest%'
     - ''
     - '&e▸ Click to view leaderboards'
+    lore~2:
+    - '&7Thống kê người chơi'
+    - ''
+    - '&bLevel:'
+    - ' &b⬩ &fLevel: %level%'
+    - ' &b⬩ &fEXP: %exp%'
+    - ''
+    - '&cChuỗi hạ gục:'
+    - ' &c⬩ &fHiện tại: &a%ks%'
+    - ' &c⬩ &fCao nhất: &e%ks_highest%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem bảng xếp hạng&8]'
   team:
     name: '&b&lTeam &f(%range%)'
     lore:
@@ -451,6 +631,21 @@ profile:
     - ''
     - '&b&lRaid Shield:'
     - ' &b⬩ &fStatus: %shield%'
+    lore~2:
+    - '&7Thống kê bang hội'
+    - ''
+    - '&bTổng quan:'
+    - ' &b⬩ &fBang hội: [%team%]'
+    - ' &b⬩ &fĐiểm: %points%'
+    - ' &b⬩ &fHạng: %place%'
+    - ''
+    - '&bChiến đấu:'
+    - ' &b⬩ &fHạ gục: &a%kills%'
+    - ' &b⬩ &fBị hạ: &c%deaths%'
+    - ' &b⬩ &fThắng sự kiện: %event_wins%'
+    - ''
+    - '&bKhiên chống raid:'
+    - ' &b⬩ &fTrạng thái: %shield%'
   team-none:
     name: '&b&lTeam &f(%range%)'
     lore:
@@ -466,6 +661,10 @@ profile:
     switch:
     - ''
     - '&e▸ Click to switch to %next%!'
+    lore~2:
+    - '&7Đang xem'
+    - ''
+    - ' &b⬩ &fHiển thị: &b%range%'
   back:
     name: '&#55FFFFBack'
     lore:
