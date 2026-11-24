@@ -511,7 +511,7 @@ profile:
       - ' &c&l◦&c &fĐã tham gia: %koth_joined%'
       - ' &c&l◦&c &fĐã thắng: %koth_won%'
       - ''
-      - '&cOutpost:'
+      - '&cCứ Điểm:'
       - ' &c&l◦&c &fThời gian chiếm: %outpost_time%'
       - ''
       - '&cBang Hội Chiến:'
@@ -596,7 +596,7 @@ profile:
     streak: { name: '&#FF5555Chuỗi hạ gục cao nhất', material: IRON_SWORD, stat: highest-killstreak }
     koth: { name: '&#55FFFFThắng KOTH', material: BEACON, stat: koth-won }
     stronghold: { name: '&#55FFFFThắng Bang Hội Chiến', material: LODESTONE, stat: stronghold-won }
-    outpost: { name: '&#55FFFFThời gian chiếm Outpost', material: END_CRYSTAL, stat: outpost-seconds, format: time }
+    outpost: { name: '&#55FFFFThời gian giữ Cứ Điểm', material: END_CRYSTAL, stat: outpost-seconds, format: time }
     earned: { name: '&#FFD24CTổng kiếm được', material: GOLD_INGOT, stat: money-earned, format: money }
     drops: { name: '&#FFD24CĐồ rơi đã bán', material: HOPPER, stat: drops-sold }
     bounty: { name: '&#FFD24CTiền truy nã đã nhận', material: GOLDEN_SWORD, stat: bounty-collected, format: money }
