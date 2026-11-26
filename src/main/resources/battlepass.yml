@@ -120,7 +120,7 @@ levels:
         - 'genadmin give %player% gen redstone_block 2'
         - 'gi give ARMOR chainmail_leggings_p2 %player% 1 source:level'
         - 'genadmin give %player% block red_concrete 16'
-        - 'genadmin give %player% totem mining 1'
+        - 'genadmin give %player% buff mining 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -131,7 +131,7 @@ levels:
       commands:
         - 'genadmin give %player% gen diamond 1'
         - 'genadmin give %player% block yellow_concrete 32'
-        - 'genadmin give %player% totem mining 1'
+        - 'genadmin give %player% buff mining 1'
         - 'genadmin give %player% bomb rpg 1'
   6:
     free:
@@ -234,7 +234,7 @@ levels:
         - '&fx32 &#7CFC9ALime Concrete Blocks'
       commands:
         - 'genadmin give %player% gen diamond_block 2'
-        - 'genpets box %player% random 1'
+        - 'genbua box %player% random 1'
         - 'genadmin give %player% block lime_concrete 32'
     premium:
       name: 'Level %level% Premium'
@@ -245,7 +245,7 @@ levels:
       commands:
         - 'genadmin give %player% gen emerald_block 2'
         - 'gi give SWORD golden_sword_s2 %player% 1 source:level'
-        - 'genpets box %player% random 2'
+        - 'genbua box %player% random 2'
   11:
     free:
       name: 'Level %level%'
@@ -289,7 +289,7 @@ levels:
       commands:
         - 'genadmin give %player% gen quartz 2'
         - 'gi give PICKAXE golden %player% 1 source:level'
-        - 'genadmin give %player% totem strength 1'
+        - 'genadmin give %player% buff strength 1'
   13:
     free:
       name: 'Level %level%'
@@ -302,7 +302,7 @@ levels:
         - 'gi give ARMOR golden_chestplate_p1 %player% 1 source:level'
         - 'gi give ARMOR golden_leggings_p1 %player% 1 source:level'
         - 'genadmin give %player% gen emerald_block 1'
-        - 'genadmin give %player% totem weakness 1'
+        - 'genadmin give %player% buff weakness 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -337,7 +337,7 @@ levels:
         - 'genadmin give %player% gen quartz_block 2'
         - 'genadmin give %player% turret stone 1'
         - 'genadmin give %player% bomb grenade 2'
-        - 'genadmin give %player% totem regen 1'
+        - 'genadmin give %player% buff regen 1'
   15:
     free:
       name: 'Level %level%'
@@ -350,7 +350,7 @@ levels:
         - 'gi give ARMOR iron_helmet_p1 %player% 1 source:level'
         - 'gi give ARMOR iron_boots_p1 %player% 1 source:level'
         - 'genadmin give %player% gen quartz 1'
-        - 'genpets box %player% random 1'
+        - 'genbua box %player% random 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -361,8 +361,8 @@ levels:
       commands:
         - 'genadmin give %player% gen amethyst 2'
         - 'gi give ARMOR iron_chestplate_p2 %player% 1 source:level'
-        - 'genadmin give %player% totem money 1'
-        - 'genpets box %player% random 1'
+        - 'genadmin give %player% buff money 1'
+        - 'genbua box %player% random 1'
   16:
     free:
       name: 'Level %level%'
@@ -448,7 +448,7 @@ levels:
         - 'genadmin give %player% gen nether_star 2'
         - 'genadmin give %player% turret iron 1'
         - 'genadmin give %player% tactical generator-upgrade-token 1'
-        - 'genpets box %player% random 2'
+        - 'genbua box %player% random 2'
   20:
     free:
       name: 'Level %level%'
@@ -460,7 +460,7 @@ levels:
       commands:
         - 'genadmin give %player% gen amethyst 3'
         - 'genadmin give %player% block tuff 32'
-        - 'genpets box %player% random 1'
+        - 'genbua box %player% random 1'
         - 'genadmin give %player% tactical instant-enchantment-rune 1'
     premium:
       name: 'Level %level% Premium'
@@ -473,7 +473,7 @@ levels:
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
         - 'gi give ARMOR diamond_boots_p3 %player% 1 source:level'
-        - 'genadmin give %player% totem money 2'
+        - 'genadmin give %player% buff money 2'
   21:
     free:
       name: 'Level %level%'
@@ -484,7 +484,7 @@ levels:
       commands:
         - 'gi give ARMOR diamond_helmet_p1 %player% 1 source:level'
         - 'genadmin give %player% gen heart_of_the_sea 1'
-        - 'genadmin give %player% totem strength 1'
+        - 'genadmin give %player% buff strength 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -523,7 +523,7 @@ levels:
       commands:
         - 'genadmin give %player% gen beacon 2'
         - 'gi give SWORD diamond_sword_s3 %player% 1 source:level'
-        - 'genpets box %player% random 2'
+        - 'genbua box %player% random 2'
   23:
     free:
       name: 'Level %level%'
@@ -561,7 +561,7 @@ levels:
         - 'genadmin give %player% gen nether_star 2'
         - 'genadmin give %player% block blackstone 32'
         - 'genadmin give %player% tactical instant-enchantment-rune 2'
-        - 'genadmin give %player% totem money 1'
+        - 'genadmin give %player% buff money 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -588,7 +588,7 @@ levels:
         - 'gi give PICKAXE diamond %player% 1 source:level'
         - 'genadmin give %player% block end_stone 8'
         - 'genadmin give %player% gen beacon 1'
-        - 'genpets box %player% random 1'
+        - 'genbua box %player% random 1'
     premium:
       name: 'Level %level% Premium'
       lore:
@@ -625,7 +625,7 @@ levels:
         - 'gi give ARMOR netherite_helmet_p3 %player% 1 source:level'
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% block blackstone 32'
-        - 'genpets box %player% random 2'
+        - 'genbua box %player% random 2'
   27:
     free:
       name: 'Level %level%'
@@ -666,7 +666,7 @@ levels:
         - 'genadmin give %player% gen beacon 1'
         - 'gi give SWORD diamond_sword_s2 %player% 1 source:level'
         - 'gi give ARMOR diamond_helmet_p2 %player% 1 source:level'
-        - 'genpets box %player% random 2'
+        - 'genbua box %player% random 2'
         - 'genadmin give %player% tactical instant-enchantment-rune 1'
     premium:
       name: 'Level %level% Premium'
@@ -680,5 +680,5 @@ levels:
         - 'gi give ARMOR netherite_chestplate_p4 %player% 1 source:level'
         - 'genadmin give %player% gen turtle 1'
         - 'genadmin give %player% turret golden 1'
-        - 'genpets box %player% random 3'
+        - 'genbua box %player% random 3'
         - 'genadmin give %player% tactical generator-upgrade-token 2'

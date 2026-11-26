@@ -20,3 +20,14 @@ challenges.7.rewards.regen.name~2: '&fx1 &dBùa &fHồi Máu'
 week-bonus.names~2:
   - '&fx1 &#FFB3C1&lRandom Pet Box'
   - '&fx2 &#A64DFFTháp &fThoát Hiểm'
+challenges.4.rewards.mining.commands:
+  - 'genadmin give %player% totem mining 1'
+challenges.6.rewards.strength.commands:
+  - 'genadmin give %player% totem strength 1'
+challenges.7.rewards.money.commands:
+  - 'genadmin give %player% totem money 1'
+challenges.7.rewards.regen.commands:
+  - 'genadmin give %player% totem regen 1'
+week-bonus.commands:
+  - 'genpets box %player% random 1'
+  - 'genadmin give %player% tactical escape-tower 2'

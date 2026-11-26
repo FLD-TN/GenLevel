@@ -36,7 +36,7 @@ challenges:
     rewards:
       gen: { name: '&fx1 &#C3A6FFAmethyst Generator', chance: 100, commands: ['genadmin give %player% gen amethyst 1'] }
       totem: { name: '&fx2 &eTotem of Undying', chance: 100, commands: ['minecraft:give %player% totem_of_undying 2'] }
-      mining: { name: '&fx1 &6Mining &fBuff', chance: 50, commands: ['genadmin give %player% totem mining 1'] }
+      mining: { name: '&fx1 &6Mining &fBuff', chance: 50, commands: ['genadmin give %player% buff mining 1'] }
   5:
     rewards:
       gen: { name: '&fx1 &#6FE3E3Heart of the Sea Generator', chance: 100, commands: ['genadmin give %player% gen heart_of_the_sea 1'] }
@@ -47,12 +47,12 @@ challenges:
       gen: { name: '&fx1 &#6FE3E3Heart of the Sea Generator', chance: 100, commands: ['genadmin give %player% gen heart_of_the_sea 1'] }
       gen2: { name: '&fx1 &#C3A6FFAmethyst Generator', chance: 100, commands: ['genadmin give %player% gen amethyst 1'] }
       block: { name: '&fx16 &#C3A6FFPurple Concrete', chance: 100, commands: ['genadmin give %player% block purple_concrete 16'] }
-      strength: { name: '&fx1 &cStrength &fBuff', chance: 50, commands: ['genadmin give %player% totem strength 1'] }
+      strength: { name: '&fx1 &cStrength &fBuff', chance: 50, commands: ['genadmin give %player% buff strength 1'] }
   7:
     rewards:
       gen: { name: '&fx1 &#B8B8D1Nether Star Generator', chance: 100, commands: ['genadmin give %player% gen nether_star 1'] }
-      money: { name: '&fx1 &aMoney &fBuff', chance: 100, commands: ['genadmin give %player% totem money 1'] }
-      regen: { name: '&fx1 &dRegen &fBuff', chance: 50, commands: ['genadmin give %player% totem regen 1'] }
+      money: { name: '&fx1 &aMoney &fBuff', chance: 100, commands: ['genadmin give %player% buff money 1'] }
+      regen: { name: '&fx1 &dRegen &fBuff', chance: 50, commands: ['genadmin give %player% buff regen 1'] }
 
 # Thêm khi nhận quà thử thách 7 (xong cả vòng 7 ngày). names = dòng hiện trong menu ở ô thử thách 7.
 week-bonus:
@@ -60,5 +60,5 @@ week-bonus:
     - '&fx1 &#FFB3C1&lHộp Bùa Ngẫu Nhiên'
     - '&fx2 &#A64DFFTháp &fThoát Hiểm'
   commands:
-    - 'genpets box %player% random 1'
+    - 'genbua box %player% random 1'
     - 'genadmin give %player% tactical escape-tower 2'
