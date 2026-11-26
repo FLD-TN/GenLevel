@@ -13,3 +13,10 @@ challenges.7.rewards.regen.name: '&fx1 &dRegeneration &fTotem'
 week-bonus.names:
   - '&fx1 &#FFB3C1&lRandom Pet Box'
   - '&fx2 &#A64DFFEscape &fTower'
+challenges.4.rewards.mining.name~2: '&fx1 &6Bùa &fThợ Mỏ'
+challenges.6.rewards.strength.name~2: '&fx1 &cBùa &fSức Mạnh'
+challenges.7.rewards.money.name~2: '&fx1 &aBùa &fTài Lộc'
+challenges.7.rewards.regen.name~2: '&fx1 &dBùa &fHồi Máu'
+week-bonus.names~2:
+  - '&fx1 &#FFB3C1&lRandom Pet Box'
+  - '&fx2 &#A64DFFTháp &fThoát Hiểm'

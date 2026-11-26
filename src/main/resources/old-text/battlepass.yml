@@ -569,3 +569,103 @@ levels.28.premium.lore~2:
   - '&fx1 &#F5C542Golden Turret'
   - '&fx3 &#FFB3C1Random Pet Box'
   - '&fx2 &#55FF55Generator Upgrade &fToken'
+levels.5.free.lore~3:
+  - '&fx2 &#FF8A8ARedstone Block Generator'
+  - '&fx1 &7Chainmail Leggings &f(Prot II)'
+  - '&fx16 &#FF6B6BRed Concrete Blocks'
+  - '&fx1 &6Bùa &fThợ Mỏ'
+levels.5.premium.lore~3:
+  - '&fx1 &#7FDBFFDiamond Generator'
+  - '&fx32 &#FFD166Yellow Concrete Blocks'
+  - '&fx1 &6Bùa &fThợ Mỏ'
+  - '&fx1 &9RPG &fBomb'
+levels.12.premium.lore~3:
+  - '&fx2 &#F2EDE4Quartz Generator'
+  - '&fx1 &#F5C542Golden Pickaxe'
+  - '&fx1 &cBùa &fSức Mạnh'
+levels.13.free.lore~3:
+  - '&fx1 &eGolden Chestplate &f(Prot I)'
+  - '&fx1 &eGolden Leggings &f(Prot I)'
+  - '&fx1 &#7CFC9AEmerald Block Generator'
+  - '&fx1 &#9AB8E0Bùa &fSuy Yếu'
+levels.14.premium.lore~3:
+  - '&fx2 &#F2EDE4Quartz Block Generator'
+  - '&fx1 &#B4B4B4Stone Turret'
+  - '&fx2 &6Grenade &fBomb'
+  - '&fx1 &dBùa &fHồi Máu'
+levels.15.premium.lore~3:
+  - '&fx2 &#C3A6FFAmethyst Generator'
+  - '&fx1 &fIron Chestplate &f(Prot II)'
+  - '&fx1 &aBùa &fTài Lộc'
+  - '&fx1 &#FFB3C1Random Pet Box'
+levels.20.premium.lore~3:
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx1 &bDiamond Boots &f(Prot III)'
+  - '&fx2 &aBùa &fTài Lộc'
+levels.21.free.lore~3:
+  - '&fx1 &bDiamond Helmet &f(Prot I)'
+  - '&fx1 &#6FE3E3Heart of the Sea Generator'
+  - '&fx1 &cBùa &fSức Mạnh'
+levels.24.free.lore~3:
+  - '&fx2 &#B8B8D1Nether Star Generator'
+  - '&fx32 &8Blackstone Blocks'
+  - '&fx2 &#B57BFFRune &fPhù Phép'
+  - '&fx1 &aBùa &fTài Lộc'
+levels.10.free.lore~2:
+  - '&fx2 &#7FDBFFDiamond Block Generator'
+  - '&fx1 &#FFB3C1Random Pet Box'
+  - '&fx32 &#7CFC9ALime Concrete Blocks'
+levels.10.premium.lore~2:
+  - '&fx2 &#7CFC9AEmerald Block Generator'
+  - '&fx1 &eGolden Sword &f(Sharpness II)'
+  - '&fx2 &#FFB3C1Random Pet Box'
+levels.15.free.lore~2:
+  - '&fx1 &fIron Helmet &f(Prot I)'
+  - '&fx1 &fIron Boots &f(Prot I)'
+  - '&fx1 &#F2EDE4Quartz Generator'
+  - '&fx1 &#FFB3C1Random Pet Box'
+levels.15.premium.lore~4:
+  - '&fx2 &#C3A6FFAmethyst Generator'
+  - '&fx1 &fIron Chestplate &f(Prot II)'
+  - '&fx1 &aMoney &fBuff'
+  - '&fx1 &#FFB3C1Random Pet Box'
+levels.19.premium.lore~3:
+  - '&fx2 &#B8B8D1Nether Star Generator'
+  - '&fx1 &#E8E8E8Iron Turret'
+  - '&fx1 &#55FF55Phiếu Nâng Cấp &fGenerators'
+  - '&fx2 &#FFB3C1Random Pet Box'
+levels.20.free.lore~3:
+  - '&fx3 &#C3A6FFAmethyst Generator'
+  - '&fx32 &7Tuff Blocks'
+  - '&fx1 &#FFB3C1Random Pet Box'
+  - '&fx1 &#B57BFFRune &fPhù Phép'
+levels.22.premium.lore~2:
+  - '&fx2 &#9BF6FFBeacon Generator'
+  - '&fx1 &bDiamond Sword &f(Sharpness III)'
+  - '&fx2 &#FFB3C1Random Pet Box'
+levels.25.free.lore~2:
+  - '&fx1 &bDiamond Chestplate &f(Prot II)'
+  - '&fx1 &bDiamond Leggings &f(Prot II)'
+  - '&fx1 &#4EE2ECDiamond Pickaxe'
+  - '&fx8 &#F2EDC4End Stone Blocks'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#FFB3C1Random Pet Box'
+levels.26.premium.lore~2:
+  - '&fx1 &cNetherite Helmet &f(Prot III)'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx32 &8Blackstone Blocks'
+  - '&fx2 &#FFB3C1Random Pet Box'
+levels.28.free.lore~3:
+  - '&fx2 &#E056FDDragon Egg Generator'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &bDiamond Sword &f(Sharpness II)'
+  - '&fx1 &bDiamond Helmet &f(Prot II)'
+  - '&fx2 &#FFB3C1Random Pet Box'
+  - '&fx1 &#B57BFFRune &fPhù Phép'
+levels.28.premium.lore~3:
+  - '&fx1 &cNetherite Chestplate &f(Prot IV)'
+  - '&fx1 &#8DE08ATurtle Generator'
+  - '&fx1 &#F5C542Golden Turret'
+  - '&fx3 &#FFB3C1Random Pet Box'
+  - '&fx2 &#55FF55Phiếu Nâng Cấp &fGenerators'
