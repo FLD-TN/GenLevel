@@ -26,7 +26,7 @@ challenges:
     rewards:
       gen: { name: '&fx2 &#F2EDE4Quartz Generator', chance: 100, commands: ['genadmin give %player% gen quartz 2'] }
       gapple: { name: '&fx4 &eGolden Apple', chance: 100, commands: ['minecraft:give %player% golden_apple 4'] }
-      smoke: { name: '&fx2 &#BFC7D5Smoke Bomb', chance: 50, commands: ['genadmin give %player% tactical smoke-bomb 2'] }
+      smoke: { name: '&fx2 &#BFC7D5Bom Khói', chance: 50, commands: ['genadmin give %player% tactical smoke-bomb 2'] }
   3:
     rewards:
       gen: { name: '&fx2 &#F2EDE4Quartz Block Generator', chance: 100, commands: ['genadmin give %player% gen quartz_block 2'] }
@@ -36,29 +36,29 @@ challenges:
     rewards:
       gen: { name: '&fx1 &#C3A6FFAmethyst Generator', chance: 100, commands: ['genadmin give %player% gen amethyst 1'] }
       totem: { name: '&fx2 &eTotem of Undying', chance: 100, commands: ['minecraft:give %player% totem_of_undying 2'] }
-      mining: { name: '&fx1 &6Mining &fTotem', chance: 50, commands: ['genadmin give %player% totem mining 1'] }
+      mining: { name: '&fx1 &6Bùa &fThợ Mỏ', chance: 50, commands: ['genadmin give %player% totem mining 1'] }
   5:
     rewards:
       gen: { name: '&fx1 &#6FE3E3Heart of the Sea Generator', chance: 100, commands: ['genadmin give %player% gen heart_of_the_sea 1'] }
-      wall: { name: '&fx2 &cDefense &fWall', chance: 100, commands: ['genadmin give %player% tactical defence-wall 2'] }
+      wall: { name: '&fx2 &cTường &fChắn', chance: 100, commands: ['genadmin give %player% tactical defence-wall 2'] }
       c4: { name: '&fx2 &c&lC4', chance: 50, commands: ['genadmin give %player% bomb c4 2'] }
   6:
     rewards:
       gen: { name: '&fx1 &#6FE3E3Heart of the Sea Generator', chance: 100, commands: ['genadmin give %player% gen heart_of_the_sea 1'] }
       gen2: { name: '&fx1 &#C3A6FFAmethyst Generator', chance: 100, commands: ['genadmin give %player% gen amethyst 1'] }
       block: { name: '&fx16 &#C3A6FFPurple Concrete', chance: 100, commands: ['genadmin give %player% block purple_concrete 16'] }
-      strength: { name: '&fx1 &cStrength &fTotem', chance: 50, commands: ['genadmin give %player% totem strength 1'] }
+      strength: { name: '&fx1 &cBùa &fSức Mạnh', chance: 50, commands: ['genadmin give %player% totem strength 1'] }
   7:
     rewards:
       gen: { name: '&fx1 &#B8B8D1Nether Star Generator', chance: 100, commands: ['genadmin give %player% gen nether_star 1'] }
-      money: { name: '&fx1 &aMoney &fTotem', chance: 100, commands: ['genadmin give %player% totem money 1'] }
-      regen: { name: '&fx1 &dRegeneration &fTotem', chance: 50, commands: ['genadmin give %player% totem regen 1'] }
+      money: { name: '&fx1 &aBùa &fTài Lộc', chance: 100, commands: ['genadmin give %player% totem money 1'] }
+      regen: { name: '&fx1 &dBùa &fHồi Máu', chance: 50, commands: ['genadmin give %player% totem regen 1'] }
 
 # Thêm khi nhận quà thử thách 7 (xong cả vòng 7 ngày). names = dòng hiện trong menu ở ô thử thách 7.
 week-bonus:
   names:
     - '&fx1 &#FFB3C1&lRandom Pet Box'
-    - '&fx2 &#A64DFFEscape &fTower'
+    - '&fx2 &#A64DFFTháp &fThoát Hiểm'
   commands:
     - 'genpets box %player% random 1'
     - 'genadmin give %player% tactical escape-tower 2'

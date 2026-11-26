@@ -103,7 +103,7 @@ levels:
       lore:
         - '&fx1 &#E3A27ACopper Chestplate &f(Prot II)'
         - '&fx1 &#7A9CFFLapis Block Generator'
-        - '&fx2 &#BFC7D5Smoke Bomb'
+        - '&fx2 &#BFC7D5Bom Khói'
       commands:
         - 'gi give ARMOR copper_chestplate_p2 %player% 1 source:level'
         - 'genadmin give %player% gen lapis_block 1'
@@ -115,7 +115,7 @@ levels:
         - '&fx2 &#FF8A8ARedstone Block Generator'
         - '&fx1 &7Chainmail Leggings &f(Prot II)'
         - '&fx16 &#FF6B6BRed Concrete Blocks'
-        - '&fx1 &6Mining &fTotem'
+        - '&fx1 &6Bùa &fThợ Mỏ'
       commands:
         - 'genadmin give %player% gen redstone_block 2'
         - 'gi give ARMOR chainmail_leggings_p2 %player% 1 source:level'
@@ -126,7 +126,7 @@ levels:
       lore:
         - '&fx1 &#7FDBFFDiamond Generator'
         - '&fx32 &#FFD166Yellow Concrete Blocks'
-        - '&fx1 &6Mining &fTotem'
+        - '&fx1 &6Bùa &fThợ Mỏ'
         - '&fx1 &9RPG &fBomb'
       commands:
         - 'genadmin give %player% gen diamond 1'
@@ -172,7 +172,7 @@ levels:
       lore:
         - '&fx1 &#7CFC9AEmerald Generator'
         - '&fx1 &#E3A27ACopper Leggings &f(Prot II)'
-        - '&fx1 &#A64DFFEscape &fTower'
+        - '&fx1 &#A64DFFTháp &fThoát Hiểm'
       commands:
         - 'genadmin give %player% gen emerald 1'
         - 'gi give ARMOR copper_leggings_p2 %player% 1 source:level'
@@ -285,7 +285,7 @@ levels:
       lore:
         - '&fx2 &#F2EDE4Quartz Generator'
         - '&fx1 &#F5C542Golden Pickaxe'
-        - '&fx1 &cStrength &fTotem'
+        - '&fx1 &cBùa &fSức Mạnh'
       commands:
         - 'genadmin give %player% gen quartz 2'
         - 'gi give PICKAXE golden %player% 1 source:level'
@@ -297,7 +297,7 @@ levels:
         - '&fx1 &eGolden Chestplate &f(Prot I)'
         - '&fx1 &eGolden Leggings &f(Prot I)'
         - '&fx1 &#7CFC9AEmerald Block Generator'
-        - '&fx1 &#9AB8E0Weakness &fTotem'
+        - '&fx1 &#9AB8E0Bùa &fSuy Yếu'
       commands:
         - 'gi give ARMOR golden_chestplate_p1 %player% 1 source:level'
         - 'gi give ARMOR golden_leggings_p1 %player% 1 source:level'
@@ -332,7 +332,7 @@ levels:
         - '&fx2 &#F2EDE4Quartz Block Generator'
         - '&fx1 &#B4B4B4Stone Turret'
         - '&fx2 &6Grenade &fBomb'
-        - '&fx1 &dRegeneration &fTotem'
+        - '&fx1 &dBùa &fHồi Máu'
       commands:
         - 'genadmin give %player% gen quartz_block 2'
         - 'genadmin give %player% turret stone 1'
@@ -356,7 +356,7 @@ levels:
       lore:
         - '&fx2 &#C3A6FFAmethyst Generator'
         - '&fx1 &fIron Chestplate &f(Prot II)'
-        - '&fx1 &aMoney &fTotem'
+        - '&fx1 &aBùa &fTài Lộc'
         - '&fx1 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen amethyst 2'
@@ -402,7 +402,7 @@ levels:
       lore:
         - '&fx2 &#6FE3E3Heart of the Sea Generator'
         - '&fx1 &fIron Sword &f(Sharpness III)'
-        - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+        - '&fx1 &#B57BFFRune &fPhù Phép'
       commands:
         - 'genadmin give %player% gen heart_of_the_sea 2'
         - 'gi give SWORD iron_sword_s3 %player% 1 source:level'
@@ -423,7 +423,7 @@ levels:
       lore:
         - '&fx1 &bDiamond Helmet &f(Prot II)'
         - '&fx2 &#6FE3E3Heart of the Sea Generator'
-        - '&fx1 &#5555FFBlock Strength &fBomb'
+        - '&fx1 &#5555FFBom &fGia Cố'
       commands:
         - 'gi give ARMOR diamond_helmet_p2 %player% 1 source:level'
         - 'genadmin give %player% gen heart_of_the_sea 2'
@@ -442,7 +442,7 @@ levels:
       lore:
         - '&fx2 &#B8B8D1Nether Star Generator'
         - '&fx1 &#E8E8E8Iron Turret'
-        - '&fx1 &#55FF55Generator Upgrade &fToken'
+        - '&fx1 &#55FF55Phiếu Nâng Cấp &fGenerators'
         - '&fx2 &#FFB3C1Random Pet Box'
       commands:
         - 'genadmin give %player% gen nether_star 2'
@@ -456,7 +456,7 @@ levels:
         - '&fx3 &#C3A6FFAmethyst Generator'
         - '&fx32 &7Tuff Blocks'
         - '&fx1 &#FFB3C1Random Pet Box'
-        - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+        - '&fx1 &#B57BFFRune &fPhù Phép'
       commands:
         - 'genadmin give %player% gen amethyst 3'
         - 'genadmin give %player% block tuff 32'
@@ -468,7 +468,7 @@ levels:
         - '&fx1 &#9BF6FFBeacon Generator'
         - '&fx1 &#B8B8D1Nether Star Generator'
         - '&fx1 &bDiamond Boots &f(Prot III)'
-        - '&fx2 &aMoney &fTotem'
+        - '&fx2 &aBùa &fTài Lộc'
       commands:
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
@@ -480,7 +480,7 @@ levels:
       lore:
         - '&fx1 &bDiamond Helmet &f(Prot I)'
         - '&fx1 &#6FE3E3Heart of the Sea Generator'
-        - '&fx1 &cStrength &fTotem'
+        - '&fx1 &cBùa &fSức Mạnh'
       commands:
         - 'gi give ARMOR diamond_helmet_p1 %player% 1 source:level'
         - 'genadmin give %player% gen heart_of_the_sea 1'
@@ -493,7 +493,7 @@ levels:
         - '&fx1 &bDiamond Chestplate &f(Prot III)'
         - '&fx16 &8Blackstone Blocks'
         - '&fx2 &#55FFFFDrill &fBomb'
-        - '&fx2 &cDefense &fWall'
+        - '&fx2 &cTường &fChắn'
       commands:
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
@@ -507,8 +507,8 @@ levels:
       lore:
         - '&fx2 &#6FE3E3Heart of the Sea Generator'
         - '&fx16 &8Blackstone Blocks'
-        - '&fx2 &cDefense &fWall'
-        - '&fx2 &cCorner &fBunker'
+        - '&fx2 &cTường &fChắn'
+        - '&fx2 &cTường &fGóc L'
       commands:
         - 'genadmin give %player% gen heart_of_the_sea 2'
         - 'genadmin give %player% block blackstone 16'
@@ -555,8 +555,8 @@ levels:
       lore:
         - '&fx2 &#B8B8D1Nether Star Generator'
         - '&fx32 &8Blackstone Blocks'
-        - '&fx2 &fInstant &#B57BFFEnchantment Rune'
-        - '&fx1 &aMoney &fTotem'
+        - '&fx2 &#B57BFFRune &fPhù Phép'
+        - '&fx1 &aBùa &fTài Lộc'
       commands:
         - 'genadmin give %player% gen nether_star 2'
         - 'genadmin give %player% block blackstone 32'
@@ -596,8 +596,8 @@ levels:
         - '&fx1 &#E056FDDragon Egg Generator'
         - '&fx1 &#9BF6FFBeacon Generator'
         - '&fx1 &#B8B8D1Nether Star Generator'
-        - '&fx2 &#55FF55Generator Upgrade &fToken'
-        - '&fx1 &#5555FFBlock Strength &fBomb'
+        - '&fx2 &#55FF55Phiếu Nâng Cấp &fGenerators'
+        - '&fx1 &#5555FFBom &fGia Cố'
       commands:
         - 'genadmin give %player% turret golden 1'
         - 'genadmin give %player% gen dragon_egg 1'
@@ -634,7 +634,7 @@ levels:
         - '&fx1 &#9BF6FFBeacon Generator'
         - '&fx1 &#B8B8D1Nether Star Generator'
         - '&fx8 &#F2EDC4End Stone Blocks'
-        - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+        - '&fx1 &#B57BFFRune &fPhù Phép'
       commands:
         - 'genadmin give %player% gen dragon_egg 1'
         - 'genadmin give %player% gen beacon 1'
@@ -660,7 +660,7 @@ levels:
         - '&fx1 &bDiamond Sword &f(Sharpness II)'
         - '&fx1 &bDiamond Helmet &f(Prot II)'
         - '&fx2 &#FFB3C1Random Pet Box'
-        - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+        - '&fx1 &#B57BFFRune &fPhù Phép'
       commands:
         - 'genadmin give %player% gen dragon_egg 2'
         - 'genadmin give %player% gen beacon 1'
@@ -675,7 +675,7 @@ levels:
         - '&fx1 &#8DE08ATurtle Generator'
         - '&fx1 &#F5C542Golden Turret'
         - '&fx3 &#FFB3C1Random Pet Box'
-        - '&fx2 &#55FF55Generator Upgrade &fToken'
+        - '&fx2 &#55FF55Phiếu Nâng Cấp &fGenerators'
       commands:
         - 'gi give ARMOR netherite_chestplate_p4 %player% 1 source:level'
         - 'genadmin give %player% gen turtle 1'

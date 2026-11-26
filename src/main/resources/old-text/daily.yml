@@ -4,3 +4,12 @@ days:
     rewards:
       mining:
         name: 1x &6Mining &fTotem (5m | Personal)
+challenges.2.rewards.smoke.name: '&fx2 &#BFC7D5Smoke Bomb'
+challenges.4.rewards.mining.name: '&fx1 &6Mining &fTotem'
+challenges.5.rewards.wall.name: '&fx2 &cDefense &fWall'
+challenges.6.rewards.strength.name: '&fx1 &cStrength &fTotem'
+challenges.7.rewards.money.name: '&fx1 &aMoney &fTotem'
+challenges.7.rewards.regen.name: '&fx1 &dRegeneration &fTotem'
+week-bonus.names:
+  - '&fx1 &#FFB3C1&lRandom Pet Box'
+  - '&fx2 &#A64DFFEscape &fTower'

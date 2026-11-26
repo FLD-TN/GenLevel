@@ -462,3 +462,110 @@ levels:
       commands:
       - genadmin give %player% turret diamond 1
       - genadmin give %player% block blackstone 32
+levels.4.premium.lore~2:
+  - '&fx1 &#E3A27ACopper Chestplate &f(Prot II)'
+  - '&fx1 &#7A9CFFLapis Block Generator'
+  - '&fx2 &#BFC7D5Smoke Bomb'
+levels.5.free.lore~2:
+  - '&fx2 &#FF8A8ARedstone Block Generator'
+  - '&fx1 &7Chainmail Leggings &f(Prot II)'
+  - '&fx16 &#FF6B6BRed Concrete Blocks'
+  - '&fx1 &6Mining &fTotem'
+levels.5.premium.lore~2:
+  - '&fx1 &#7FDBFFDiamond Generator'
+  - '&fx32 &#FFD166Yellow Concrete Blocks'
+  - '&fx1 &6Mining &fTotem'
+  - '&fx1 &9RPG &fBomb'
+levels.7.premium.lore~2:
+  - '&fx1 &#7CFC9AEmerald Generator'
+  - '&fx1 &#E3A27ACopper Leggings &f(Prot II)'
+  - '&fx1 &#A64DFFEscape &fTower'
+levels.12.premium.lore~2:
+  - '&fx2 &#F2EDE4Quartz Generator'
+  - '&fx1 &#F5C542Golden Pickaxe'
+  - '&fx1 &cStrength &fTotem'
+levels.13.free.lore~2:
+  - '&fx1 &eGolden Chestplate &f(Prot I)'
+  - '&fx1 &eGolden Leggings &f(Prot I)'
+  - '&fx1 &#7CFC9AEmerald Block Generator'
+  - '&fx1 &#9AB8E0Weakness &fTotem'
+levels.14.premium.lore~2:
+  - '&fx2 &#F2EDE4Quartz Block Generator'
+  - '&fx1 &#B4B4B4Stone Turret'
+  - '&fx2 &6Grenade &fBomb'
+  - '&fx1 &dRegeneration &fTotem'
+levels.15.premium.lore~2:
+  - '&fx2 &#C3A6FFAmethyst Generator'
+  - '&fx1 &fIron Chestplate &f(Prot II)'
+  - '&fx1 &aMoney &fTotem'
+  - '&fx1 &#FFB3C1Random Pet Box'
+levels.17.premium.lore~2:
+  - '&fx2 &#6FE3E3Heart of the Sea Generator'
+  - '&fx1 &fIron Sword &f(Sharpness III)'
+  - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+levels.18.premium.lore~2:
+  - '&fx1 &bDiamond Helmet &f(Prot II)'
+  - '&fx2 &#6FE3E3Heart of the Sea Generator'
+  - '&fx1 &#5555FFBlock Strength &fBomb'
+levels.19.premium.lore~2:
+  - '&fx2 &#B8B8D1Nether Star Generator'
+  - '&fx1 &#E8E8E8Iron Turret'
+  - '&fx1 &#55FF55Generator Upgrade &fToken'
+  - '&fx2 &#FFB3C1Random Pet Box'
+levels.20.free.lore~2:
+  - '&fx3 &#C3A6FFAmethyst Generator'
+  - '&fx32 &7Tuff Blocks'
+  - '&fx1 &#FFB3C1Random Pet Box'
+  - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+levels.20.premium.lore~2:
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx1 &bDiamond Boots &f(Prot III)'
+  - '&fx2 &aMoney &fTotem'
+levels.21.free.lore~2:
+  - '&fx1 &bDiamond Helmet &f(Prot I)'
+  - '&fx1 &#6FE3E3Heart of the Sea Generator'
+  - '&fx1 &cStrength &fTotem'
+levels.21.premium.lore~2:
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx1 &bDiamond Chestplate &f(Prot III)'
+  - '&fx16 &8Blackstone Blocks'
+  - '&fx2 &#55FFFFDrill &fBomb'
+  - '&fx2 &cDefense &fWall'
+levels.22.free.lore~2:
+  - '&fx2 &#6FE3E3Heart of the Sea Generator'
+  - '&fx16 &8Blackstone Blocks'
+  - '&fx2 &cDefense &fWall'
+  - '&fx2 &cCorner &fBunker'
+levels.24.free.lore~2:
+  - '&fx2 &#B8B8D1Nether Star Generator'
+  - '&fx32 &8Blackstone Blocks'
+  - '&fx2 &fInstant &#B57BFFEnchantment Rune'
+  - '&fx1 &aMoney &fTotem'
+levels.25.premium.lore~2:
+  - '&fx1 &#F5C542Golden Turret'
+  - '&fx1 &#E056FDDragon Egg Generator'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx2 &#55FF55Generator Upgrade &fToken'
+  - '&fx1 &#5555FFBlock Strength &fBomb'
+levels.27.free.lore~2:
+  - '&fx1 &#E056FDDragon Egg Generator'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx8 &#F2EDC4End Stone Blocks'
+  - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+levels.28.free.lore~2:
+  - '&fx2 &#E056FDDragon Egg Generator'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &bDiamond Sword &f(Sharpness II)'
+  - '&fx1 &bDiamond Helmet &f(Prot II)'
+  - '&fx2 &#FFB3C1Random Pet Box'
+  - '&fx1 &fInstant &#B57BFFEnchantment Rune'
+levels.28.premium.lore~2:
+  - '&fx1 &cNetherite Chestplate &f(Prot IV)'
+  - '&fx1 &#8DE08ATurtle Generator'
+  - '&fx1 &#F5C542Golden Turret'
+  - '&fx3 &#FFB3C1Random Pet Box'
+  - '&fx2 &#55FF55Generator Upgrade &fToken'
