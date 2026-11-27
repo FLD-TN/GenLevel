@@ -764,3 +764,29 @@ levels.28.premium.commands~2:
   - 'genadmin give %player% turret golden 1'
   - 'genpets box %player% random 3'
   - 'genadmin give %player% tactical generator-upgrade-token 2'
+levels.14.premium.lore~4:
+  - '&fx2 &#F2EDE4Quartz Block Generator'
+  - '&fx1 &#B4B4B4Stone Turret'
+  - '&fx2 &6Grenade &fBomb'
+  - '&fx1 &dRegen &fBuff'
+levels.16.free.lore~2:
+  - '&fx2 &#F2EDE4Quartz Generator'
+  - '&fx1 &fIron Sword &f(Sharpness I)'
+  - '&fx2 &6Grenade &fBomb'
+levels.21.premium.lore~3:
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx1 &#B8B8D1Nether Star Generator'
+  - '&fx1 &bDiamond Chestplate &f(Prot III)'
+  - '&fx16 &8Blackstone Blocks'
+  - '&fx2 &#55FFFFDrill &fBomb'
+  - '&fx2 &cTường &fChắn'
+levels.23.premium.lore~2:
+  - '&fx1 &#F5C542Golden Turret'
+  - '&fx1 &#9BF6FFBeacon Generator'
+  - '&fx2 &#B8B8D1Nether Star Generator'
+  - '&fx4 &#F2EDC4End Stone Blocks'
+  - '&fx2 &cNuke &fBomb'
+levels.27.premium.lore~2:
+  - '&fx1 &#8DE08ATurtle Generator'
+  - '&fx1 &#F5C542Golden Turret'
+  - '&fx2 &cNuke &fBomb'

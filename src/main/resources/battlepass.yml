@@ -331,7 +331,7 @@ levels:
       lore:
         - '&fx2 &#F2EDE4Quartz Block Generator'
         - '&fx1 &#B4B4B4Stone Turret'
-        - '&fx2 &6Grenade &fBomb'
+        - '&fx2 &6&lLựu Đạn'
         - '&fx1 &dRegen &fBuff'
       commands:
         - 'genadmin give %player% gen quartz_block 2'
@@ -369,7 +369,7 @@ levels:
       lore:
         - '&fx2 &#F2EDE4Quartz Generator'
         - '&fx1 &fIron Sword &f(Sharpness I)'
-        - '&fx2 &6Grenade &fBomb'
+        - '&fx2 &6&lLựu Đạn'
       commands:
         - 'genadmin give %player% gen quartz 2'
         - 'gi give SWORD iron_sword_s1 %player% 1 source:level'
@@ -492,7 +492,7 @@ levels:
         - '&fx1 &#B8B8D1Nether Star Generator'
         - '&fx1 &bDiamond Chestplate &f(Prot III)'
         - '&fx16 &8Blackstone Blocks'
-        - '&fx2 &#55FFFFDrill &fBomb'
+        - '&fx2 &#55FFFF&lMũi Khoan'
         - '&fx2 &cTường &fChắn'
       commands:
         - 'genadmin give %player% gen beacon 1'
@@ -542,7 +542,7 @@ levels:
         - '&fx1 &#9BF6FFBeacon Generator'
         - '&fx2 &#B8B8D1Nether Star Generator'
         - '&fx4 &#F2EDC4End Stone Blocks'
-        - '&fx2 &cNuke &fBomb'
+        - '&fx2 &c&lBom Hạt Nhân'
       commands:
         - 'genadmin give %player% turret golden 1'
         - 'genadmin give %player% gen beacon 1'
@@ -646,7 +646,7 @@ levels:
       lore:
         - '&fx1 &#8DE08ATurtle Generator'
         - '&fx1 &#F5C542Golden Turret'
-        - '&fx2 &cNuke &fBomb'
+        - '&fx2 &c&lBom Hạt Nhân'
       commands:
         - 'genadmin give %player% gen turtle 1'
         - 'genadmin give %player% turret golden 1'
