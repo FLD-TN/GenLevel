@@ -1,5 +1,7 @@
 # GenLevel - messages.yml
 prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8) '
+# các khoá gửi không kèm prefix
+no-prefix: [remind-level, remind-daily, level-reward-unlocked, daily-complete]
 
 # %exp%
 exp-gained: '&#7CFC9A+%exp% EXP'
@@ -11,6 +13,11 @@ level-up-title:
   title: '&#FFD166Level %level%'
   subtitle: '&7Lên level'
 max-level: '&#FFD166(!) Đã đạt level tối đa, có thể rebirth trong menu'
+# lên level có quà (Level thường, hoặc Premium khi có pass). %level%
+level-reward-unlocked: '&7(/level) &aBạn đã lên &eLevel %level% &avà mở khoá quà mới!'
+# nhắc khi còn quà chưa nhận (config.yml reminder)
+remind-level: '&7(/level) &aBạn có &equà Level &achưa nhận!'
+remind-daily: '&7(/dailykill) &aBạn có &equà thử thách hạ gục &achưa nhận!'
 # %player% %rebirths%
 rebirth-done: '&#E056FD(!) &f%player% &#E056FDđã rebirth lần &f%rebirths%'
 rebirth-max: '&#FF6B6B✘ Đã rebirth tối đa'
@@ -32,7 +39,7 @@ killstreak-broadcast: '&#FF5555(!) &f%player% &#FF5555đang có chuỗi &f%strea
 # %kills% %target%
 daily-progress: '&#7CFC9AThử thách hạ gục ngày: &f%kills%&7/&f%target%'
 # %challenge% %streak%
-daily-complete: '&#7CFC9A✔ Hoàn thành thử thách hạ gục %challenge% &7(chuỗi %streak% ngày) &#7CFC9A- vào menu để nhận quà'
+daily-complete: '&7(/dailykill) &aBạn đã hoàn thành &ethử thách hạ gục %challenge% &avà mở khoá quà mới!'
 daily-not-ready: '&#FF6B6B✘ Chưa có quà để nhận ở thử thách này'
 # %reward%
 daily-reward: '&#7CFC9A+ %reward%'

@@ -47,3 +47,9 @@ rebirth:
 bounty:
   min: 100000
   tax-percent: 0
+
+# Nhắc nhận quà (như Pika): khi vào máy chủ (sau join-delay-seconds giây) và mỗi minutes phút nếu còn quà chưa nhận
+reminder:
+  enabled: true
+  minutes: 10
+  join-delay-seconds: 5

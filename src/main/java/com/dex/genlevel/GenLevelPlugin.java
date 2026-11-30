@@ -87,6 +87,17 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         daily = new DailyKills(this);
         bounties = new Bounties(this);
         getServer().getPluginManager().registerEvents(this, this);
+        // reminder of unclaimed level / daily kill rewards (owner 30/11/2026): on join and every reminder.minutes
+        getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+                Player p = event.getPlayer();
+                getServer().getScheduler().runTaskLater(GenLevelPlugin.this, () -> remind(p),
+                        Math.max(1, cfg.integer("reminder.join-delay-seconds", 5)) * 20L);
+            }
+        }, this);
+        long every = Math.max(1, cfg.integer("reminder.minutes", 10)) * 1200L;
+        getServer().getScheduler().runTaskTimer(this, () -> getServer().getOnlinePlayers().forEach(this::remind), every, every);
         for (var e : java.util.Map.<String, org.bukkit.command.TabExecutor>of("bounty", bounties).entrySet()) {
             var pc = getCommand(e.getKey());
             if (pc != null) {
@@ -245,8 +256,19 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         for (int lv = from + 1; lv <= r.level(); lv++) levelUp(p, lv);
     }
 
+    /** "(/level) ..." / "(/dailykill) ..." while rewards wait. */
+    private void remind(Player p) {
+        if (!p.isOnline() || !cfg.bool("reminder.enabled", true)) return;
+        if (claimable(p) > 0) messages.send(p, "remind-level");
+        if (daily != null && !daily.pending(p.getUniqueId()).isEmpty()) messages.send(p, "remind-daily");
+    }
+
     private void levelUp(Player p, int level) {
         messages.send(p, "level-up", "level", level);
+        // a level with a reward of the pass (free, or premium for a pass owner)
+        if (free.containsKey(level) || (premium.containsKey(level) && premium(p))) {
+            messages.send(p, "level-reward-unlocked", "level", level);
+        }
         messages.title(p, "level-up-title", "level", level);
         p.playSound(p.getLocation(), "minecraft:entity.player.levelup", 1f, 1f);
         for (String c : cfg.list("levels.every-level-commands")) run(c, p, level);
