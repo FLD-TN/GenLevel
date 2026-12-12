@@ -40,6 +40,10 @@ rebirth:
   max: 10
   # Rebirth thì BattlePass nhận lại từ đầu
   reset-pass: true
+  # Phải nhận hết quà Level (thường, và Premium nếu có pass) mới được rebirth
+  require-all-claimed: true
+  # /rebirth gõ lại trong số giây này để xác nhận (0 = không cần xác nhận)
+  confirm-seconds: 15
   # Thưởng khi rebirth (%player% %rebirths%)
   commands: []
 

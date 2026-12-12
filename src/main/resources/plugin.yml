@@ -12,6 +12,10 @@ commands:
     description: Xem level
     usage: /level [người]
     aliases: [lv]
+  rebirth:
+    description: Tái sinh về Level 1 (cần Level tối đa và nhận hết quà)
+    usage: /rebirth
+    aliases: [taisinh]
   bounty:
     description: Place a bounty on a player
     usage: /bounty <player> <amount>

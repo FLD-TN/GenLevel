@@ -28,16 +28,42 @@ public final class LevelCommand implements TabExecutor {
         s.sendMessage(Text.color(t));
     }
 
+    /** Players who typed /rebirth once: the second /rebirth before this time (ms) does it. */
+    private final java.util.Map<java.util.UUID, Long> confirm = new java.util.HashMap<>();
+
+    private void rebirth(Player p) {
+        GenLevelPlugin.RebirthResult why = plugin.canRebirth(p);
+        if (why == GenLevelPlugin.RebirthResult.OK) {
+            Long until = confirm.get(p.getUniqueId());
+            int seconds = Math.max(0, plugin.cfg().integer("rebirth.confirm-seconds", 15));
+            if (seconds > 0 && (until == null || until < System.currentTimeMillis())) {
+                confirm.put(p.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
+                plugin.messages().send(p, "rebirth-confirm", "seconds", seconds,
+                        "rebirths", plugin.store().get(p.getUniqueId()).rebirths + 1);
+                return;
+            }
+            confirm.remove(p.getUniqueId());
+            why = plugin.rebirth(p);
+        }
+        switch (why) {
+            case NOT_MAX -> plugin.messages().send(p, "rebirth-not-max", "max", plugin.math().maxLevel());
+            case UNCLAIMED -> plugin.messages().send(p, "rebirth-unclaimed", "count", plugin.claimable(p));
+            case MAX_REBIRTHS -> plugin.messages().send(p, "rebirth-max");
+            default -> { }
+        }
+    }
+
     @Override
     public boolean onCommand(CommandSender s, Command command, String label, String[] a) {
+        if (command.getName().equalsIgnoreCase("rebirth")) {
+            if (s instanceof Player rp) rebirth(rp);
+            else say(s, "&#FF6B6B✘ Chỉ người chơi dùng được lệnh này");
+            return true;
+        }
         if (command.getName().equalsIgnoreCase("level")) {
-            // /level rebirth: back to level 1 at the max level (the Pika menu has no rebirth button)
+            // /level rebirth = /rebirth: back to level 1 at the max level with every reward claimed
             if (a.length > 0 && a[0].equalsIgnoreCase("rebirth") && s instanceof Player rp) {
-                switch (plugin.rebirth(rp)) {
-                    case NOT_MAX -> plugin.messages().send(rp, "rebirth-not-max", "max", plugin.math().maxLevel());
-                    case MAX_REBIRTHS -> plugin.messages().send(rp, "rebirth-max");
-                    default -> { }
-                }
+                rebirth(rp);
                 return true;
             }
             Player target = a.length > 0 ? Bukkit.getPlayerExact(a[0]) : s instanceof Player p ? p : null;

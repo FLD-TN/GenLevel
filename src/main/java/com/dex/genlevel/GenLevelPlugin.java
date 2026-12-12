@@ -106,7 +106,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
             }
         }
         LevelCommand cmd = new LevelCommand(this);
-        for (String c : List.of("level", "genlevel")) {
+        for (String c : List.of("level", "genlevel", "rebirth")) {
             var pc = getCommand(c);
             if (pc != null) {
                 pc.setExecutor(cmd);
@@ -283,13 +283,23 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
 
     // ------------------------------------------------------------------ rebirth / pass
 
-    public enum RebirthResult { OK, NOT_MAX, MAX_REBIRTHS }
+    public enum RebirthResult { OK, NOT_MAX, UNCLAIMED, MAX_REBIRTHS }
 
-    public RebirthResult rebirth(Player p) {
+    /** Why the player cannot rebirth now ({@code OK} = allowed): max level reached and every reward claimed. */
+    public RebirthResult canRebirth(Player p) {
         Store.Data d = store.get(p.getUniqueId());
         if (d.level < math.maxLevel()) return RebirthResult.NOT_MAX;
         int max = cfg.integer("rebirth.max", 10);
         if (max > 0 && d.rebirths >= max) return RebirthResult.MAX_REBIRTHS;
+        // every reward of the pass first (free, and premium for a pass owner) - rebirth wipes them (owner 12/12/2026)
+        if (cfg.bool("rebirth.require-all-claimed", true) && claimable(p) > 0) return RebirthResult.UNCLAIMED;
+        return RebirthResult.OK;
+    }
+
+    public RebirthResult rebirth(Player p) {
+        RebirthResult why = canRebirth(p);
+        if (why != RebirthResult.OK) return why;
+        Store.Data d = store.get(p.getUniqueId());
         d.rebirths++;
         d.level = 1;
         d.exp = 0;
