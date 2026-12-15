@@ -13,8 +13,8 @@ levels:
         - '&fx64 &7Cobblestone Blocks'
         - '&fx1 &6Wooden Sword &f(Sharpness I)'
         - '&fx1 &6Leather Chestplate &f(Prot I)'
-        - '&fx2 &#D8D8D8Iron Generator'
-        - '&fx2 &8Coal Block Generator'
+        - '&fx2 &#EDE6D6Bone Generator'
+        - '&fx2 &#C96B4FBrick Generator'
       commands:
         - 'genadmin give %player% block cobblestone 64'
         - 'gi give SWORD wooden_sword_s1 %player% 1 source:level'
@@ -24,7 +24,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#FF8A8ARedstone Block Generator'
+        - '&fx1 &#8C8CC8Ink Generator'
         - '&fx1 &7Chainmail Chestplate &f(Prot II)'
         - '&fx1 &7Chainmail Leggings &f(Prot II)'
         - '&fx64 &7Stone Bricks Blocks'
@@ -39,7 +39,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#E3A27ACopper Generator'
+        - '&fx2 &#FFB627Honey Generator'
         - '&fx1 &6Leather Helmet &f(Prot II)'
         - '&fx1 &6Leather Boots &f(Prot II)'
         - '&fx1 &7Stone Sword &f(Sharpness I)'
@@ -51,7 +51,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#7A9CFFLapis Generator'
+        - '&fx1 &#FFF08AGlow Generator'
         - '&fx1 &7Chainmail Helmet &f(Prot II)'
         - '&fx1 &7Chainmail Boots &f(Prot II)'
         - '&fx32 &8Reinforced Deepslate Blocks'
@@ -64,7 +64,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#E3A27ACopper Block Generator'
+        - '&fx2 &#3E8C5AKelp Generator'
         - '&fx1 &7Chainmail Chestplate &f(Prot I)'
         - '&fx1 &6Leather Leggings &f(Prot II)'
         - '&fx64 &7Stone Bricks Blocks'
@@ -76,7 +76,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#7A9CFFLapis Block Generator'
+        - '&fx1 &#E0524AMushroom Generator'
         - '&fx1 &#B4B4B4Stone Pickaxe'
         - '&fx16 &#FF6B6BRed Concrete Blocks'
         - '&fx2 &6TNT &fBomb'
@@ -89,7 +89,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#FF8A8ARedstone Generator'
+        - '&fx2 &#F0F0F0Wool Generator'
         - '&fx1 &7Chainmail Helmet &f(Prot I)'
         - '&fx1 &7Chainmail Boots &f(Prot I)'
         - '&fx32 &8Reinforced Deepslate Blocks'
@@ -102,7 +102,7 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &#E3A27ACopper Chestplate &f(Prot II)'
-        - '&fx1 &#7A9CFFLapis Block Generator'
+        - '&fx1 &#E0524AMushroom Generator'
         - '&fx2 &#BFC7D5Bom Khói'
       commands:
         - 'gi give ARMOR copper_chestplate_p2 %player% 1 source:level'
@@ -112,7 +112,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#FF8A8ARedstone Block Generator'
+        - '&fx2 &#8C8CC8Ink Generator'
         - '&fx1 &7Chainmail Leggings &f(Prot II)'
         - '&fx16 &#FF6B6BRed Concrete Blocks'
         - '&fx1 &6Mining &fBuff'
@@ -124,7 +124,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#7FDBFFDiamond Generator'
+        - '&fx1 &#4F9A2EMoss Generator'
         - '&fx32 &#FFD166Yellow Concrete Blocks'
         - '&fx1 &6Mining &fBuff'
         - '&fx1 &9RPG &fBomb'
@@ -138,7 +138,7 @@ levels:
       name: 'Level %level%'
       lore:
         - '&fx1 &#E3A27ACopper Sword &f(Sharpness I)'
-        - '&fx2 &#7A9CFFLapis Generator'
+        - '&fx2 &#FFF08AGlow Generator'
         - '&fx16 &#FF6B6BRed Concrete Blocks'
       commands:
         - 'gi give SWORD copper_sword_s1 %player% 1 source:level'
@@ -147,7 +147,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#7FDBFFDiamond Block Generator'
+        - '&fx1 &#C9D96BBamboo Generator'
         - '&fx1 &#E3A27ACopper Helmet &f(Prot II)'
         - '&fx1 &#E3A27ACopper Boots &f(Prot II)'
         - '&fx2 &6TNT &fBomb'
@@ -162,7 +162,7 @@ levels:
       lore:
         - '&fx1 &#E3A27ACopper Helmet &f(Prot I)'
         - '&fx1 &#E3A27ACopper Boots &f(Prot I)'
-        - '&fx2 &#7A9CFFLapis Block Generator'
+        - '&fx2 &#E0524AMushroom Generator'
       commands:
         - 'gi give ARMOR copper_helmet_p1 %player% 1 source:level'
         - 'gi give ARMOR copper_boots_p1 %player% 1 source:level'
@@ -170,7 +170,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#7CFC9AEmerald Generator'
+        - '&fx1 &#FFC2D9Cherry Generator'
         - '&fx1 &#E3A27ACopper Leggings &f(Prot II)'
         - '&fx1 &#A64DFFTháp &fThoát Hiểm'
       commands:
@@ -183,8 +183,8 @@ levels:
       lore:
         - '&fx1 &#E3A27ACopper Chestplate &f(Prot I)'
         - '&fx1 &#E3A27ACopper Leggings &f(Prot I)'
-        - '&fx1 &#7FDBFFDiamond Generator'
-        - '&fx2 &#7A9CFFLapis Block Generator'
+        - '&fx1 &#4F9A2EMoss Generator'
+        - '&fx2 &#E0524AMushroom Generator'
       commands:
         - 'gi give ARMOR copper_chestplate_p1 %player% 1 source:level'
         - 'gi give ARMOR copper_leggings_p1 %player% 1 source:level'
@@ -193,7 +193,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#7CFC9AEmerald Generator'
+        - '&fx2 &#FFC2D9Cherry Generator'
         - '&fx1 &#E8784ECopper Pickaxe'
         - '&fx2 &9RPG &fBomb'
       commands:
@@ -204,7 +204,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#7FDBFFDiamond Generator'
+        - '&fx2 &#4F9A2EMoss Generator'
         - '&fx1 &#E8784ECopper Pickaxe'
         - '&fx32 &#FF6B6BRed Concrete Blocks'
         - '&fx32 &#7FDBFFLight Blue Concrete Blocks'
@@ -219,7 +219,7 @@ levels:
         - '&fx1 &eGolden Helmet &f(Prot II)'
         - '&fx1 &eGolden Chestplate &f(Prot II)'
         - '&fx1 &#D2804BWooden Turret'
-        - '&fx1 &#7CFC9AEmerald Block Generator'
+        - '&fx1 &#9A7CD8Obsidian Generator'
       commands:
         - 'gi give ARMOR golden_helmet_p2 %player% 1 source:level'
         - 'gi give ARMOR golden_chestplate_p2 %player% 1 source:level'
@@ -229,7 +229,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#7FDBFFDiamond Block Generator'
+        - '&fx2 &#C9D96BBamboo Generator'
         - '&fx1 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
         - '&fx32 &#7CFC9ALime Concrete Blocks'
       commands:
@@ -239,7 +239,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#7CFC9AEmerald Block Generator'
+        - '&fx2 &#9A7CD8Obsidian Generator'
         - '&fx1 &eGolden Sword &f(Sharpness II)'
         - '&fx2 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
       commands:
@@ -252,7 +252,7 @@ levels:
       lore:
         - '&fx1 &eGolden Sword &f(Sharpness I)'
         - '&fx1 &eGolden Helmet &f(Prot I)'
-        - '&fx1 &#7CFC9AEmerald Generator'
+        - '&fx1 &#FFC2D9Cherry Generator'
       commands:
         - 'gi give SWORD golden_sword_s1 %player% 1 source:level'
         - 'gi give ARMOR golden_helmet_p1 %player% 1 source:level'
@@ -262,7 +262,7 @@ levels:
       lore:
         - '&fx1 &eGolden Leggings &f(Prot II)'
         - '&fx1 &eGolden Boots &f(Prot II)'
-        - '&fx1 &#F2EDE4Quartz Generator'
+        - '&fx1 &#D4A537Gilded Generator'
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
       commands:
         - 'gi give ARMOR golden_leggings_p2 %player% 1 source:level'
@@ -273,7 +273,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#7CFC9AEmerald Generator'
+        - '&fx2 &#FFC2D9Cherry Generator'
         - '&fx1 &eGolden Boots &f(Prot I)'
         - '&fx32 &#FFD166Yellow Concrete Blocks'
       commands:
@@ -283,7 +283,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#F2EDE4Quartz Generator'
+        - '&fx2 &#D4A537Gilded Generator'
         - '&fx1 &#F5C542Golden Pickaxe'
         - '&fx1 &cStrength &fBuff'
       commands:
@@ -296,7 +296,7 @@ levels:
       lore:
         - '&fx1 &eGolden Chestplate &f(Prot I)'
         - '&fx1 &eGolden Leggings &f(Prot I)'
-        - '&fx1 &#7CFC9AEmerald Block Generator'
+        - '&fx1 &#9A7CD8Obsidian Generator'
         - '&fx1 &#9AB8E0Weakness &fBuff'
       commands:
         - 'gi give ARMOR golden_chestplate_p1 %player% 1 source:level'
@@ -307,7 +307,7 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &fIron Helmet &f(Prot II)'
-        - '&fx1 &#F2EDE4Quartz Block Generator'
+        - '&fx1 &#BDEBFFFrost Generator'
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
         - '&fx2 &cC4 &fBomb'
       commands:
@@ -319,7 +319,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#7CFC9AEmerald Block Generator'
+        - '&fx2 &#9A7CD8Obsidian Generator'
         - '&fx1 &#F5C542Golden Pickaxe'
         - '&fx32 &#C3A6FFPurple Concrete Blocks'
       commands:
@@ -329,7 +329,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#F2EDE4Quartz Block Generator'
+        - '&fx2 &#BDEBFFFrost Generator'
         - '&fx1 &#B4B4B4Stone Turret'
         - '&fx2 &6&lLựu Đạn'
         - '&fx1 &dRegen &fBuff'
@@ -344,7 +344,7 @@ levels:
       lore:
         - '&fx1 &fIron Helmet &f(Prot I)'
         - '&fx1 &fIron Boots &f(Prot I)'
-        - '&fx1 &#F2EDE4Quartz Generator'
+        - '&fx1 &#D4A537Gilded Generator'
         - '&fx1 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
       commands:
         - 'gi give ARMOR iron_helmet_p1 %player% 1 source:level'
@@ -354,7 +354,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#C3A6FFAmethyst Generator'
+        - '&fx2 &#B57CFFViolet Generator'
         - '&fx1 &fIron Chestplate &f(Prot II)'
         - '&fx1 &aMoney &fBuff'
         - '&fx1 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
@@ -367,7 +367,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#F2EDE4Quartz Generator'
+        - '&fx2 &#D4A537Gilded Generator'
         - '&fx1 &fIron Sword &f(Sharpness I)'
         - '&fx2 &6&lLựu Đạn'
       commands:
@@ -377,7 +377,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#C3A6FFAmethyst Generator'
+        - '&fx2 &#B57CFFViolet Generator'
         - '&fx1 &fIron Leggings &f(Prot II)'
         - '&fx1 &fIron Boots &f(Prot II)'
         - '&fx16 &8Deepslate Blocks'
@@ -392,7 +392,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#F2EDE4Quartz Block Generator'
+        - '&fx2 &#BDEBFFFrost Generator'
         - '&fx1 &fIron Chestplate &f(Prot I)'
       commands:
         - 'genadmin give %player% gen quartz_block 2'
@@ -400,20 +400,20 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#6FE3E3Heart of the Sea Generator'
+        - '&fx2 &#3FC8E4Ocean Generator'
         - '&fx1 &fIron Sword &f(Sharpness III)'
-        - '&fx1 &#B57BFFRune &fPhù Phép'
+        - '&fx1 &#C9C2FFStar Generator'
       commands:
         - 'genadmin give %player% gen heart_of_the_sea 2'
         - 'gi give SWORD iron_sword_s3 %player% 1 source:level'
-        - 'genadmin give %player% tactical instant-enchantment-rune 1'
+        - 'genadmin give %player% gen nether_star 1'
   18:
     free:
       name: 'Level %level%'
       lore:
         - '&fx1 &fIron Leggings &f(Prot I)'
         - '&fx1 &#E8E8E8Iron Pickaxe'
-        - '&fx3 &#F2EDE4Quartz Block Generator'
+        - '&fx3 &#BDEBFFFrost Generator'
       commands:
         - 'gi give ARMOR iron_leggings_p1 %player% 1 source:level'
         - 'gi give PICKAXE iron %player% 1 source:level'
@@ -422,7 +422,7 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &bDiamond Helmet &f(Prot II)'
-        - '&fx2 &#6FE3E3Heart of the Sea Generator'
+        - '&fx2 &#3FC8E4Ocean Generator'
         - '&fx1 &#5555FFBom &fGia Cố'
       commands:
         - 'gi give ARMOR diamond_helmet_p2 %player% 1 source:level'
@@ -432,7 +432,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#C3A6FFAmethyst Generator'
+        - '&fx2 &#B57CFFViolet Generator'
         - '&fx32 &8Deepslate Blocks'
       commands:
         - 'genadmin give %player% gen amethyst 2'
@@ -440,7 +440,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#B8B8D1Nether Star Generator'
+        - '&fx2 &#C9C2FFStar Generator'
         - '&fx1 &#E8E8E8Iron Turret'
         - '&fx1 &#55FF55Phiếu Nâng Cấp &fGenerators'
         - '&fx2 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
@@ -453,7 +453,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx3 &#C3A6FFAmethyst Generator'
+        - '&fx3 &#B57CFFViolet Generator'
         - '&fx32 &7Tuff Blocks'
         - '&fx1 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
         - '&fx1 &#B57BFFRune &fPhù Phép'
@@ -465,8 +465,8 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#9BF6FFBeacon Generator'
-        - '&fx1 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#7FF5FFLight Generator'
+        - '&fx1 &#C9C2FFStar Generator'
         - '&fx1 &bDiamond Boots &f(Prot III)'
         - '&fx2 &aMoney &fBuff'
       commands:
@@ -479,7 +479,7 @@ levels:
       name: 'Level %level%'
       lore:
         - '&fx1 &bDiamond Helmet &f(Prot I)'
-        - '&fx1 &#6FE3E3Heart of the Sea Generator'
+        - '&fx1 &#3FC8E4Ocean Generator'
         - '&fx1 &cStrength &fBuff'
       commands:
         - 'gi give ARMOR diamond_helmet_p1 %player% 1 source:level'
@@ -488,8 +488,8 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#9BF6FFBeacon Generator'
-        - '&fx1 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#7FF5FFLight Generator'
+        - '&fx1 &#C9C2FFStar Generator'
         - '&fx1 &bDiamond Chestplate &f(Prot III)'
         - '&fx16 &8Blackstone Blocks'
         - '&fx2 &#55FFFF&lMũi Khoan'
@@ -505,7 +505,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#6FE3E3Heart of the Sea Generator'
+        - '&fx2 &#3FC8E4Ocean Generator'
         - '&fx16 &8Blackstone Blocks'
         - '&fx2 &cTường &fChắn'
         - '&fx2 &cTường &fGóc L'
@@ -517,7 +517,7 @@ levels:
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx2 &#9BF6FFBeacon Generator'
+        - '&fx2 &#7FF5FFLight Generator'
         - '&fx1 &bDiamond Sword &f(Sharpness III)'
         - '&fx2 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
       commands:
@@ -530,7 +530,7 @@ levels:
       lore:
         - '&fx1 &bDiamond Boots &f(Prot I)'
         - '&fx1 &bDiamond Sword &f(Sharpness I)'
-        - '&fx1 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#C9C2FFStar Generator'
       commands:
         - 'gi give ARMOR diamond_boots_p1 %player% 1 source:level'
         - 'gi give SWORD diamond_sword_s1 %player% 1 source:level'
@@ -539,8 +539,8 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &#F5C542Golden Turret'
-        - '&fx1 &#9BF6FFBeacon Generator'
-        - '&fx2 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#7FF5FFLight Generator'
+        - '&fx2 &#C9C2FFStar Generator'
         - '&fx4 &#F2EDC4End Stone Blocks'
         - '&fx2 &c&lBom Hạt Nhân'
       commands:
@@ -553,20 +553,20 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#B8B8D1Nether Star Generator'
+        - '&fx2 &#C9C2FFStar Generator'
         - '&fx32 &8Blackstone Blocks'
-        - '&fx2 &#B57BFFRune &fPhù Phép'
+        - '&fx1 &#7FF5FFLight Generator'
         - '&fx1 &aMoney &fBuff'
       commands:
         - 'genadmin give %player% gen nether_star 2'
         - 'genadmin give %player% block blackstone 32'
-        - 'genadmin give %player% tactical instant-enchantment-rune 2'
+        - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% buff money 1'
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#E056FDDragon Egg Generator'
-        - '&fx1 &#9BF6FFBeacon Generator'
+        - '&fx1 &#E056FDMystic Generator'
+        - '&fx1 &#7FF5FFLight Generator'
         - '&fx1 &#4EE2ECDiamond Pickaxe'
       commands:
         - 'genadmin give %player% gen dragon_egg 1'
@@ -580,7 +580,7 @@ levels:
         - '&fx1 &bDiamond Leggings &f(Prot II)'
         - '&fx1 &#4EE2ECDiamond Pickaxe'
         - '&fx8 &#F2EDC4End Stone Blocks'
-        - '&fx1 &#9BF6FFBeacon Generator'
+        - '&fx1 &#7FF5FFLight Generator'
         - '&fx1 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
       commands:
         - 'gi give ARMOR diamond_chestplate_p2 %player% 1 source:level'
@@ -593,9 +593,9 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &#F5C542Golden Turret'
-        - '&fx1 &#E056FDDragon Egg Generator'
-        - '&fx1 &#9BF6FFBeacon Generator'
-        - '&fx1 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#E056FDMystic Generator'
+        - '&fx1 &#7FF5FFLight Generator'
+        - '&fx1 &#C9C2FFStar Generator'
         - '&fx2 &#55FF55Phiếu Nâng Cấp &fGenerators'
         - '&fx1 &#5555FFBom &fGia Cố'
       commands:
@@ -609,7 +609,7 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#9BF6FFBeacon Generator'
+        - '&fx2 &#7FF5FFLight Generator'
         - '&fx16 &#F2EDC4End Stone Blocks'
       commands:
         - 'genadmin give %player% gen beacon 2'
@@ -618,7 +618,7 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &cNetherite Helmet &f(Prot III)'
-        - '&fx1 &#9BF6FFBeacon Generator'
+        - '&fx1 &#7FF5FFLight Generator'
         - '&fx32 &8Blackstone Blocks'
         - '&fx2 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
       commands:
@@ -630,21 +630,21 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx1 &#E056FDDragon Egg Generator'
-        - '&fx1 &#9BF6FFBeacon Generator'
-        - '&fx1 &#B8B8D1Nether Star Generator'
+        - '&fx1 &#7BD97AJungle Generator'
+        - '&fx1 &#E056FDMystic Generator'
+        - '&fx1 &#7FF5FFLight Generator'
+        - '&fx1 &#C9C2FFStar Generator'
         - '&fx8 &#F2EDC4End Stone Blocks'
-        - '&fx1 &#B57BFFRune &fPhù Phép'
       commands:
+        - 'genadmin give %player% gen turtle 1'
         - 'genadmin give %player% gen dragon_egg 1'
         - 'genadmin give %player% gen beacon 1'
         - 'genadmin give %player% gen nether_star 1'
         - 'genadmin give %player% block end_stone 8'
-        - 'genadmin give %player% tactical instant-enchantment-rune 1'
     premium:
       name: 'Level %level% Premium'
       lore:
-        - '&fx1 &#8DE08ATurtle Generator'
+        - '&fx1 &#7BD97AJungle Generator'
         - '&fx1 &#F5C542Golden Turret'
         - '&fx2 &c&lBom Hạt Nhân'
       commands:
@@ -655,8 +655,8 @@ levels:
     free:
       name: 'Level %level%'
       lore:
-        - '&fx2 &#E056FDDragon Egg Generator'
-        - '&fx1 &#9BF6FFBeacon Generator'
+        - '&fx2 &#E056FDMystic Generator'
+        - '&fx1 &#7FF5FFLight Generator'
         - '&fx1 &bDiamond Sword &f(Sharpness II)'
         - '&fx1 &bDiamond Helmet &f(Prot II)'
         - '&fx2 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
@@ -672,7 +672,7 @@ levels:
       name: 'Level %level% Premium'
       lore:
         - '&fx1 &cNetherite Chestplate &f(Prot IV)'
-        - '&fx1 &#8DE08ATurtle Generator'
+        - '&fx1 &#7BD97AJungle Generator'
         - '&fx1 &#F5C542Golden Turret'
         - '&fx3 &#FFB3C1Hộp Bùa Ngẫu Nhiên'
         - '&fx2 &#55FF55Phiếu Nâng Cấp &fGenerators'
