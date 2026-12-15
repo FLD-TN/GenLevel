@@ -288,7 +288,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
 
     // ------------------------------------------------------------------ rebirth / pass
 
-    public enum RebirthResult { OK, NOT_MAX, UNCLAIMED, MAX_REBIRTHS }
+    public enum RebirthResult { OK, NOT_MAX, UNCLAIMED, MAX_REBIRTHS, TODAY }
 
     /** Why the player cannot rebirth now ({@code OK} = allowed): max level reached and every reward claimed. */
     public RebirthResult canRebirth(Player p) {
@@ -296,6 +296,8 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         if (d.level < math.maxLevel()) return RebirthResult.NOT_MAX;
         int max = cfg.integer("rebirth.max", 10);
         if (max > 0 && d.rebirths >= max) return RebirthResult.MAX_REBIRTHS;
+        // one rebirth a day, back at 00:00 of daily.yml timezone (owner 15/12/2026)
+        if (cfg.bool("rebirth.once-per-day", true) && daily != null && d.rebirthDay == daily.today()) return RebirthResult.TODAY;
         // every reward of the pass first (free, and premium for a pass owner) - rebirth wipes them (owner 12/12/2026)
         if (cfg.bool("rebirth.require-all-claimed", true) && claimable(p) > 0) return RebirthResult.UNCLAIMED;
         return RebirthResult.OK;
@@ -306,6 +308,7 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         if (why != RebirthResult.OK) return why;
         Store.Data d = store.get(p.getUniqueId());
         d.rebirths++;
+        if (daily != null) d.rebirthDay = daily.today();
         d.level = 1;
         d.exp = 0;
         if (cfg.bool("rebirth.reset-pass", true)) {

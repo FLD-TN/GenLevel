@@ -52,14 +52,22 @@ public final class DailyKills {
         return root().equals("days");
     }
 
-    private long today() {
-        ZoneId z;
+    private ZoneId zone() {
         try {
-            z = ZoneId.of(cfg().str("timezone", "Asia/Ho_Chi_Minh"));
+            return ZoneId.of(cfg().str("timezone", "Asia/Ho_Chi_Minh"));
         } catch (Exception ex) {
-            z = ZoneId.systemDefault();
+            return ZoneId.systemDefault();
         }
-        return LocalDate.now(z).toEpochDay();
+    }
+
+    long today() {
+        return LocalDate.now(zone()).toEpochDay();
+    }
+
+    /** Milliseconds until the next 00:00 of the timezone (a new day). */
+    long msToMidnight() {
+        var now = java.time.ZonedDateTime.now(zone());
+        return java.time.Duration.between(now, now.toLocalDate().plusDays(1).atStartOfDay(zone())).toMillis();
     }
 
     private long num(UUID p, String k, long fallback) {

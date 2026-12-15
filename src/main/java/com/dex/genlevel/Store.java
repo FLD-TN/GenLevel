@@ -25,6 +25,8 @@ public final class Store {
         public int rebirths;
         /** Premium Pass of this season (wiped with the season). */
         public boolean premium;
+        /** Epoch day (daily.yml timezone) of the last rebirth, -1 = never: one rebirth a day (owner 15/12/2026). */
+        public long rebirthDay = -1;
         public final Set<Integer> freeClaimed = new HashSet<>();
         public final Set<Integer> premiumClaimed = new HashSet<>();
     }
@@ -54,7 +56,12 @@ public final class Store {
             } catch (java.sql.SQLException alreadyThere) {
                 // the column exists
             }
-            try (ResultSet rs = st.executeQuery("SELECT uuid, level, exp, rebirths, free, premium, pass FROM players")) {
+            try {
+                st.execute("ALTER TABLE players ADD COLUMN rebirth_day INTEGER NOT NULL DEFAULT -1");
+            } catch (java.sql.SQLException alreadyThere) {
+                // the column exists
+            }
+            try (ResultSet rs = st.executeQuery("SELECT uuid, level, exp, rebirths, free, premium, pass, rebirth_day FROM players")) {
                 while (rs.next()) {
                     Data d = new Data();
                     d.level = rs.getInt(2);
@@ -63,6 +70,7 @@ public final class Store {
                     parse(rs.getString(5), d.freeClaimed);
                     parse(rs.getString(6), d.premiumClaimed);
                     d.premium = rs.getInt(7) != 0;
+                    d.rebirthDay = rs.getLong(8);
                     data.put(UUID.fromString(rs.getString(1)), d);
                 }
             }
@@ -105,10 +113,11 @@ public final class Store {
         long exp = d.exp;
         int rebirths = d.rebirths;
         int pass = d.premium ? 1 : 0;
+        long rebirthDay = d.rebirthDay;
         if (connection == null) return;
         executor.execute(() -> {
             try (PreparedStatement ps = connection.prepareStatement("INSERT OR REPLACE INTO players "
-                    + "(uuid, level, exp, rebirths, free, premium, pass) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
+                    + "(uuid, level, exp, rebirths, free, premium, pass, rebirth_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
                 ps.setString(1, p.toString());
                 ps.setInt(2, level);
                 ps.setLong(3, exp);
@@ -116,6 +125,7 @@ public final class Store {
                 ps.setString(5, free);
                 ps.setString(6, premium);
                 ps.setInt(7, pass);
+                ps.setLong(8, rebirthDay);
                 ps.executeUpdate();
             } catch (Exception ex) {
                 log.severe("Could not save level of " + p + ": " + ex.getMessage());

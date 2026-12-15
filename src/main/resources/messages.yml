@@ -23,6 +23,8 @@ remind-rebirth: '&7(/rebirth) &aBạn đã đạt &eLevel tối đa %max%&a, hã
 # %player% %rebirths%
 rebirth-done: '&#E056FD(!) &f%player% &#E056FDđã rebirth lần &f%rebirths%'
 rebirth-max: '&#FF6B6B✘ Đã rebirth tối đa'
+# mỗi ngày tái sinh 1 lần (config.yml rebirth.once-per-day). %time%
+rebirth-today: '&#FF6B6B✘ Hôm nay bạn đã tái sinh rồi. Thử lại sau &f%time% &8(&e/rebirth&8)'
 # còn quà Level chưa nhận. %count%
 rebirth-unclaimed: '&#FF6B6B✘ Còn &f%count% &#FF6B6Bquà Level chưa nhận, nhận hết rồi mới rebirth được &8(&e/level&8)'
 # %seconds% %rebirths% (lần tái sinh sắp tới)

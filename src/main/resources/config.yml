@@ -44,6 +44,8 @@ rebirth:
   require-all-claimed: true
   # /rebirth gõ lại trong số giây này để xác nhận (0 = không cần xác nhận)
   confirm-seconds: 15
+  # Mỗi ngày chỉ tái sinh 1 lần (qua 00:00 theo timezone của daily.yml)
+  once-per-day: true
   # Thưởng khi rebirth (%player% %rebirths%)
   commands: []
 

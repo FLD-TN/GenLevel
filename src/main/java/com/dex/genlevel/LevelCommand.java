@@ -49,6 +49,8 @@ public final class LevelCommand implements TabExecutor {
             case NOT_MAX -> plugin.messages().send(p, "rebirth-not-max", "max", plugin.math().maxLevel());
             case UNCLAIMED -> plugin.messages().send(p, "rebirth-unclaimed", "count", plugin.claimable(p));
             case MAX_REBIRTHS -> plugin.messages().send(p, "rebirth-max");
+            case TODAY -> plugin.messages().send(p, "rebirth-today",
+                    "time", com.dex.gencore.season.WeekClock.duration(plugin.daily().msToMidnight()));
             default -> { }
         }
     }
@@ -103,6 +105,7 @@ public final class LevelCommand implements TabExecutor {
                     d.level = 1;
                     d.exp = 0;
                     d.rebirths = 0;
+                    d.rebirthDay = -1;
                     d.freeClaimed.clear();
                     d.premiumClaimed.clear();
                     plugin.store().save(t.getUniqueId());
