@@ -256,11 +256,16 @@ public final class GenLevelPlugin extends JavaPlugin implements Listener {
         for (int lv = from + 1; lv <= r.level(); lv++) levelUp(p, lv);
     }
 
-    /** "(/level) ..." / "(/dailykill) ..." while rewards wait. */
+    /** "(/level) ..." / "(/dailykill) ..." while rewards wait, "(/rebirth) ..." at the max level. */
     private void remind(Player p) {
         if (!p.isOnline() || !cfg.bool("reminder.enabled", true)) return;
         if (claimable(p) > 0) messages.send(p, "remind-level");
         if (daily != null && !daily.pending(p.getUniqueId()).isEmpty()) messages.send(p, "remind-daily");
+        // owner 15/12/2026: at the max level (not after the last rebirth allowed), same schedule as above
+        RebirthResult why = canRebirth(p);
+        if (why == RebirthResult.OK || why == RebirthResult.UNCLAIMED) {
+            messages.send(p, "remind-rebirth", "max", math.maxLevel());
+        }
     }
 
     private void levelUp(Player p, int level) {

@@ -15,3 +15,5 @@ pass-error-no-premium~3: '&#FF6B6B✘ Cần có Premium Pass &8(&e/passes&8)'
 pass-error-locked~3: '&#FF6B6B✘ Cần đạt Level &f%level% &#FF6B6Bđể nhận quà này &8(&e/level&8)'
 rebirth-not-max~2: '&#FF6B6B✘ Cần đạt Level &f%max% &#FF6B6Bđể rebirth &8(&e/level&8)'
 max-level: '&#FFD166(!) Đã đạt level tối đa, có thể rebirth trong menu'
+# 15/12/2026: thêm remind-rebirth
+no-prefix: [remind-level, remind-daily, level-reward-unlocked, daily-complete]
